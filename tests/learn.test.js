@@ -50,7 +50,7 @@ test('English-only guides have original substantive answers, methods and referen
     assert.equal(record.inLanguage, 'en');
     assert.equal(record.datePublished, route === 'learn' ? undefined : content.publishedDate);
     assert.equal(record.dateModified, meta.dateModified);
-    if (route !== 'learn') assert.ok(html.includes(`datetime="${record.dateModified}"`));
+    if (route !== 'learn') assert.ok(html.includes(`<time datetime="${content.dateModified}">`));
     assert.equal(record.author.name, 'Zeno');
     assert.equal(record.image, route === 'learn' ? undefined : `https://sense6.net${expectedImage}`);
     assert.equal(schema['@graph'][1]['@type'], 'BreadcrumbList');
@@ -63,7 +63,7 @@ test('every research short answer offers one direct, scope-preserving experiment
     const article = learnPage(route);
     const html = learnMarkup(route);
     const target = article.experiment.href ?? `/en/${article.experiment.route}/`;
-    const entry = `<a class="ui-link" data-learn-early-experiment href="${target}">`;
+    const entry = `<a class="ui-button" data-learn-early-experiment href="${target}" aria-describedby="learn-experiment-hint">`;
     assert.equal(
       (html.match(/data-learn-early-experiment/g) ?? []).length,
       1,

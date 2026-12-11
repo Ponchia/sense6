@@ -11,6 +11,8 @@ export const CONTENT_DATES = Object.freeze({
   site: '2026-11-21',
   about: '2026-10-12',
   learn: '2026-10-11',
+  // Shared guide navigation changed; existing research/translation reviews did not.
+  learnNavigation: '2026-12-11',
   timingExplorer: '2026-11-21',
   learnIndexEn: '2026-11-21',
   education: '2026-11-21',
