@@ -1,17 +1,86 @@
 {
   "schemaVersion": 1,
-  "widths": [320, 375, 768, 1280],
+  "widths": [
+    320,
+    375,
+    768,
+    1280
+  ],
   "selectors": {
     "learn": ".learn-view",
     "hero": ".learn-hero",
-    "topics": ".learn-topic-grid"
+    "topics": "[aria-labelledby=\"learn-topics\"] .learn-topic-grid",
+    "resources": "[aria-labelledby=\"learn-resources-title\"] .learn-topic-grid",
+    "guideCards": "[aria-labelledby=\"learn-topics\"] .learn-topic",
+    "resourceCards": "[aria-labelledby=\"learn-resources-title\"] .learn-topic"
   },
   "rules": [
-    { "id": "learn-en-document-horizontal-fit", "type": "document-overflow", "tolerance": 2 },
-    { "id": "learn-en-root-present", "type": "selector-count", "element": "learn", "exactly": 1 },
-    { "id": "learn-en-topics-present", "type": "selector-count", "element": "topics", "exactly": 1 },
-    { "id": "learn-en-root-horizontal-fit", "type": "contained", "element": "learn", "in": "viewport", "axis": "x", "tolerance": 2 },
-    { "id": "learn-en-hero-horizontal-fit", "type": "contained", "element": "hero", "in": "viewport", "axis": "x", "tolerance": 2 },
-    { "id": "learn-en-topics-horizontal-fit", "type": "contained", "element": "topics", "in": "viewport", "axis": "x", "tolerance": 2 }
+    {
+      "id": "learn-en-document-horizontal-fit",
+      "type": "document-overflow",
+      "tolerance": 2
+    },
+    {
+      "id": "learn-en-root-present",
+      "type": "selector-count",
+      "element": "learn",
+      "exactly": 1
+    },
+    {
+      "id": "learn-en-topics-present",
+      "type": "selector-count",
+      "element": "topics",
+      "exactly": 1
+    },
+    {
+      "id": "learn-en-root-horizontal-fit",
+      "type": "contained",
+      "element": "learn",
+      "in": "viewport",
+      "axis": "x",
+      "tolerance": 2
+    },
+    {
+      "id": "learn-en-hero-horizontal-fit",
+      "type": "contained",
+      "element": "hero",
+      "in": "viewport",
+      "axis": "x",
+      "tolerance": 2
+    },
+    {
+      "id": "learn-en-topics-horizontal-fit",
+      "type": "contained",
+      "element": "topics",
+      "in": "viewport",
+      "axis": "x",
+      "tolerance": 2
+    },
+    {
+      "id": "learn-en-resources-present",
+      "type": "selector-count",
+      "element": "resources",
+      "exactly": 1
+    },
+    {
+      "id": "learn-en-resources-horizontal-fit",
+      "type": "contained",
+      "element": "resources",
+      "in": "viewport",
+      "axis": "x",
+      "tolerance": 2
+    },
+    {
+      "id": "learn-en-guide-cards-present",
+      "type": "selector-count",
+      "element": "guideCards",
+      "exactly": 5
+    },
+    {
+      "id": "learn-en-resource-cards-present",
+      "type": "selector-count",
+      "element": "resourceCards",
+      "exactly": 3
+    }
   ]
 }

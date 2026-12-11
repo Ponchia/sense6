@@ -14,13 +14,16 @@ export const CONTENT_DATES = Object.freeze({
   // Shared guide navigation changed; existing research/translation reviews did not.
   learnNavigation: '2026-12-11',
   timingExplorer: '2026-11-21',
-  learnIndexEn: '2026-11-21',
+  learnIndexEn: '2026-12-11',
+  researchIndex: '2026-12-11',
+  resultsRepeatability: '2026-12-11',
+  colourContextExplorer: '2026-12-11',
   education: '2026-11-21',
   exams: Object.freeze({
     tetracromia: '2026-11-21',
     'color-blindness': '2026-11-21',
     riflessi: '2026-11-21',
-    udito: '2026-11-21',
+    udito: '2026-12-11',
     acutezza: '2026-11-21',
   }),
 });

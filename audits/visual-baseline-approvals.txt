@@ -23,15 +23,15 @@
 #
 
 en-mobile-chromium-linux.png  # 21 Nov educational growth: English gallery now offers two clear resource pathways below the existing guide cards, stacked at mobile widths; no experiment or translation behavior changes
-en-learn-desktop-chromium-linux.png  # combines the new 25-minute classroom worksheet and separate Browser Timing Explorer on English Learn, with honest dates and unchanged existing studies
-en-learn-mobile-chromium-linux.png  # both new educational links extend the Learn mobile page naturally, preserving source-backed guides, navigation and reading order
-en-color-blindness-guide-desktop-chromium-linux.png  # 11 Dec guide journey: the existing early experiment link becomes the standard button with its setup hint retained; scientific copy and reading order remain unchanged
-en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec guide journey: a wrapping, full-width experiment button provides a minimum 48px touch target after the short answer; setup and interpretation limits remain adjacent
+en-learn-desktop-chromium-linux.png  # 11 Dec research package: add three complete English learning resource cards after the five existing guides; existing scientific review dates and translations remain intact
+en-learn-mobile-chromium-linux.png  # 11 Dec research package: the annotated index, repeatability guide and colour explorer cards stack within the existing Learn reading flow at 320px
+en-color-blindness-guide-desktop-chromium-linux.png  # 11 Dec research package: add contextual colour explorer, repeatability guide and annotated research links after the existing interpretation boundary
+en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec research package: the same contextual learning links wrap in the reading flow at 320px with accessible focus and no overflow
 
 en-journal-desktop-chromium-linux.png  # first-time journal starter moves beside introduction, ahead of export details
 en-journal-mobile-chromium-linux.png   # starter becomes immediately available before long privacy/export disclosure
 en-riflessi-mobile-chromium-linux.png  # 320x568 short-height reaction-lab intro now exposes the safe preparation button before scrolling while keeping measured trials unchanged
-en-udito-mobile-chromium-linux.png  # 320x568 short-height layout now fits safe sound-lab preparation above the fold without touching listening setup or consent
+en-udito-mobile-chromium-linux.png  # 11 Dec Udito wording correction: quiet-reference guidance replaces the percentage meter at 320px while normal preparation and listening safeguards remain
 en-tetracromia-mobile-chromium-linux.png  # 320x568 short-height Screen Colour intro now shows its safe setup action without changing any measured colour tasks
 en-acutezza-mobile-chromium-linux.png  # 320x568 short-height vision-lab intro now exposes preparation without changing optotypes, calibration or consent
 ar-about-mobile-chromium-linux.png  # Arabic About adds the localized author and support paragraph, which increases the full-page height at 320px while keeping layout and experiment safety unchanged
@@ -51,3 +51,4 @@ en-desktop-chromium-linux.png  # 21 Nov educational growth: replace the small ti
 
 en-browser-timing-explorer-desktop-chromium-linux.png  # 21 Nov first-visitor improvement: both fictional-comparison and optional real-task routes move beside the introductory question; concise model answer follows, without changing measurement logic
 en-browser-timing-explorer-mobile-chromium-linux.png  # 21 Nov 320px first-screen improvement: the main comparison link and optional real-task path appear before long explanatory text, with no overflow or hidden safeguards
+en-udito-desktop-chromium-linux.png  # 11 Dec Udito wording correction: replace the percentage meter and ceiling with quiet comfortable reference and unchanged device-setting guidance

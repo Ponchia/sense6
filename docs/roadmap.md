@@ -13,11 +13,18 @@ Sense6. It does not promise release dates.
 The weekend of 9–11 October added five sourced Sense6 Learn guides, complete
 editions in all 12 site languages (72 Learn URLs), contextual experiment and
 journal links, earlier mobile first actions, stronger result interpretation,
-and release-audit improvements. The site now emits 159 canonical URLs, including
+and release-audit improvements. The site now emits 162 canonical URLs, including
 the English Browser Timing Explorer and a separate classroom lesson with a
 printable worksheet. The two teaching resources link to each other. This
 provides a discovery and usability *foundation*, not evidence that the pages
 are indexed or that first-time visitors complete and understand the tasks.
+
+The English research index, results-and-repeatability guide, and original
+Colour Context Explorer extend this foundation. The index distinguishes 13
+additional research papers from six existing method or boundary references;
+each annotation states its contribution and limits. The explorer teaches
+context with equal encoded targets, and the guide explains fair repeats with
+fictional examples. These learning resources add no scores or test protocols.
 
 The next development slice is deliberately bounded:
 

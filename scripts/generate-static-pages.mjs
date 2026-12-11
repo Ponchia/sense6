@@ -15,28 +15,39 @@ import { interpolateMessage } from '../src/i18n.js';
 import { journalCopy, prepareJournalCopy } from '../src/journal-copy.js';
 import { learnCatalog, prepareLearnLocale } from '../src/learn-catalog.js';
 import { isLearnPublished, LEARN_PUBLISHED_LOCALES } from '../src/learn-publication.js';
+import { learningResourceDiscoveryLinks } from '../src/learning-resource-links.js';
 import { openGraphLocale } from '../src/locale-metadata.js';
 import { LOCALES, loadMessages } from '../src/locales.js';
 import { preparePrivacyCopy, privacyCopy, privacyMarkup } from '../src/privacy.js';
 import { ROOT_GATEWAY, rootGatewayMarkup } from '../src/root-gateway.js';
-import { createRouteMetadata, LEARN_ROUTES, SITE_ORIGIN, UTILITY_ROUTES } from '../src/routes.js';
+import { ARTICLE_ROUTES, createRouteMetadata, SITE_ORIGIN, UTILITY_ROUTES } from '../src/routes.js';
 import { HOME_METADATA } from '../src/site-copy.js';
 import { ENGLISH_EXPLAINER_COPY, STATIC_SEARCH_INTENT_COPY } from '../src/static-discovery.js';
 import { writeAudienceResource } from './audience-resource.mjs';
 import { assertNoNormalizedSelfRedirects } from './canonical-redirects.mjs';
+import { writeColourContextExplorerPage } from './colour-context-explorer-page.mjs';
 import { recordContentFingerprint, verifyContentFingerprints } from './content-fingerprints.mjs';
 import { recordEducationResourceFingerprint } from './education-page.mjs';
 import { learnDiscoveryLinks, writeLearnPages } from './learn-pages.mjs';
+import { writeResearchResourcePages } from './research-resource-pages.mjs';
 import { aboutData, examData, webpageData, websiteData } from './static-structured-data.mjs';
 import { writeTimingExplorerPage } from './timing-explorer-page.mjs';
-import { activeRouteModuleFiles } from './vite-manifest.mjs';
+import { activeRouteModuleFiles, indexRouteStyles } from './vite-manifest.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, 'dist');
 const ORIGIN = SITE_ORIGIN;
 const template = await readFile(join(DIST, 'index.html'), 'utf8');
 const builtAssets = await readdir(join(DIST, 'assets'));
-const routeStyles = indexRouteStyles(builtAssets);
+const routeStyles = indexRouteStyles(builtAssets, [
+  'gallery',
+  'learn',
+  'timing-explorer',
+  'colour-context-explorer',
+  'research-resources',
+  ...EXAMS.map(({ id }) => id),
+  ...UTILITY_ROUTES,
+]);
 const criticalDisplayFonts = new Map(
   [400, 700, 800].map((weight) => [weight, findCriticalDisplayFont(builtAssets, weight)]),
 );
@@ -184,6 +195,8 @@ for (const { code: locale, languageTag, direction } of LOCALES) {
 
 await writeLearnPages({ writePage, canonicalPaths, routeStyles });
 await writeTimingExplorerPage({ writePage, canonicalPaths, routeStyles });
+await writeColourContextExplorerPage({ writePage, canonicalPaths, routeStyles });
+await writeResearchResourcePages({ writePage, canonicalPaths, routeStyles });
 canonicalPaths.push(EDUCATION_RESOURCE);
 
 await writeAudienceResource(DIST);
@@ -218,7 +231,7 @@ async function writePage(relativePath, page) {
     html,
     'property',
     'og:type',
-    LEARN_ROUTES.includes(page.route) && page.route !== 'learn' ? 'article' : 'website',
+    ARTICLE_ROUTES.includes(page.route) ? 'article' : 'website',
   );
   html = replaceMeta(html, 'property', 'og:url', metadata.canonical);
   html = replaceMeta(html, 'property', 'og:locale', openGraphLocale(page.locale));
@@ -264,20 +277,6 @@ function displayFontPreload(locale, route) {
         `<link rel="preload" href="/assets/${criticalDisplayFonts.get(weight)}" as="font" type="font/woff2" crossorigin>\n    `,
     )
     .join('');
-}
-
-function indexRouteStyles(assets) {
-  const routeNames = ['gallery', 'learn', 'timing-explorer', ...EXAMS.map(({ id }) => id), ...UTILITY_ROUTES];
-  return new Map(
-    routeNames.map((name) => {
-      const pattern = new RegExp(`^${escapeRegExp(name)}-.+\\.css$`);
-      const matches = assets.filter((asset) => pattern.test(asset));
-      if (matches.length !== 1) {
-        throw new Error(`Expected one generated stylesheet for ${name}, found ${matches.length}`);
-      }
-      return [name, matches[0]];
-    }),
-  );
 }
 
 function findCriticalDisplayFont(assets, weight) {
@@ -491,7 +490,7 @@ async function writeDiscoveryFiles() {
     .join('\n')}\n</urlset>\n`;
   await writeFile(join(DIST, 'sitemap.xml'), sitemap);
   await writeFile(join(DIST, 'robots.txt'), renderRobots(ORIGIN));
-  const llms = `# Sense6\n\nSense6 is a privacy-first collection of experimental, device-relative browser perception tests made for curiosity and fun. It is not validated, certified, diagnostic, or intended to become a medical product. Answers and results stay in the browser; the service stores only anonymous daily activity totals.\n\n## Main pages\n\n- [English test gallery](${ORIGIN}/en/)\n- [Browser Timing Explorer and printable activity](${ORIGIN}/en/browser-timing-explorer/): Hypothetical setup comparisons, not measured latency or corrected results.\n${learnDiscoveryLinks(ORIGIN)}\n- [Browser reaction-time classroom activity](https://sense6.net/education/browser-reaction-time/)
+  const llms = `# Sense6\n\nSense6 is a privacy-first collection of experimental, device-relative browser perception tests made for curiosity and fun. It is not validated, certified, diagnostic, or intended to become a medical product. Answers and results stay in the browser; the service stores only anonymous daily activity totals.\n\n## Main pages\n\n- [English test gallery](${ORIGIN}/en/)\n- [Browser Timing Explorer and printable activity](${ORIGIN}/en/browser-timing-explorer/): Hypothetical setup comparisons, not measured latency or corrected results.\n${learningResourceDiscoveryLinks(ORIGIN)}\n${learnDiscoveryLinks(ORIGIN)}\n- [Browser reaction-time classroom activity](https://sense6.net/education/browser-reaction-time/)
 - [About Sense6 and its methodology](${ORIGIN}/en/about/)\n- [Private measurement journal](${ORIGIN}/en/journal/)\n- [Privacy notice](${ORIGIN}/en/privacy/)\n\n## Crawler policy\n\n${CRAWLER_POLICY.intent} The policy was reviewed on ${CRAWLER_POLICY.reviewedAt} and must be reviewed again by ${CRAWLER_POLICY.reviewBy}. robots.txt is advisory; llms.txt is a discovery aid, not an access-control mechanism.\n\n## Experiments\n\n${EXAMS.map(
     (definition) =>
       `- [${definition.discoveryName ?? definition.name}](${ORIGIN}/en/${definition.route}/): ${definition.blurb} ${definition.limit}`,

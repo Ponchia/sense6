@@ -1,5 +1,6 @@
 import { audienceConfig } from '../src/audience-config.js';
 import './related-guide.build.js';
+import './learning-resources.build.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdir, readFile, stat } from 'node:fs/promises';
@@ -42,6 +43,11 @@ import { ENGLISH_EXPLAINER_COPY, STATIC_SEARCH_INTENT_COPY } from '../src/static
 import { timingExplorerMarkup } from '../src/timing-explorer.js';
 
 const DIST = new URL('../dist/', import.meta.url);
+const RESOURCE_STYLES = {
+  'browser-timing-explorer': 'timing-explorer',
+  research: 'research-resources',
+  'results-and-repeatability': 'research-resources',
+};
 /**
  * The descriptor half of every discovery identity. A bare brand noun is not a
  * heading anyone searches for, and PR #58 shipped four of them because the
@@ -360,8 +366,7 @@ test('every canonical route has substantive, localized raw HTML', async () => {
       assert.doesNotMatch(html, /<meta name="robots" content="noindex">/, path);
     }
     assertCriticalDisplayFontPreloads(html, path, locale, route);
-    const stylesheet =
-      route === 'browser-timing-explorer' ? 'timing-explorer' : publishedGuide ? 'learn' : route || 'gallery';
+    const stylesheet = RESOURCE_STYLES[route] ?? (publishedGuide ? 'learn' : route || 'gallery');
     assert.match(
       html,
       new RegExp(`<link rel="stylesheet" crossorigin href="/assets/${escapeRegex(stylesheet)}-[^"]+\\.css">`),
@@ -679,6 +684,9 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
   const expectedDates = new Map([
     ['/', CONTENT_DATES.site],
     ['/en/browser-timing-explorer/', CONTENT_DATES.timingExplorer],
+    ['/en/colour-context-explorer/', CONTENT_DATES.colourContextExplorer],
+    ['/en/research/', CONTENT_DATES.researchIndex],
+    ['/en/results-and-repeatability/', CONTENT_DATES.resultsRepeatability],
     [EDUCATION_RESOURCE_PATH, CONTENT_DATES.education],
     ...LEARN_PUBLISHED_LOCALES.flatMap((locale) =>
       LEARN_ROUTES.map((route) => [routePath(locale, route), learnMetadata(route, locale).dateModified]),

@@ -1,5 +1,5 @@
 import { readFile, stat } from 'node:fs/promises';
-import { LEARN_ROUTES } from '../src/routes.js';
+import { ENGLISH_ONLY_ROUTES, LEARN_ROUTES } from '../src/routes.js';
 
 const SUPPLEMENTAL_LOCALES = new Set(['ar', 'hi', 'ja', 'ko', 'pt-br', 'zh-hans']);
 
@@ -62,7 +62,10 @@ export async function activeRouteModuleFiles(locale, route, dist = new URL('../d
     roots.push('src/learn-seo.js');
     if (locale !== 'en') roots.push(`src/learn-locales/${locale}.json`);
   }
+  if (ENGLISH_ONLY_ROUTES.includes(route)) roots.push('src/learning-resource-routes.js');
   if (route === 'browser-timing-explorer') roots.push('src/timing-explorer-seo.js');
+  if (route === 'colour-context-explorer') roots.push('src/colour-context-explorer-seo.js');
+  if (['research', 'results-and-repeatability'].includes(route)) roots.push('src/research-resource-seo.js');
   if (SUPPLEMENTAL_LOCALES.has(locale) && ['journal', 'privacy'].includes(route)) {
     roots.push(`src/locales/supplemental/${locale}.js`);
   }
@@ -93,9 +96,29 @@ export async function measureActiveRouteGraph(locale, route, dist = new URL('../
 /** @param {string} route */
 function routeModuleEntry(route) {
   if (route === 'browser-timing-explorer') return 'src/timing-explorer.js';
+  if (route === 'colour-context-explorer') return 'src/colour-context-explorer.js';
+  if (route === 'research') return 'src/research-index.js';
+  if (route === 'results-and-repeatability') return 'src/results-repeatability.js';
   if (route === 'about') return 'src/about.js';
   if (route === 'journal') return 'src/journal.js';
   if (route === 'privacy') return 'src/privacy.js';
   if (LEARN_ROUTES.includes(route)) return 'src/learn.js';
   return `src/exams/${route}.js`;
+}
+
+export function indexRouteStyles(assets, routeNames) {
+  return new Map(
+    routeNames.map((name) => {
+      const pattern = new RegExp(`^${escapeRegExp(name)}-.+\\.css$`);
+      const matches = assets.filter((asset) => pattern.test(asset));
+      if (matches.length !== 1) {
+        throw new Error(`Expected one generated stylesheet for ${name}, found ${matches.length}`);
+      }
+      return [name, matches[0]];
+    }),
+  );
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

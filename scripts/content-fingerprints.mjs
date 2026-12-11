@@ -83,6 +83,9 @@ function contentDateKey(path) {
   if (!route) return 'site';
   if (route === 'about') return 'about';
   if (route === 'browser-timing-explorer') return 'timingExplorer';
+  if (route === 'colour-context-explorer') return 'colourContextExplorer';
+  if (route === 'research') return 'researchIndex';
+  if (route === 'results-and-repeatability') return 'resultsRepeatability';
   if (LEARN_ROUTES.includes(route)) return 'learn';
   return EXAM_IDS.includes(route) ? `exams.${route}` : null;
 }

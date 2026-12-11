@@ -53,7 +53,11 @@ test('Udito completes three safe-listening instruments and keeps results separat
   await expect(page.locator('.au-signal-strip i')).toHaveCount(56);
   await expect(page.locator('.au-instrument-visual')).toHaveCount(3);
   await expect(page.locator('.au-safety.method')).toBeVisible();
-  await expect(page.locator('.au-safety-meter i')).toHaveCount(12);
+  await expect(page.locator('.au-safety__reminder')).toHaveText('Keep volume unchanged.');
+  await expect(page.locator('.au-safety')).toContainText(
+    'The volume slider does not measure sound pressure.',
+  );
+  await expect(page.locator('.au-safety')).not.toContainText('60%');
   await expect(page.locator('.au-research .source-list li')).toHaveCount(6);
   await expect(page.locator('.au-closing').getByRole('button', { name: /Open test/i })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -64,6 +68,7 @@ test('Udito completes three safe-listening instruments and keeps results separat
   await expect(page.getByRole('heading', { name: /Three questions. No synthetic score/i })).toBeInViewport();
 
   await page.getByRole('button', { name: /Prepare the sound lab/i }).click();
+  await expect(page.locator('.au-setup__rules > strong')).toHaveText('Quiet and comfortable');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(
     await page

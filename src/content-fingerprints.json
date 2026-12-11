@@ -61,8 +61,8 @@
   },
   "/ar/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "c5d006365cac315b38136b607eccd431"
+    "date": "2026-12-11",
+    "hash": "00e95ffe510f018182d8cc87909250b6"
   },
   "/ar/visual-acuity-guide/": {
     "key": "learn",
@@ -126,8 +126,8 @@
   },
   "/de/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "261b14ad24d355dfcd3097624767b804"
+    "date": "2026-12-11",
+    "hash": "6b9479f6c9750b82c9cfe4f7e8e698a8"
   },
   "/de/visual-acuity-guide/": {
     "key": "learn",
@@ -162,27 +162,42 @@
   "/en/color-blindness-guide/": {
     "key": "learn",
     "date": "2026-12-11",
-    "hash": "d9ebd378bb1835a4c168803d5dedef4c"
+    "hash": "bd11907288fbb2c9dc30c6959c8865b5"
   },
   "/en/color-blindness/": {
     "key": "exams.color-blindness",
     "date": "2026-11-21",
     "hash": "0c01adb9c822831923142173469508f3"
   },
+  "/en/colour-context-explorer/": {
+    "key": "colourContextExplorer",
+    "date": "2026-12-11",
+    "hash": "b146ad50f9d27ad8733854b2e2c5330f"
+  },
   "/en/hearing-range-guide/": {
     "key": "learn",
     "date": "2026-12-11",
-    "hash": "88c27bc394bad0c5dd2894751dae1f6c"
+    "hash": "c6a9fdfd79741adb9aae8bef7ff7926e"
   },
   "/en/learn/": {
     "key": "learnIndexEn",
-    "date": "2026-11-21",
-    "hash": "3c5e61260097dc6afe2b6a5157035e2b"
+    "date": "2026-12-11",
+    "hash": "e4611fda4656f7b5c6a80c98b71c8af7"
   },
   "/en/reaction-time-guide/": {
     "key": "learn",
     "date": "2026-12-11",
-    "hash": "e0355f3abe8994aee623b2e703b9548f"
+    "hash": "85ab90bec9b50d1abf95fb08a0371a74"
+  },
+  "/en/research/": {
+    "key": "researchIndex",
+    "date": "2026-12-11",
+    "hash": "2717f654f59aec26468cc2d9ca3e776d"
+  },
+  "/en/results-and-repeatability/": {
+    "key": "resultsRepeatability",
+    "date": "2026-12-11",
+    "hash": "4bf9c98b2df395c0a1efca6c5cab9eb4"
   },
   "/en/riflessi/": {
     "key": "exams.riflessi",
@@ -192,7 +207,7 @@
   "/en/tetrachromacy-guide/": {
     "key": "learn",
     "date": "2026-12-11",
-    "hash": "6fa9dbb54c1cd0a7b6d1fd737968c43a"
+    "hash": "4cbbe4b1cc18ca7ab097262bb4091ccb"
   },
   "/en/tetracromia/": {
     "key": "exams.tetracromia",
@@ -201,13 +216,13 @@
   },
   "/en/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "57b3e0b9ca689b5d8c55b80d24cc43d7"
+    "date": "2026-12-11",
+    "hash": "af9a519246ca0f8699422322ccb484b3"
   },
   "/en/visual-acuity-guide/": {
     "key": "learn",
     "date": "2026-12-11",
-    "hash": "a2df1f4ffddf8e7dc12524a5b22b9b11"
+    "hash": "3239aac533a8c9caf4d1904cece4874f"
   },
   "/es/": {
     "key": "site",
@@ -266,8 +281,8 @@
   },
   "/es/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "38f4dce78ab479b8b1b209c1b54e539e"
+    "date": "2026-12-11",
+    "hash": "f21042cd461e80ff668009815957572b"
   },
   "/es/visual-acuity-guide/": {
     "key": "learn",
@@ -331,8 +346,8 @@
   },
   "/fr/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "3e3e80b6af8686bf9a07c48a55f884a9"
+    "date": "2026-12-11",
+    "hash": "0f40065b66a9e0263324f9777dd78f70"
   },
   "/fr/visual-acuity-guide/": {
     "key": "learn",
@@ -396,8 +411,8 @@
   },
   "/hi/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "b001d457adfd6d371b232af63a4c7c56"
+    "date": "2026-12-11",
+    "hash": "2e18908cd6a1afe83b25594b323afed4"
   },
   "/hi/visual-acuity-guide/": {
     "key": "learn",
@@ -461,8 +476,8 @@
   },
   "/it/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "97414eb69c57fbd53079d489fdb71588"
+    "date": "2026-12-11",
+    "hash": "456673d5a528f4b21e696649ec680fba"
   },
   "/it/visual-acuity-guide/": {
     "key": "learn",
@@ -526,8 +541,8 @@
   },
   "/ja/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "8c743af38ef2628898182ce8a2ca0cf0"
+    "date": "2026-12-11",
+    "hash": "59a9fff9b2f27b4891b9e89eaf28b3b9"
   },
   "/ja/visual-acuity-guide/": {
     "key": "learn",
@@ -591,8 +606,8 @@
   },
   "/ko/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "68e156f49d5eb049dc2060c57a0ddac9"
+    "date": "2026-12-11",
+    "hash": "09eb48bb4ede2b344d751fd269ac1b9a"
   },
   "/ko/visual-acuity-guide/": {
     "key": "learn",
@@ -656,8 +671,8 @@
   },
   "/pt-br/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "58629a5b5fb304b0a6cfe8ccfeff547e"
+    "date": "2026-12-11",
+    "hash": "5ea1151ffb20a9df7f3cb53e86ff0010"
   },
   "/pt-br/visual-acuity-guide/": {
     "key": "learn",
@@ -721,8 +736,8 @@
   },
   "/pt/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "44850729f7f768d51b35771a5a4678db"
+    "date": "2026-12-11",
+    "hash": "b63730f49e7ff960abf01d6d64e38317"
   },
   "/pt/visual-acuity-guide/": {
     "key": "learn",
@@ -786,8 +801,8 @@
   },
   "/zh-hans/udito/": {
     "key": "exams.udito",
-    "date": "2026-11-21",
-    "hash": "992404342a2e072c899aad3469337930"
+    "date": "2026-12-11",
+    "hash": "7138d0e6388a095431670fcd78c08869"
   },
   "/zh-hans/visual-acuity-guide/": {
     "key": "learn",

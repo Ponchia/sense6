@@ -11,6 +11,15 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- An English annotated research index with 19 papers, explicit source roles,
+  contributions, limits, and links to the relevant labs and guides.
+- An English results-and-repeatability guide with fictional comparisons and a
+  fair-repeat checklist, linked to the existing private journal.
+- An original Colour Context Explorer with equal encoded target colours,
+  adjustable surrounds, context removal, side-by-side reveal, and keyboard
+  controls. The three complete static learning pages are discoverable from
+  Learn and add three canonical URLs without changing test protocols.
+
 - Private journal comparison selectors identify an earlier run by date and
   scope. The immediately preceding run remains the default; selecting another
   run retains all method, scope and setup compatibility checks.
@@ -98,6 +107,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   research history, decisions, runbooks, and bounded decomposition work.
 
 ### Fixed
+
+- Udito's introduction, setup and discovery copy now guide a quiet, comfortable
+  reference and an unchanged device setting across all 12 UI languages. The
+  percentage meter and device-volume ceiling wording are removed; the browser
+  still cannot determine sound pressure at the ear. Audio methods and safety
+  gates retain their existing behavior.
 
 - Imported journal IDs containing control characters keep their exact identity
   through baseline selection, deletion, focus, and export. Browser controls use

@@ -10,7 +10,10 @@ test('the Learn index reveals a research title within a laptop first screen @pr-
   await page.goto('/en/learn/');
   await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'learn');
   await page.evaluate(async () => document.fonts.ready);
-  const firstTitle = page.locator('.learn-topic').first().getByRole('heading', { level: 3 });
+  const firstTitle = page
+    .locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')
+    .first()
+    .getByRole('heading', { level: 3 });
   await expect(firstTitle).toBeVisible();
   const bounds = await firstTitle.evaluate((element) => element.getBoundingClientRect().toJSON());
   expect(bounds.bottom, 'complete first research title must be visible without scrolling').toBeLessThan(780);
@@ -25,7 +28,7 @@ test('the Learn index reveals a research title within a laptop first screen @pr-
       viewport: document.documentElement.clientWidth,
     }));
     expect(dimensions.content, `${width}px Learn index must not overflow`).toBe(dimensions.viewport);
-    await expect(page.locator('.learn-topic')).toHaveCount(5);
+    await expect(page.locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')).toHaveCount(5);
   }
 });
 
@@ -38,7 +41,9 @@ test('the Learn page links to original research guides and returns to the lab @p
   await expect(page).toHaveURL(/\/en\/learn\/$/);
   await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'learn');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Perception, explained.');
-  await expect(page.locator('.learn-topic')).toHaveCount(LEARN_ROUTES.length - 1);
+  await expect(page.locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')).toHaveCount(
+    LEARN_ROUTES.length - 1,
+  );
   await page.locator('.learn-topic [data-sense6-route="tetrachromacy-guide"]').click();
   await expect(page).toHaveURL(/\/en\/tetrachromacy-guide\/$/);
   await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'tetrachromacy-guide');
@@ -324,7 +329,7 @@ test('Italian and Spanish Learn content remains readable and internally linked o
     await page.goto(`/${locale}/learn/`);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'learn');
-    await expect(page.locator('.learn-topic')).toHaveCount(5);
+    await expect(page.locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')).toHaveCount(5);
     const sectionLink = page.locator('.learn-topic [data-sense6-route="tetrachromacy-guide"]');
     await sectionLink.click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/tetrachromacy-guide/$`));
@@ -364,7 +369,7 @@ test('German, French and Portuguese editions keep guides and experiments connect
     await page.goto(`/${locale}/learn/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'learn');
-    await expect(page.locator('.learn-topic')).toHaveCount(5);
+    await expect(page.locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')).toHaveCount(5);
     await page.locator('.learn-topic [data-sense6-route="reaction-time-guide"]').click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/reaction-time-guide/$`));
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'reaction-time-guide');
@@ -404,7 +409,7 @@ test('Arabic Learn is fully translated, accessible and right-to-left @pr-smoke',
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'learn');
-  await expect(page.locator('.learn-topic')).toHaveCount(5);
+  await expect(page.locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')).toHaveCount(5);
   await page.locator('.learn-topic [data-sense6-route="reaction-time-guide"]').click();
   await expect(page).toHaveURL(/\/ar\/reaction-time-guide\/$/);
   await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'reaction-time-guide');
@@ -454,7 +459,7 @@ test('Japanese, Korean, Hindi and Chinese Learn editions remain usable on small 
     await page.goto(`/${locale}/learn/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'learn');
-    await expect(page.locator('.learn-topic')).toHaveCount(5);
+    await expect(page.locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')).toHaveCount(5);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.locator('.learn-topic [data-sense6-route="reaction-time-guide"]').click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/reaction-time-guide/$`));
@@ -513,7 +518,7 @@ for (const [locale, languageTag] of [
     await heroLearn.click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/learn/$`));
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'learn');
-    await expect(page.locator('.learn-topic')).toHaveCount(5);
+    await expect(page.locator('.learn-topics[aria-labelledby="learn-topics"] .learn-topic')).toHaveCount(5);
     await expect(page.locator('.learn-hero h1')).not.toHaveText('Perception, explained.');
     await page.locator('.learn-topic [data-sense6-route="color-blindness-guide"]').click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/color-blindness-guide/$`));

@@ -1,0 +1,299 @@
+/* Owned by the English colour-context resource; the targets never animate. */
+.colour-context {
+  max-inline-size: 80rem;
+  padding-block: 1.25rem 4rem;
+}
+
+.colour-context__breadcrumb,
+.colour-context__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.colour-context__breadcrumb {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  gap: 0.5rem;
+  line-height: 1.5;
+  margin-block-end: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.colour-context__sources a {
+  overflow-wrap: anywhere;
+}
+
+.colour-context a:not(.ui-button) {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.colour-context a:not(.ui-button):hover {
+  color: var(--accent-text);
+}
+
+.colour-context :is(a, input, button):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.colour-context h1 {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5.5vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  margin-block: 0.65rem 0.85rem;
+  max-inline-size: 23ch;
+  text-wrap: balance;
+}
+
+.colour-context h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin-block: 0 1rem;
+  text-wrap: balance;
+}
+
+.colour-context h3 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+:where(.colour-context) p,
+:where(.colour-context) li {
+  color: var(--text-soft);
+  line-height: 1.65;
+  max-inline-size: 76ch;
+}
+
+.colour-context__lede {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+}
+
+.colour-context__hero {
+  border-block-end: 1px solid var(--line);
+  padding-block-end: 0.75rem;
+}
+
+.colour-context__answer {
+  border-inline-start: 3px solid var(--accent-text);
+  padding-inline-start: 1rem;
+}
+
+.colour-context__byline,
+.colour-context__hint,
+.colour-context__status,
+.colour-context figcaption {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.colour-context__byline {
+  font-family: var(--mono);
+}
+
+.colour-context__comparison,
+.colour-context__explanation,
+.colour-context__activity,
+.colour-context__sources {
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+  scroll-margin-block-start: 2rem;
+}
+
+.colour-context__figure {
+  margin: 1.5rem 0;
+}
+
+.colour-context__labels {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-end: 0.5rem;
+  text-align: center;
+}
+
+.colour-context__stage {
+  --patch-size: clamp(3.5rem, 12vw, 7rem);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  forced-color-adjust: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-block-size: clamp(11rem, 35vw, 19rem);
+}
+
+.colour-context__surround {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.colour-context__patch {
+  block-size: var(--patch-size);
+  flex: 0 0 var(--patch-size);
+  inline-size: var(--patch-size);
+}
+
+.colour-context__stage[data-colour-view="together"] [data-colour-surround="a"] {
+  justify-content: end;
+}
+
+.colour-context__stage[data-colour-view="together"] [data-colour-surround="b"] {
+  justify-content: start;
+}
+
+.colour-context figcaption {
+  margin-block-start: 0.65rem;
+}
+
+.colour-context__control label {
+  font-weight: 650;
+}
+
+.colour-context__views {
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.colour-context__views legend {
+  font-weight: 650;
+  margin-block-end: 0.75rem;
+}
+
+.colour-context__views label,
+.colour-context__reveal {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 0.65rem;
+  line-height: 1.5;
+  min-block-size: 2.75rem;
+}
+
+.colour-context__views label {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  padding: 0.55rem 0.85rem;
+}
+
+.colour-context__views label:has(input:checked) {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.colour-context input {
+  accent-color: var(--accent);
+}
+
+.colour-context input:is([type="radio"], [type="checkbox"]) {
+  block-size: 1.15rem;
+  flex: 0 0 1.15rem;
+  inline-size: 1.15rem;
+  margin: 0;
+}
+
+.colour-context__sliders {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.colour-context__control > div {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  justify-content: space-between;
+}
+
+.colour-context__control output,
+.colour-context code {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.colour-context input[type="range"] {
+  display: block;
+  inline-size: 100%;
+  margin: 0.5rem 0 0;
+  min-block-size: 2.75rem;
+}
+
+.colour-context input:disabled {
+  cursor: not-allowed;
+}
+
+.colour-context__actions .ui-button {
+  max-inline-size: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.colour-context__values {
+  background: var(--panel);
+  border-inline-start: 3px solid var(--accent-text);
+  margin-block-start: 1.25rem;
+  padding: 0.5rem 1.25rem;
+}
+
+.colour-context__values code {
+  overflow-wrap: anywhere;
+}
+
+.colour-context__status {
+  min-block-size: 1.6em;
+}
+
+.colour-context__reading {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.colour-context__reading > section {
+  min-inline-size: 0;
+}
+
+.colour-context__activity {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.colour-context li {
+  margin-block: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .colour-context__reading {
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .colour-context__sliders {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colour-context__views {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
