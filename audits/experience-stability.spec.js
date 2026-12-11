@@ -5,6 +5,9 @@ const ADOPTED_ROUTES = [
   ['/en/about/', 'about'],
   ['/en/privacy/', 'privacy'],
   ['/en/browser-timing-explorer/', 'timing-explorer', 'browser-timing-explorer'],
+  ['/en/colour-context-explorer/', 'colour-context-explorer'],
+  ['/en/research/', 'research-index', 'research'],
+  ['/en/results-and-repeatability/', 'results-repeatability', 'results-and-repeatability'],
 ];
 
 for (const [route, view, hydrated = view] of ADOPTED_ROUTES) {

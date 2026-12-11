@@ -46,6 +46,23 @@ Each guide links to its research sources and explains the limits of the
 corresponding browser task. Published translations are available through the
 language selector on the site.
 
+### Research and result interpretation
+
+The [annotated research index](https://sense6.net/en/research/) groups 19 papers
+by topic and explains each source's contribution and limits. It distinguishes
+sources already used by the experiments from further reading.
+
+[Why did my result change?](https://sense6.net/en/results-and-repeatability/)
+explains comparability, ordinary run variation, practice, device differences,
+and model intervals, with fictional examples and a fair-repeat checklist.
+
+The [Colour Context Explorer](https://sense6.net/en/colour-context-explorer/)
+lets you change two surrounds while the encoded target colours remain equal.
+Remove the context or bring the patches together to inspect the construction.
+It is an original teaching demonstration with no score or saved result.
+
+These three resources are currently in English and are linked from Learn.
+
 ### Browser Timing Explorer
 
 The [Browser Timing Explorer](https://sense6.net/en/browser-timing-explorer/)

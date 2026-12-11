@@ -27,6 +27,7 @@ export const RESEARCH_SECTIONS = Object.freeze([
     introduction:
       'Colour coordinates, a display stimulus and a conclusion about a person are different things.',
     links: [
+      { href: '/en/colour-context-explorer/', label: 'Colour Context Explorer' },
       { href: '/en/tetrachromacy-guide/', label: 'Tetrachromacy guide' },
       { href: '/en/color-blindness-guide/', label: 'Colour-vision guide' },
       { href: '/en/tetracromia/', label: 'Screen Colour Lab' },

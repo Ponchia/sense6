@@ -182,22 +182,8 @@ async function prepareInformationalRoute(route, locale) {
       navigate('', locale, { replace: true });
       return null;
     }
-    const [{ mountTimingExplorer, TIMING_EXPLORER_METADATA }, { timingExplorerPageData }] = await Promise.all(
-      [
-        import('./timing-explorer.js'),
-        import('./timing-explorer-seo.js'),
-        import('./styles/timing-explorer.css'),
-      ],
-    );
-    return {
-      mountRoute: () => mountTimingExplorer({ app, search: window.location.search }),
-      metadata: createRouteMetadata({
-        locale,
-        route,
-        ...TIMING_EXPLORER_METADATA,
-        structuredData: timingExplorerPageData(),
-      }),
-    };
+    const { prepareLearningResource } = await import('./learning-resource-routes.js');
+    return prepareLearningResource(route, { app, search: window.location.search });
   }
   if (route === 'journal') {
     const [{ renderJournal }, { journalCopy, prepareJournalCopy }] = await Promise.all([

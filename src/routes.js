@@ -9,11 +9,20 @@ export const LEARN_ROUTES = Object.freeze([
   'hearing-range-guide',
   'visual-acuity-guide',
 ]);
+export const ARTICLE_ROUTES = Object.freeze([
+  ...LEARN_ROUTES.filter((route) => route !== 'learn'),
+  'results-and-repeatability',
+]);
 export const UTILITY_ROUTES = Object.freeze(['about', 'journal', 'privacy']);
 export const NON_INDEXABLE_ROUTES = Object.freeze(['journal', 'privacy']);
 // Standalone resources publish only where complete content exists. They do not
 // inherit the experiment UI's twelve-language availability.
-export const ENGLISH_ONLY_ROUTES = Object.freeze(['browser-timing-explorer']);
+export const ENGLISH_ONLY_ROUTES = Object.freeze([
+  'browser-timing-explorer',
+  'colour-context-explorer',
+  'research',
+  'results-and-repeatability',
+]);
 export const STATIC_ADOPTED_ROUTES = Object.freeze([
   '',
   'about',
@@ -82,12 +91,7 @@ export function applyRouteMetadata(metadata, root = document) {
   if (!(canonical instanceof HTMLLinkElement)) throw new Error('Canonical link is unavailable');
   canonical.href = metadata.canonical;
   applyRobotsMetadata(root, metadata.indexable);
-  setMeta(
-    root,
-    'property',
-    'og:type',
-    LEARN_ROUTES.includes(metadata.route) && metadata.route !== 'learn' ? 'article' : 'website',
-  );
+  setMeta(root, 'property', 'og:type', ARTICLE_ROUTES.includes(metadata.route) ? 'article' : 'website');
   for (const link of root.querySelectorAll('link[rel="alternate"][hreflang]')) link.remove();
   const alternates = ENGLISH_ONLY_ROUTES.includes(metadata.route)
     ? []

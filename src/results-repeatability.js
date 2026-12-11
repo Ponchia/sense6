@@ -58,8 +58,8 @@ export function resultsRepeatabilityMarkup() {
       <div class="repeatability-guide__examples">
         <article class="repeatability-guide__example" aria-labelledby="repeatability-example-one">
           <p class="ui-eyebrow">Fictional example 1 · matching records</p>
-          <h3 id="repeatability-example-one">250 ms → 244 ms</h3>
-          <p>Imagine two usable Riflessi runs with the same scope and all recorded comparison fields matching. The second median is 6 ms shorter.</p>
+          <h3 id="repeatability-example-one">250 ms → 245 ms</h3>
+          <p>Imagine two usable Riflessi runs with the same scope and all recorded comparison fields matching. The second median is 5 ms shorter.</p>
           <p><strong>Supported reading:</strong> this recorded summary decreased. The difference alone cannot separate ordinary variation, familiarity with the task and a change in response performance. It does not establish meaningful improvement.</p>
         </article>
         <article class="repeatability-guide__example" aria-labelledby="repeatability-example-two">

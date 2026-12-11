@@ -2,6 +2,7 @@ import { CONTENT_DATES } from './content-dates.js';
 import { learnCatalog } from './learn-catalog.js';
 import { isLearnPublished } from './learn-publication.js';
 import { activateTimingIllustration, timingIllustrationMarkup } from './learn-timing-illustration.js';
+import { learningResourceCardsMarkup, relatedLearningResourcesMarkup } from './learning-resource-links.js';
 import { LEARN_ROUTES } from './routes.js';
 import { CREATOR_PROFILE_URL } from './site-identity.js';
 
@@ -109,6 +110,7 @@ function overviewMarkup(content, ui, locale) {
       </section>${
         locale === 'en'
           ? `
+      ${learningResourceCardsMarkup()}
       ${timingExplorerResourceMarkup()}`
           : ''
       }
@@ -198,7 +200,7 @@ function articleMarkup(route, article, content, ui, locale) {
       <aside class="learn-boundary" aria-label="${esc(ui['Interpretation boundary'])}">
         <p>${esc(ui['Sense6 is a recreational browser lab, not a clinical or diagnostic test. Answers and measurements stay on your device.'])}</p>
       </aside>
-      <nav class="learn-further" aria-label="${esc(ui['Keep exploring'])}">
+      ${locale === 'en' ? `${relatedLearningResourcesMarkup(route)}\n      ` : ''}<nav class="learn-further" aria-label="${esc(ui['Keep exploring'])}">
         <div><span class="ui-eyebrow">${esc(ui['Another question'])}</span><a data-sense6-route="${relatedRoute}" href="/${locale}/${relatedRoute}/">${esc(relatedArticle.title)} →</a></div>
         <a data-sense6-route="learn" href="/${locale}/learn/">${esc(ui['\u2190 All research guides'])}</a>
       </nav>

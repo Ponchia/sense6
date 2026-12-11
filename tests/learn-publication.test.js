@@ -219,6 +219,7 @@ test('isolated activation exercises generation, loader, references and reciproca
     await writeFile(join(root, 'package.json'), '{"type":"module"}');
     const modules = [
       'learn.js',
+      'learning-resource-links.js',
       'learn-catalog.js',
       'learn-publication.js',
       'learn-seo.js',
