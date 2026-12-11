@@ -22,6 +22,7 @@ import { ROOT_GATEWAY, rootGatewayMarkup } from '../src/root-gateway.js';
 import { createRouteMetadata, LEARN_ROUTES, SITE_ORIGIN, UTILITY_ROUTES } from '../src/routes.js';
 import { HOME_METADATA } from '../src/site-copy.js';
 import { ENGLISH_EXPLAINER_COPY, STATIC_SEARCH_INTENT_COPY } from '../src/static-discovery.js';
+import { writeAudienceResource } from './audience-resource.mjs';
 import { assertNoNormalizedSelfRedirects } from './canonical-redirects.mjs';
 import { recordContentFingerprint, verifyContentFingerprints } from './content-fingerprints.mjs';
 import { recordEducationResourceFingerprint } from './education-page.mjs';
@@ -186,6 +187,7 @@ await writeTimingExplorerPage({ writePage, canonicalPaths, routeStyles });
 canonicalPaths.push(EDUCATION_RESOURCE);
 
 await recordEducationResourceFingerprint(DIST);
+await writeAudienceResource(DIST);
 
 await write404();
 await writeDiscoveryFiles();

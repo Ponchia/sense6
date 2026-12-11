@@ -2,6 +2,7 @@ import '@ponchia/ui';
 import { initThemeToggle } from '@ponchia/ui/behaviors';
 import './styles.css';
 
+import { recordPublicPage } from './audience.js';
 import { EXAM_BY_ID, EXAMS, loadExam } from './exams/registry.js';
 import { getLocale, initializeI18n, localeHref, localizedRoot, m, setLocale, t } from './i18n.js';
 import { isLearnPublished } from './learn-publication.js';
@@ -84,6 +85,7 @@ if (isRootGateway) {
     );
   }
   appElement.dataset.sense6Hydrated = 'language';
+  recordPublicPage('/');
 } else {
   startRouter(renderRoute);
   void renderRoute(currentLocation());
@@ -162,6 +164,7 @@ async function renderRoute({ route, locale }) {
       metadata,
     });
     if (!committed) return;
+    recordPublicPage(metadata.path);
     // Route IDs and approved anonymous metric IDs differ for Daltonia.
     const exam = EXAM_BY_ID.get(route);
     if (exam) trackMetric(METRIC_EVENTS.testViewed, exam.metricTest);
