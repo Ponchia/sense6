@@ -166,6 +166,21 @@ future report action.
 Journal imports first validate and canonicalize the file, then show additions,
 duplicates, discarded additions, existing-entry evictions, and the resulting
 total. The journal writes only after explicit confirmation of that preview.
+
+Each journal entry defaults to the immediately preceding earlier run from the
+same instrument. A person can select another earlier run; its date, scope, and
+comparison status identify the chosen baseline. Selection exists only in the
+mounted journal, and deletion or import reconciles it against the current
+entries. The comparison model remains authoritative for method, scope, setup,
+and measurement compatibility. Selecting a different baseline cannot override
+those guards or turn a difference into evidence of improvement.
+
+Journal rerenders preserve the active control when it survives and choose a
+nearby journal control when its row is removed. An asynchronous import checks
+current focus before rerendering so it does not pull focus away from another
+part of the page. A stored current Riflessi Signal profile can reopen its
+existing Signal route; the normal preparation and readiness checks still run.
+
 Displayed model intervals remain descriptive output. A journal entry records a
 value, a unit, an optional model interval, and an optional measurement bound —
 never a combinable uncertainty. No Sense6 instrument can produce one: the

@@ -1,14 +1,14 @@
 # Sense6 roadmap
 <!-- vale Vale.Spelling = NO -->
 
-Status: current, 2026-11-21
+Status: current, 2026-12-11
 
 Lifecycle: current
 
 This document records the current product and engineering priorities for
 Sense6. It does not promise release dates.
 
-## Current focus — useful organic discovery (November 2026)
+## Current focus — useful discovery and repeat-run usability (December 2026)
 
 The weekend of 9–11 October added five sourced Sense6 Learn guides, complete
 editions in all 12 site languages (72 Learn URLs), contextual experiment and
@@ -57,14 +57,20 @@ The journal now:
 - retains multiple versioned results for every experiment;
 - records a setup passport with the device, input mode, correction state, and
   other experiment-specific conditions needed to judge comparability;
+- defaults to the immediately preceding earlier run from the same instrument,
+  with an explicit selector for another earlier run and its date and scope;
 - labels two runs as comparable, comparable with caution, or not comparable;
 - shows per-measurement change and identifies bounded results;
+- preserves keyboard focus through journal updates and reopens stored current
+  Riflessi Signal profiles with the normal preparation gate;
 - keeps each instrument separate instead of producing a suite-wide score; and
 - exports and imports a documented local file without contacting a server.
 
 Automated tests cover schema validation, the 100-entry storage limit, malformed
 and future imports, idempotent merging, cross-locale rendering, individual and
 complete deletion, accessibility, and recording from all five experiments.
+Comparison selection keeps method, scope, setup, and legacy-result guards in
+force. It does not choose a best run or infer a meaningful improvement.
 
 ## Completed engineering foundations
 

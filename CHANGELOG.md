@@ -11,6 +11,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Private journal comparison selectors identify an earlier run by date and
+  scope. The immediately preceding run remains the default; selecting another
+  run retains all method, scope and setup compatibility checks.
+
 - Browser Timing Explorer: two hypothetical timing scenarios, independent
   refresh-interval arithmetic, shareable example settings and a printable
   20-minute activity. The English resource has substantive static HTML and
@@ -42,6 +46,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   and true transitive startup-bundle ratchets.
 
 ### Changed
+
+- Reviewed dependency updates, including Bronto UI, the browser test tooling,
+  Lighthouse, and patched glob/minimatch overrides. The six Playwright image
+  pins now match the locked browser package, and setup-node uses its reviewed
+  immutable release.
 
 - Clearer Japanese and Simplified Chinese explanations of the tetrachromacy
   guide's display limits and adaptive ending values, plus a German search title
@@ -89,6 +98,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   research history, decisions, runbooks, and bounded decomposition work.
 
 ### Fixed
+
+- Journal filtering, comparison selection, deletion and import retain sensible
+  keyboard focus instead of resetting navigation to the page. Current stored
+  Riflessi Signal runs reopen the existing Signal route through normal setup.
+- The scheduled passive-security policy explicitly classifies ZAP's
+  informational modern-application discovery hint; unknown findings still
+  retain their failing scan status.
 
 - Research guides expose the related experiment as a larger, wrapping touch
   target immediately after the short answer. Its setup and interpretation hint
