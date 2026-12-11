@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { audienceConfig } from '../src/audience-config.js';
 import { startWebAnalytics, WEB_ANALYTICS_ORIGIN, WEB_ANALYTICS_SITE } from '../src/web-analytics.js';
 
 function fakeDocument() {
@@ -34,8 +35,13 @@ test('only the exact canonical site loads web analytics, never previews or local
   }
 });
 
-test('a production page loads exactly one Cloudflare RUM beacon and no custom test events', () => {
+test('production uses one audience mode without duplicate Cloudflare collection', () => {
   const document = fakeDocument();
+  if (audienceConfig.enabled) {
+    assert.equal(startWebAnalytics({ hostname: WEB_ANALYTICS_SITE, document }), false);
+    assert.equal(document.scripts.length, 0);
+    return;
+  }
   assert.equal(startWebAnalytics({ hostname: WEB_ANALYTICS_SITE, document }), true);
   assert.equal(startWebAnalytics({ hostname: WEB_ANALYTICS_SITE, document }), false);
   assert.equal(document.scripts.length, 1);

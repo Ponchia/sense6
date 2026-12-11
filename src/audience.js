@@ -1,13 +1,17 @@
-import { AUDIENCE_LABELS, createAudienceMeasurement } from './audience-client.js';
+import { createAudienceMeasurement } from './audience-client.js';
 import { audienceConfig } from './audience-config.js';
-import { measurementsAllowed } from './measurement-policy.js';
+import { audienceLabels } from './audience-labels.js';
+import { bindAudiencePermission, inspectionMeasurementsAllowed } from './measurement-policy.js';
 
+const labels = { ...audienceLabels('en') };
 const audience = createAudienceMeasurement({
   ...audienceConfig,
-  suppressed: () => !measurementsAllowed(),
+  suppressed: () => !inspectionMeasurementsAllowed(),
 });
+if (audienceConfig.enabled) bindAudiencePermission(() => audience.state() === 'active');
 
-export function recordPublicPage(path) {
-  audience.attachControl(document.querySelector('.ui-sitefooter'), AUDIENCE_LABELS);
+export function recordPublicPage(path, locale = 'en') {
+  Object.assign(labels, audienceLabels(locale));
+  audience.attachControl(document.querySelector('.ui-sitefooter'), labels);
   audience.pageview(path);
 }

@@ -164,7 +164,7 @@ async function renderRoute({ route, locale }) {
       metadata,
     });
     if (!committed) return;
-    recordPublicPage(metadata.path);
+    recordPublicPage(metadata.path, locale);
     // Route IDs and approved anonymous metric IDs differ for Daltonia.
     const exam = EXAM_BY_ID.get(route);
     if (exam) trackMetric(METRIC_EVENTS.testViewed, exam.metricTest);

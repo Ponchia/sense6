@@ -186,8 +186,8 @@ await writeLearnPages({ writePage, canonicalPaths, routeStyles });
 await writeTimingExplorerPage({ writePage, canonicalPaths, routeStyles });
 canonicalPaths.push(EDUCATION_RESOURCE);
 
-await recordEducationResourceFingerprint(DIST);
 await writeAudienceResource(DIST);
+await recordEducationResourceFingerprint(DIST);
 
 await write404();
 await writeDiscoveryFiles();

@@ -1,3 +1,4 @@
+import { audienceConfig } from '../src/audience-config.js';
 import './related-guide.build.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -790,13 +791,21 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
   assert.match(lessonCss, /@media print/);
   const lessonJs = await readFile(new URL('education/browser-reaction-time/lesson.js', DIST), 'utf8');
   assert.ok(lessonJs.includes("addEventListener('click'"));
-  const appAnalytics = await readFile(new URL('../src/web-analytics.js', import.meta.url), 'utf8');
-  const appBeaconToken = appAnalytics.match(/const SITE_TOKEN = '([^']+)'/)?.[1];
-  assert.ok(appBeaconToken, 'the app must still define the production Web Analytics token');
-  assert.ok(lessonJs.includes(appBeaconToken), 'classroom page must use the existing analytics site token');
-  assert.ok(lessonJs.includes("hostname === 'sense6.net'"));
-  assert.ok(lessonJs.includes("getAll('metrics').includes('off')"));
-  assert.match(lessonJs, /spa: false/);
+  if (audienceConfig.enabled) {
+    assert.doesNotMatch(lessonJs, /cloudflareinsights|cfBeacon|createElement\('script'\)/);
+    assert.equal((lesson.match(/src="\/audience-static\.js"/g) ?? []).length, 1);
+    const audienceEntry = await readFile(new URL('audience-static.js', DIST), 'utf8');
+    assert.ok(audienceEntry.includes("getAll('metrics').includes('off')"));
+    assert.ok(audienceEntry.includes('audience.pageview(location.pathname)'));
+  } else {
+    const appAnalytics = await readFile(new URL('../src/web-analytics.js', import.meta.url), 'utf8');
+    const appBeaconToken = appAnalytics.match(/const SITE_TOKEN = '([^']+)'/)?.[1];
+    assert.ok(appBeaconToken, 'the app must still define the production Web Analytics token');
+    assert.ok(lessonJs.includes(appBeaconToken), 'classroom page must use the existing analytics site token');
+    assert.ok(lessonJs.includes("hostname === 'sense6.net'"));
+    assert.ok(lessonJs.includes("getAll('metrics').includes('off')"));
+    assert.match(lessonJs, /spa: false/);
+  }
 
   const englishLearn = await readFile(new URL('en/learn/index.html', DIST), 'utf8');
   assert.ok(englishLearn.includes('href="/education/browser-reaction-time/"'));

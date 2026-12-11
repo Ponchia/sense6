@@ -1,3 +1,4 @@
+import { audienceConfig } from './audience-config.js';
 import { measurementsAllowed } from './measurement-policy.js';
 
 /**
@@ -13,6 +14,7 @@ const SITE_TOKEN = 'f57709663e3a4d92ba4a492c242cf90b';
 
 /** @param {{ hostname?: string, search?: string, document?: Document }} context */
 export function startWebAnalytics({ hostname, search, document: doc } = {}) {
+  if (audienceConfig.enabled) return false;
   const resolvedHostname = hostname ?? (typeof window === 'undefined' ? '' : window.location.hostname);
   const resolvedDocument = doc ?? (typeof document === 'undefined' ? undefined : document);
   if (!measurementsAllowed({ search: search ?? globalThis.location?.search })) return false;
