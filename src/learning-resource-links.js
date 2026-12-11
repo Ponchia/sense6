@@ -38,6 +38,19 @@ export function learningResourceCardsMarkup() {
   </section>`;
 }
 
+/** The homepage and Learn hub expose the same published English resources. */
+export function learningResourceGalleryMarkup() {
+  return resources
+    .map(
+      (resource) => `<a data-sense6-route="${resource.route}" href="/en/${resource.route}/">
+          <span class="ui-eyebrow">${resource.eyebrow}</span>
+          <strong>${resource.title}</strong>
+          <span>${resource.description}</span>
+        </a>`,
+    )
+    .join('');
+}
+
 export function relatedLearningResourcesMarkup(route) {
   const colourGuide = ['tetrachromacy-guide', 'color-blindness-guide'].includes(route);
   const links = resources.filter((resource) => resource.route !== 'colour-context-explorer' || colourGuide);

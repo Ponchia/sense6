@@ -13,8 +13,9 @@ export const RESULTS_REPEATABILITY_METADATA = Object.freeze({
   title: 'My result changed. Did my perception change? | Sense6',
   description:
     'Understand browser-test variation, journal comparability, practice, setup changes and model intervals. Use fictional examples and a fair-repeat checklist.',
-  socialImage: '/social/sense6.png',
-  socialImageAlt: 'Sense6 browser perception experiments',
+  socialImage: '/social/results-and-repeatability.png',
+  socialImageAlt:
+    'Fictional 250 ms and 245 ms results shown as an example to interpret, not an improvement claim.',
   datePublished: '2026-12-11',
   dateModified: '2026-12-11',
   references: SOURCE_IDS.map((id) => {

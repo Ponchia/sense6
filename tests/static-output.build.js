@@ -121,7 +121,14 @@ test('the timing resource is useful without scripts and publishes only its compl
 });
 
 test('original teaching resources publish distinct 1200x630 previews', async () => {
-  const cards = ['browser-timing-explorer', 'browser-reaction-time-classroom'];
+  const cards = [
+    'browser-timing-explorer',
+    'browser-reaction-time-classroom',
+    'research',
+    'results-and-repeatability',
+    'colour-context-explorer',
+    'display-colour-guide',
+  ];
   for (const card of cards) {
     const png = await readFile(new URL('social/' + card + '.png', DIST));
     const svg = await readFile(new URL('social/' + card + '.svg', DIST), 'utf8');
@@ -131,6 +138,21 @@ test('original teaching resources publish distinct 1200x630 previews', async () 
     assert.equal(png.readUInt32BE(20), 630, card + ' height');
     assert.match(svg, /width="1200" height="630"/);
   }
+});
+
+test('learning previews keep encoded colours equal and identify invented results', async () => {
+  const colour = await readFile(new URL('social/colour-context-explorer.svg', DIST), 'utf8');
+  const patches = [...colour.matchAll(/<rect\b[^>]*data-social-patch="[ab]"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(patches.length, 2);
+  for (const patch of patches) {
+    assert.match(patch, /fill="#808080"/);
+    assert.doesNotMatch(patch, /opacity=|filter=|url\(/);
+  }
+  const repeatability = await readFile(new URL('social/results-and-repeatability.svg', DIST), 'utf8');
+  assert.match(repeatability, /FICTIONAL EXAMPLE/);
+  assert.match(repeatability, />250<\/text>/);
+  assert.match(repeatability, />245<\/text>/);
+  assert.match(repeatability, /no improvement claim/);
 });
 
 test('IndexNow root ownership proof is copied into the production artifact unchanged', async () => {

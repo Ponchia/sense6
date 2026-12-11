@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+    <title>DISPLAY COLOUR GUIDE — Colour on your screen</title>
+    <defs>
+      <linearGradient id="resource-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11131a"/><stop offset="1" stop-color="#202433"/></linearGradient>
+    </defs>
+    <rect width="1200" height="630" fill="url(#resource-bg)"/>
+    <rect x="74" y="126" width="72" height="6" rx="3" fill="#ff75a7"/>
+    <text x="74" y="92" fill="#ff75a7" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">DISPLAY COLOUR GUIDE</text>
+    <text x="72" y="222" fill="#f6f7fb" font-family="Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">Colour on</text><text x="72" y="300" fill="#f6f7fb" font-family="Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">your screen</text>
+    <text x="76" y="374" fill="#c9cedd" font-family="Arial, sans-serif" font-size="23">Encoded colour and display limits.</text><text x="76" y="412" fill="#c9cedd" font-family="Arial, sans-serif" font-size="23">Capability is not calibration.</text>
+    <g font-family="Arial, sans-serif">
+      <text x="918" y="161" text-anchor="middle" fill="#c9cedd" font-size="16" letter-spacing="2">ENCODED VALUES</text>
+      <circle cx="788" cy="219" r="30" fill="#b53d58"/>
+      <circle cx="918" cy="219" r="30" fill="#287761"/>
+      <circle cx="1048" cy="219" r="30" fill="#4769ac"/>
+      <text x="788" y="228" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">R</text>
+      <text x="918" y="228" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">G</text>
+      <text x="1048" y="228" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">B</text>
+      <text x="788" y="280" text-anchor="middle" fill="#c9cedd" font-size="20">128</text>
+      <text x="918" y="280" text-anchor="middle" fill="#c9cedd" font-size="20">128</text>
+      <text x="1048" y="280" text-anchor="middle" fill="#c9cedd" font-size="20">128</text>
+      <path d="M788 297 V316 H1048 V297 M918 297 V337" fill="none" stroke="#8f96aa" stroke-width="2"/>
+      <rect x="818" y="339" width="200" height="83" rx="6" fill="#808080" stroke="#c9cedd" stroke-width="2"/>
+      <path d="M918 424 V438 M880 440 H956" fill="none" stroke="#c9cedd" stroke-width="3"/>
+      <text x="918" y="388" text-anchor="middle" fill="#11131a" font-size="20" font-weight="700">DISPLAY</text>
+      <text x="918" y="481" text-anchor="middle" fill="#ff75a7" font-size="18">Capability ≠ calibration</text>
+    </g>
+    <text x="74" y="548" fill="#f6f7fb" font-family="Arial, sans-serif" font-size="28" font-weight="700">Sense<tspan fill="#ff75a7">6</tspan></text>
+    <text x="176" y="548" fill="#8f96aa" font-family="Arial, sans-serif" font-size="18">sense6.net</text>
+    <text x="1124" y="548" text-anchor="end" fill="#8f96aa" font-family="Arial, sans-serif" font-size="17">Explore. Read. Understand.</text>
+  </svg>

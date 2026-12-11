@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+    <title>ANNOTATED RESEARCH INDEX — Perception research</title>
+    <defs>
+      <linearGradient id="resource-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11131a"/><stop offset="1" stop-color="#202433"/></linearGradient>
+    </defs>
+    <rect width="1200" height="630" fill="url(#resource-bg)"/>
+    <rect x="74" y="126" width="72" height="6" rx="3" fill="#4cc9f0"/>
+    <text x="74" y="92" fill="#4cc9f0" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">ANNOTATED RESEARCH INDEX</text>
+    <text x="72" y="222" fill="#f6f7fb" font-family="Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">Perception</text><text x="72" y="300" fill="#f6f7fb" font-family="Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">research</text>
+    <text x="76" y="374" fill="#c9cedd" font-family="Arial, sans-serif" font-size="23">Methods, findings and limits.</text><text x="76" y="412" fill="#c9cedd" font-family="Arial, sans-serif" font-size="23">Follow an annotated reading index.</text>
+    <g font-family="Arial, sans-serif">
+      <rect x="720" y="166" width="404" height="50" rx="8" fill="#151820" stroke="#455065"/>
+      <circle cx="746" cy="191" r="6" fill="#4cc9f0"/>
+      <text x="768" y="197" fill="#f6f7fb" font-size="18" letter-spacing="2">COLOUR</text><rect x="720" y="229" width="404" height="50" rx="8" fill="#151820" stroke="#455065"/>
+      <circle cx="746" cy="254" r="6" fill="#4cc9f0"/>
+      <text x="768" y="260" fill="#f6f7fb" font-size="18" letter-spacing="2">HEARING</text><rect x="720" y="292" width="404" height="50" rx="8" fill="#151820" stroke="#455065"/>
+      <circle cx="746" cy="317" r="6" fill="#4cc9f0"/>
+      <text x="768" y="323" fill="#f6f7fb" font-size="18" letter-spacing="2">TIMING</text><rect x="720" y="355" width="404" height="50" rx="8" fill="#151820" stroke="#455065"/>
+      <circle cx="746" cy="380" r="6" fill="#4cc9f0"/>
+      <text x="768" y="386" fill="#f6f7fb" font-size="18" letter-spacing="2">VISUAL DETAIL</text>
+      <text x="720" y="466" fill="#4cc9f0" font-size="19">CONTRIBUTION + LIMIT</text>
+    </g>
+    <text x="74" y="548" fill="#f6f7fb" font-family="Arial, sans-serif" font-size="28" font-weight="700">Sense<tspan fill="#4cc9f0">6</tspan></text>
+    <text x="176" y="548" fill="#8f96aa" font-family="Arial, sans-serif" font-size="18">sense6.net</text>
+    <text x="1124" y="548" text-anchor="end" fill="#8f96aa" font-family="Arial, sans-serif" font-size="17">Explore. Read. Understand.</text>
+  </svg>
