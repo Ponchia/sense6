@@ -393,28 +393,17 @@
   min-inline-size: 0;
 }
 
-.au-safety-meter {
-  align-items: end;
-  block-size: clamp(8rem, 16vw, 12rem);
+.au-safety__reminder {
   border-block-end: 1px solid color-mix(in srgb, var(--method-ink) 32%, transparent);
-  display: grid;
-  gap: clamp(2px, 0.5vw, 0.6rem);
-  grid-template-columns: repeat(12, 1fr);
-  position: relative;
+  padding-block-end: 1.5rem;
 }
 
-.au-safety-meter i {
-  background: #4cc9f0;
-  block-size: calc(12% + var(--level) * 6%);
-  opacity: calc(0.25 + var(--level) * 0.06);
-}
-
-.au-safety-meter span {
+.au-safety__reminder strong {
   color: #4cc9f0;
+  display: block;
   font-family: var(--display);
-  inset-block-start: 0;
-  inset-inline-end: 0;
-  position: absolute;
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  line-height: 1.15;
 }
 
 .au-safety__copy > p {
@@ -584,10 +573,10 @@
   color: var(--accent-text);
   display: block;
   font-family: var(--sans);
-  font-size: clamp(4.5rem, 9vw, 8rem);
-  letter-spacing: -0.07em;
-  line-height: 1;
-  margin-block: 2rem 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-block: 1.5rem 0.5rem;
 }
 
 .au-setup__rules > p {
@@ -1258,10 +1247,6 @@
 
   .au-results__hero h1 {
     font-size: clamp(1.9rem, 9vw, 2.75rem);
-  }
-
-  .au-setup__rules > strong {
-    font-size: clamp(3rem, 20vw, 4.5rem);
   }
 
   .au-metric,

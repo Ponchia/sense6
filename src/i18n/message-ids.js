@@ -20,6 +20,13 @@ export const MESSAGE_SOURCES = Object.freeze({
   'gallery.testIncludes': 'What this test includes',
   'boundary.recreational':
     'Experimental perception tests for curiosity and fun—not medical tests or diagnoses.',
+  'safety.udito.referenceHeading': 'Set a quiet reference.',
+  'safety.udito.volumeSetup':
+    'Start with device volume low. Adjust it only until the reference is quiet and comfortable, then keep the volume unchanged for the whole run.',
+  'safety.udito.keepVolume': 'Keep volume unchanged.',
+  'safety.udito.referenceLabel': 'Quiet and comfortable',
+  'safety.udito.volumeLimit':
+    'The volume slider does not measure sound pressure. The browser cannot know dB SPL.',
 });
 
 /** @typedef {keyof typeof MESSAGE_SOURCES} MessageId */
