@@ -100,8 +100,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Fixed
 
 - Journal filtering, comparison selection, deletion and import retain sensible
-  keyboard focus instead of resetting navigation to the page. Current stored
-  Riflessi Signal runs reopen the existing Signal route through normal setup.
+  keyboard focus. Deleting a run moves focus to the next surviving run, a
+  previous run, or an enabled toolbar control; pending imports respect focus
+  moved elsewhere. Current stored Riflessi Signal runs reopen the existing
+  Signal route through normal setup.
 - The scheduled passive-security policy explicitly classifies ZAP's
   informational modern-application discovery hint; unknown findings still
   retain their failing scan status.
