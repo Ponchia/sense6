@@ -22,11 +22,11 @@
 #   en-tetracromia-desktop-chromium-linux.png  # new hero layout, PR #58
 #
 
-en-mobile-chromium-linux.png  # 21 Nov educational growth: English gallery now offers two clear resource pathways below the existing guide cards, stacked at mobile widths; no experiment or translation behavior changes
-en-learn-desktop-chromium-linux.png  # 11 Dec research package: add three complete English learning resource cards after the five existing guides; existing scientific review dates and translations remain intact
-en-learn-mobile-chromium-linux.png  # 11 Dec research package: the annotated index, repeatability guide and colour explorer cards stack within the existing Learn reading flow at 320px
-en-color-blindness-guide-desktop-chromium-linux.png  # 11 Dec research package: add contextual colour explorer, repeatability guide and annotated research links after the existing interpretation boundary
-en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec research package: the same contextual learning links wrap in the reading flow at 320px with accessible focus and no overflow
+en-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the expanded English resource grid stacks in the existing mobile reading flow with direct research, repeatability, colour context and display-colour links
+en-learn-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: distinguish the English hub update from article review dates and add the fourth resource card for display colour
+en-learn-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the honest hub update label and four-resource grid wrap in the existing 320px Learn flow
+en-color-blindness-guide-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: add the display-colour explanation to the contextual learning links for the colour-vision guide
+en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the added display-colour resource link wraps within the existing colour-vision reading flow at 320px
 
 en-journal-desktop-chromium-linux.png  # first-time journal starter moves beside introduction, ahead of export details
 en-journal-mobile-chromium-linux.png   # starter becomes immediately available before long privacy/export disclosure
@@ -47,8 +47,10 @@ en-privacy-desktop-chromium-linux.png  # explicitly disclosed Cloudflare RUM int
 en-privacy-mobile-chromium-linux.png  # expanded multilingual Cloudflare RUM disclosure intentionally increases the full mobile privacy page height; no measurement flows or visual experiment surfaces change
 root-desktop-chromium-linux.png  # language gateway heading now names seeing, hearing and reacting to match the localized galleries
 root-mobile-chromium-linux.png  # revised language gateway heading wraps at 320px while preserving every language choice
-en-desktop-chromium-linux.png  # 21 Nov educational growth: replace the small timing-only footer link with distinct, readable interactive and printable-classroom resource cards; existing experiment discovery remains unchanged
+en-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: retain the three guide cards and add four concise learning resources to the existing homepage resource grid beside timing and classroom pathways
 
 en-browser-timing-explorer-desktop-chromium-linux.png  # 21 Nov first-visitor improvement: both fictional-comparison and optional real-task routes move beside the introductory question; concise model answer follows, without changing measurement logic
 en-browser-timing-explorer-mobile-chromium-linux.png  # 21 Nov 320px first-screen improvement: the main comparison link and optional real-task path appear before long explanatory text, with no overflow or hidden safeguards
 en-udito-desktop-chromium-linux.png  # 11 Dec Udito wording correction: replace the percentage meter and ceiling with quiet comfortable reference and unchanged device-setting guidance
+en-colour-context-explorer-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: add an explanatory return link from encoded colour values to the new display-colour guide
+en-colour-context-explorer-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the new display-colour explanation link wraps in the explorer reading section at 320px

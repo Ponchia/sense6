@@ -8,6 +8,13 @@ const resources = [
       'Change the surroundings, reveal the encoded colour values, and compare the same two patches side by side.',
   },
   {
+    route: 'display-colour-guide',
+    eyebrow: 'Screens and viewing conditions',
+    title: 'Why do colours look different on different screens?',
+    description:
+      'Understand RGB values, reported gamut and viewing conditions, then prepare a more interpretable repeat.',
+  },
+  {
     route: 'results-and-repeatability',
     eyebrow: 'Understanding a result',
     title: 'Why did my result change?',
@@ -53,7 +60,10 @@ export function learningResourceGalleryMarkup() {
 
 export function relatedLearningResourcesMarkup(route) {
   const colourGuide = ['tetrachromacy-guide', 'color-blindness-guide'].includes(route);
-  const links = resources.filter((resource) => resource.route !== 'colour-context-explorer' || colourGuide);
+  const links = resources.filter(
+    (resource) =>
+      !['colour-context-explorer', 'display-colour-guide'].includes(resource.route) || colourGuide,
+  );
   return `<nav class="learn-resource-navigation" aria-label="Related learning resources">
     <p class="ui-eyebrow">Continue learning</p>
     <ul>${links.map((resource) => `<li><a data-sense6-route="${resource.route}" href="/en/${resource.route}/">${resource.title}</a></li>`).join('')}</ul>

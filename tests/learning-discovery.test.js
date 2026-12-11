@@ -57,7 +57,12 @@ test('the English homepage exposes new learning resources and keeps existing tea
       learnInfo: locale === 'en' ? null : learnCatalog(locale),
     });
   const english = gallery('en');
-  for (const route of ['colour-context-explorer', 'research', 'results-and-repeatability']) {
+  for (const route of [
+    'colour-context-explorer',
+    'display-colour-guide',
+    'research',
+    'results-and-repeatability',
+  ]) {
     assert.ok(english.includes(`href="/en/${route}/"`), `homepage exposes ${route}`);
     assert.ok(learnMarkup('learn').includes(`href="/en/${route}/"`), `hub exposes ${route}`);
   }
@@ -68,5 +73,8 @@ test('the English homepage exposes new learning resources and keeps existing tea
   }
   const italian = gallery('it');
   assert.ok(italian.includes('href="/it/learn/"'));
-  assert.doesNotMatch(italian, /colour-context-explorer|results-and-repeatability|\/en\/research\//);
+  assert.doesNotMatch(
+    italian,
+    /colour-context-explorer|display-colour-guide|results-and-repeatability|\/en\/research\//,
+  );
 });

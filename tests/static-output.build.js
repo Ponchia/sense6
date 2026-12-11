@@ -845,10 +845,10 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
   assert.ok(!italianLearn.includes('href="/education/browser-reaction-time/"'));
 
   const gallery = await readFile(new URL('en/index.html', DIST), 'utf8');
-  assert.ok(gallery.includes('aria-label="Interactive and classroom learning resources"'));
+  assert.ok(gallery.includes('aria-label="More learning resources"'));
   assert.ok(gallery.includes('href="/education/browser-reaction-time/"'));
   assert.ok(gallery.includes('href="/en/browser-timing-explorer/"'));
-  assert.ok(!italianLearn.includes('aria-label="Interactive and classroom learning resources"'));
+  assert.ok(!italianLearn.includes('aria-label="More learning resources"'));
   const italianGallery = await readFile(new URL('it/index.html', DIST), 'utf8');
   assert.ok(!italianGallery.includes('href="/education/browser-reaction-time/"'));
   assert.match(
