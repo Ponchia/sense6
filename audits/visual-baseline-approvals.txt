@@ -25,8 +25,8 @@
 en-mobile-chromium-linux.png  # 21 Nov educational growth: English gallery now offers two clear resource pathways below the existing guide cards, stacked at mobile widths; no experiment or translation behavior changes
 en-learn-desktop-chromium-linux.png  # combines the new 25-minute classroom worksheet and separate Browser Timing Explorer on English Learn, with honest dates and unchanged existing studies
 en-learn-mobile-chromium-linux.png  # both new educational links extend the Learn mobile page naturally, preserving source-backed guides, navigation and reading order
-en-color-blindness-guide-desktop-chromium-linux.png  # editorial rewrite: remove redundant callouts and triads; reduce source-link noise and simplify reading layout
-en-color-blindness-guide-mobile-chromium-linux.png  # mobile editorial hierarchy and source-navigation changes with unchanged experimental boundaries
+en-color-blindness-guide-desktop-chromium-linux.png  # 11 Dec guide journey: the existing early experiment link becomes the standard button with its setup hint retained; scientific copy and reading order remain unchanged
+en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec guide journey: a wrapping, full-width experiment button provides a minimum 48px touch target after the short answer; setup and interpretation limits remain adjacent
 
 en-journal-desktop-chromium-linux.png  # first-time journal starter moves beside introduction, ahead of export details
 en-journal-mobile-chromium-linux.png   # starter becomes immediately available before long privacy/export disclosure

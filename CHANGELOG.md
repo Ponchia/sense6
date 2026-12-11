@@ -52,9 +52,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Clearer homepage language and experiment search titles across all 12 UI
   languages. Gallery cards describe the activities visitors can try; experiment
   methods, setup, consent and interpretation boundaries remain unchanged.
-- Exact canonical redirects for doubled slashes on known indexable pages,
-  retaining query parameters and existing locale aliases. Unknown paths remain
-  missing pages.
+- Canonical identity stays consistent when Cloudflare normalizes repeated
+  slashes. Authored locale aliases remain; generated slash-alias redirects were
+  removed after causing canonical self-redirects. Build checks reject their
+  reintroduction, and the production canary requires direct canonical responses.
 
 - Public repository maintenance now documents the completed hosted launch,
   sponsorship and branch-cleanup controls; package metadata includes the
@@ -89,6 +90,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Research guides expose the related experiment as a larger, wrapping touch
+  target immediately after the short answer. Its setup and interpretation hint
+  is also the link's accessible description; opening it still leads to the
+  normal experiment introduction and unchecked setup confirmation.
 - Acutezza keypad and Riflessi response controls include visible shortcuts
   and instructions in accessible names while retaining localized purpose labels.
   PR smoke checks now cover the affected runner accessibility states.

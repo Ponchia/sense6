@@ -209,8 +209,8 @@
   margin: 0;
 }
 
-/* The related experiment stays reachable after the short answer on mobile.
-   The methods, sources, and experiment setup hint remain farther down. */
+/* Keep the experiment's touch target and setup boundary together after the
+   short answer. The full methods and sources remain in the reading flow. */
 .learn-answer__try {
   display: grid;
   gap: 0.5rem;
@@ -218,13 +218,15 @@
   min-inline-size: 0;
 }
 
-.learn-answer__try a {
-  color: var(--accent-text);
+.learn-answer__try .ui-button {
   font-size: clamp(1rem, 1.7vw, 1.15rem);
-  font-weight: 700;
+  justify-self: start;
   line-height: 1.5;
+  max-inline-size: 100%;
+  min-block-size: 3rem;
   overflow-wrap: anywhere;
-  text-underline-offset: 0.2em;
+  text-align: center;
+  white-space: normal;
 }
 
 .learn-answer__try .learn-answer__try-note {
@@ -299,6 +301,10 @@
 }
 
 @media (max-width: 680px) {
+  .learn-answer__try .ui-button {
+    justify-self: stretch;
+  }
+
   .learn-contents ol {
     grid-template-columns: minmax(0, 1fr);
   }

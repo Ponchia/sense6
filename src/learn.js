@@ -35,6 +35,8 @@ export function learnMetadata(route, locale = 'en') {
     dateModified: [
       editorialDate,
       resourceDate,
+      // A navigation improvement is a public page change, not a new review.
+      route !== 'learn' ? CONTENT_DATES.learnNavigation : '',
       locale === 'en' && route === 'learn' ? CONTENT_DATES.learnIndexEn : '',
     ]
       .sort()
@@ -143,8 +145,8 @@ function articleMarkup(route, article, content, ui, locale) {
         <h2 id="answer-title">${esc(ui['Short answer'])}</h2>
         <p>${esc(article.summary)}</p>
         <div class="learn-answer__try">
-          <a class="ui-link" data-learn-early-experiment href="${esc(experimentPath)}">${esc(article.experiment.title)} →</a>
-          <p class="learn-answer__try-note">${esc(article.experiment.hint)}</p>
+          <a class="ui-button" data-learn-early-experiment href="${esc(experimentPath)}" aria-describedby="learn-experiment-hint">${esc(article.experiment.title)} →</a>
+          <p class="learn-answer__try-note" id="learn-experiment-hint">${esc(article.experiment.hint)}</p>
         </div>
       </section>
       <nav class="learn-contents" aria-label="${esc(ui['On this page'])}">
