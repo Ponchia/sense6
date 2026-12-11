@@ -15,4 +15,43 @@ export function createMeasurementPolicy(initialLocation = globalThis.location) {
   return (location = globalThis.location) => !excludedAtLoad && !hasInspectionFlag(location);
 }
 
-export const measurementsAllowed = createMeasurementPolicy();
+export const inspectionMeasurementsAllowed = createMeasurementPolicy();
+
+/** @type {(() => boolean) | undefined} */
+let audiencePermission;
+
+/** @param {(() => boolean) | undefined} readPermission */
+export function bindAudiencePermission(readPermission) {
+  audiencePermission = readPermission;
+}
+
+/**
+ * Both audience and anonymous product counters honour the visitor's objection.
+ * @param {{ navigator: { doNotTrack?: string | null, globalPrivacyControl?: boolean }, doNotTrack?: string | null, localStorage: Pick<Storage, 'getItem'> } | undefined} [environment]
+ */
+export function statisticsPreferenceAllows(environment = globalThis.window) {
+  // No browser measurement is emitted by the static-generation/test environment.
+  if (!environment) return true;
+  const nav = environment.navigator;
+  if (nav.doNotTrack === '1' || environment.doNotTrack === '1' || nav.globalPrivacyControl === true) {
+    return false;
+  }
+  try {
+    return environment.localStorage.getItem('audience:sense6:disabled') !== '1';
+  } catch {
+    return false;
+  }
+}
+
+/** @param {{ search?: string } | undefined} [location] */
+export function measurementsAllowed(location = globalThis.location) {
+  try {
+    return (
+      inspectionMeasurementsAllowed(location) &&
+      statisticsPreferenceAllows() &&
+      (audiencePermission?.() ?? true)
+    );
+  } catch {
+    return false;
+  }
+}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
 import { EXAMS } from '../src/exams/registry.js';
+import { bindAudiencePermission } from '../src/measurement-policy.js';
 import {
   isAllowedMetric,
   isLoopbackMetricOrigin,
@@ -174,4 +174,71 @@ test('explicit inspection URLs never send product metrics, even on production', 
     );
   }
   assert.equal(requests, 0);
+});
+
+test('browser objection and privacy signals stop actual product counter requests', async () => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  let requests = 0;
+  const fetchImpl = async () => {
+    requests += 1;
+    return { ok: true };
+  };
+  const allowedStorage = { getItem: () => null };
+  const cases = [
+    { navigator: { doNotTrack: '1' }, localStorage: allowedStorage },
+    { navigator: { globalPrivacyControl: true }, localStorage: allowedStorage },
+    { navigator: {}, doNotTrack: '1', localStorage: allowedStorage },
+    {
+      navigator: {},
+      localStorage: {
+        getItem: (key) => {
+          assert.equal(key, 'audience:sense6:disabled');
+          return '1';
+        },
+      },
+    },
+    {
+      navigator: {},
+      localStorage: {
+        getItem: () => {
+          throw new Error('blocked');
+        },
+      },
+    },
+  ];
+  try {
+    for (const environment of cases) {
+      Object.defineProperty(globalThis, 'window', { value: environment, configurable: true });
+      assert.equal(
+        await sendMetric(METRIC_EVENTS.testStarted, METRIC_TESTS.riflessi, fetchImpl, PRODUCTION_LOCATION),
+        false,
+      );
+    }
+    assert.equal(requests, 0);
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'window', descriptor);
+    else delete globalThis.window;
+  }
+});
+
+test('a document-level audience refusal also stops product counts when storage cannot save it', async () => {
+  let requests = 0;
+  try {
+    bindAudiencePermission(() => false);
+    assert.equal(
+      await sendMetric(
+        METRIC_EVENTS.testStarted,
+        METRIC_TESTS.riflessi,
+        async () => {
+          requests += 1;
+          return { ok: true };
+        },
+        PRODUCTION_LOCATION,
+      ),
+      false,
+    );
+    assert.equal(requests, 0);
+  } finally {
+    bindAudiencePermission(undefined);
+  }
 });

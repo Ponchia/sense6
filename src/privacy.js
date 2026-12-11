@@ -1,3 +1,5 @@
+import { audienceConfig } from './audience-config.js';
+import { audiencePrivacyCopy } from './audience-copy.js';
 import { loadSupplementalLocale, supplementalPrivacy } from './locales/supplemental.js';
 
 const PRIVACY_EMAIL = 'privacy@sense6.net';
@@ -433,7 +435,8 @@ export function privacyMarkup(copy, localeHref, locale) {
 }
 
 export function privacyCopy(locale) {
-  return PRIVACY_COPY[locale] ?? supplementalPrivacy(locale) ?? PRIVACY_COPY.en;
+  const copy = PRIVACY_COPY[locale] ?? supplementalPrivacy(locale) ?? PRIVACY_COPY.en;
+  return audienceConfig.enabled ? audiencePrivacyCopy(copy, locale) : copy;
 }
 
 /** @param {string} locale */
