@@ -4,4 +4,5 @@
 10055	IGNORE	Inline style attributes position generated visual stimuli; scripts remain nonce-free and hash-pinned.
 10096	IGNORE	Research constants in versioned JavaScript are not event timestamps or sensitive data.
 10098	IGNORE	Wildcard CORS exposes only the same public static resources available without credentials.
+10109	IGNORE	Informational modern-app detection requires no application remediation: https://www.zaproxy.org/docs/alerts/10109/
 90004	IGNORE	Cross-origin isolation is unnecessary because Sense6 uses no SharedArrayBuffer or embedded credentials.
