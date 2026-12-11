@@ -99,6 +99,15 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Imported journal IDs containing control characters keep their exact identity
+  through baseline selection, deletion, focus, and export. Browser controls use
+  transient tokens so one imported row cannot resolve to a normalized sibling.
+- Empty journal filters retain the saved-run count, show a scoped message, and
+  provide an All instruments action with keyboard focus recovery.
+- Journal comparison explanations cover every protocol field, required setup
+  conditions, and recorded eye coverage. Repeated messages appear once while
+  distinct cautions and the underlying comparison decisions remain intact.
+
 - Journal filtering, comparison selection, deletion and import retain sensible
   keyboard focus. Deleting a run moves focus to the next surviving run, a
   previous run, or an enabled toolbar control; pending imports respect focus

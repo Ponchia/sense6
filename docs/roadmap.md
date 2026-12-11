@@ -63,7 +63,11 @@ The journal now:
 - shows per-measurement change and identifies bounded results;
 - preserves keyboard focus through journal updates and reopens stored current
   Riflessi Signal profiles with the normal preparation gate;
-- keeps each instrument separate instead of producing a suite-wide score; and
+- keeps each instrument separate instead of producing a suite-wide score;
+- preserves imported run identifiers exactly while using transient tokens for
+  browser controls;
+- distinguishes a filter with no matches from an empty journal and provides
+  an All instruments recovery action; and
 - exports and imports a documented local file without contacting a server.
 
 Automated tests cover schema validation, the 100-entry storage limit, malformed

@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { legacyProtocolPassport, protocolPassport } from '../src/exams/protocols.js';
 import { journalCopy, prepareJournalCopy } from '../src/journal-copy.js';
+import { journalEntry, journalToken, selectJournalBaseline } from './helpers/journal.js';
 
 const signalOld = run('signal-old', '2026-07-01T12:00:00.000Z', 'signal', 260);
 const completeMiddle = run('complete-middle', '2026-07-02T12:00:00.000Z', 'complete', 250);
@@ -16,19 +17,24 @@ test('an explicit earlier baseline preserves protocol and setup guards @pr-smoke
   const foreign = {
     ...signalOld,
     id: 'foreign-old',
+    recordedAt: '2026-06-28T12:00:00.000Z',
     examId: 'tetracromia',
     protocol: protocolPassport('tetracromia'),
   };
   const later = run('later-run', '2026-07-04T12:00:00.000Z', 'signal', 230);
   await openJournal(page, [...history, pointer, legacy, foreign, later]);
   const stored = await page.evaluate(() => localStorage.getItem('sense6:journal'));
-  const current = page.locator('[data-journal-entry="signal-new"]');
+  const current = journalEntry(page, signalNew.recordedAt);
   const selector = current.getByLabel('Compare with an earlier run');
 
-  await expect(selector).toHaveValue('complete-middle');
+  await expect(selector).toHaveValue(await journalToken(page, completeMiddle.recordedAt));
   expect(
     await selector.locator('option').evaluateAll((options) => options.map((option) => option.value)),
-  ).toEqual(['complete-middle', 'signal-old', 'pointer-old', 'legacy-old']);
+  ).toEqual(
+    await Promise.all(
+      [completeMiddle, signalOld, pointer, legacy].map((entry) => journalToken(page, entry.recordedAt)),
+    ),
+  );
   await expect(current.locator('[data-journal-baseline-summary]')).toContainText('Complete set');
   await expect(current.locator('[data-journal-baseline-summary] time')).toHaveAttribute(
     'datetime',
@@ -37,7 +43,7 @@ test('an explicit earlier baseline preserves protocol and setup guards @pr-smoke
   await expect(current.getByText('Not comparable', { exact: true })).toBeVisible();
   await expect(current.getByText(/^Change /)).toHaveCount(0);
 
-  await selector.selectOption('signal-old');
+  await selectJournalBaseline(page, signalNew.recordedAt, signalOld.recordedAt);
   await expect(current.getByText('Comparable', { exact: true })).toBeVisible();
   await expect(current.getByText('Change -20 ms', { exact: true })).toBeVisible();
   await expect(current.locator('[data-journal-baseline-summary]')).toContainText('Signal');
@@ -46,22 +52,23 @@ test('an explicit earlier baseline preserves protocol and setup guards @pr-smoke
     signalOld.recordedAt,
   );
 
-  for (const id of ['complete-middle', 'pointer-old', 'legacy-old']) {
-    await selector.selectOption(id);
+  for (const entry of [completeMiddle, pointer, legacy]) {
+    await selector.selectOption(await journalToken(page, entry.recordedAt));
     await expect(current.getByText('Not comparable', { exact: true })).toBeVisible();
     await expect(current.getByText(/^Change /)).toHaveCount(0);
   }
   // Even a forged option cannot compare a newer, same-time, other-instrument,
   // or nonexistent record. It returns to the real immediate previous run.
-  for (const id of ['later-run', 'signal-new', 'foreign-old', 'missing-run']) {
+  for (const entry of [later, signalNew, foreign, null]) {
+    const token = entry ? await journalToken(page, entry.recordedAt) : 'missing-run';
     await selector.evaluate((select, value) => {
       const option = document.createElement('option');
       option.value = value;
       select.append(option);
       select.value = value;
       select.dispatchEvent(new Event('change', { bubbles: true }));
-    }, id);
-    await expect(selector).toHaveValue('complete-middle');
+    }, token);
+    await expect(selector).toHaveValue(await journalToken(page, completeMiddle.recordedAt));
     await expect(current.getByText(/^Change /)).toHaveCount(0);
   }
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(stored);
@@ -71,18 +78,19 @@ test('imported IDs with spaces and quotes keep a resolvable comparison descripti
   await openJournal(page, history);
   const imported = run('imported run "quoted"', '2026-07-04T12:00:00.000Z', 'signal', 230);
   await importEntries(page, [imported]);
-  const current = page.locator('[data-journal-entry]').first();
-  await expect(current).toHaveAttribute('data-journal-entry', imported.id);
+  const current = journalEntry(page, imported.recordedAt);
+  const token = await journalToken(page, imported.recordedAt);
+  expect(token).not.toBe(imported.id);
   const selector = current.getByLabel('Compare with an earlier run');
-  await expect(selector).toHaveAttribute('data-journal-baseline', imported.id);
-  await expect(selector).toHaveValue('signal-new');
+  await expect(selector).toHaveAttribute('data-journal-baseline', token);
+  await expect(selector).toHaveValue(await journalToken(page, signalNew.recordedAt));
   await expect(current.getByText('Change -10 ms', { exact: true })).toBeVisible();
 
   for (const [baseline, expectedStatus] of [
-    ['complete-middle', 'Not comparable'],
-    ['signal-old', 'Comparable'],
+    [completeMiddle, 'Not comparable'],
+    [signalOld, 'Comparable'],
   ]) {
-    await selector.selectOption(baseline);
+    await selector.selectOption(await journalToken(page, baseline.recordedAt));
     const description = await selector.evaluate((select) => {
       const references = (select.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
       return references.map((id) => ({
@@ -91,46 +99,46 @@ test('imported IDs with spaces and quotes keep a resolvable comparison descripti
       }));
     });
     expect(description).toEqual([{ exists: true, status: expectedStatus }]);
-    await expect(current.getByText(/^Change /)).toHaveCount(baseline === 'signal-old' ? 1 : 0);
+    await expect(current.getByText(/^Change /)).toHaveCount(baseline === signalOld ? 1 : 0);
   }
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
 test('baseline choices survive filtering but stay local to the mounted journal', async ({ page }) => {
   await openJournal(page, history);
-  const selector = page.locator('[data-journal-baseline="signal-new"]');
+  const selector = journalEntry(page, signalNew.recordedAt).locator('[data-journal-baseline]');
   const stored = await page.evaluate(() => localStorage.getItem('sense6:journal'));
-  await selector.selectOption('signal-old');
+  await selectJournalBaseline(page, signalNew.recordedAt, signalOld.recordedAt);
   await page.locator('[data-journal-filter]').selectOption('udito');
   await expect(page.locator('[data-journal-entry]')).toHaveCount(0);
   await page.locator('[data-journal-filter]').selectOption('all');
-  await expect(selector).toHaveValue('signal-old');
+  await expect(selector).toHaveValue(await journalToken(page, signalOld.recordedAt));
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(stored);
   await page.reload();
-  await expect(selector).toHaveValue('complete-middle');
+  await expect(selector).toHaveValue(await journalToken(page, completeMiddle.recordedAt));
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(stored);
 });
 
 test('deletion and import eviction discard missing baselines', async ({ page }) => {
   await openJournal(page, history);
-  const selector = page.locator('[data-journal-baseline="signal-new"]');
-  await selector.selectOption('signal-old');
+  const selector = journalEntry(page, signalNew.recordedAt).locator('[data-journal-baseline]');
+  await selectJournalBaseline(page, signalNew.recordedAt, signalOld.recordedAt);
   page.once('dialog', (dialog) => dialog.accept());
-  await page.locator('[data-journal-delete="signal-old"]').click();
-  await expect(selector).toHaveValue('complete-middle');
-  await expect(selector.locator('option[value="signal-old"]')).toHaveCount(0);
+  await journalEntry(page, signalOld.recordedAt).locator('[data-journal-delete]').click();
+  await expect(selector).toHaveValue(await journalToken(page, completeMiddle.recordedAt));
+  await expect(selector.locator('option')).toHaveCount(1);
 
   await importEntries(page, [signalOld]);
-  await expect(selector).toHaveValue('complete-middle');
-  await selector.selectOption('signal-old');
+  await expect(selector).toHaveValue(await journalToken(page, completeMiddle.recordedAt));
+  await selectJournalBaseline(page, signalNew.recordedAt, signalOld.recordedAt);
   const additions = Array.from({ length: 98 }, (_, index) =>
     run(`imported-${index}`, '2026-07-04T12:00:00.000Z', 'signal', 245),
   );
   await importEntries(page, additions);
   await expect(page.locator('[data-journal-entry]')).toHaveCount(100);
-  await expect(selector).toHaveValue('complete-middle');
-  await expect(selector.locator('option[value="signal-old"]')).toHaveCount(0);
-  await expect(page.locator('[data-journal-entry="signal-new"]').getByText(/^Change /)).toHaveCount(0);
+  await expect(selector).toHaveValue(await journalToken(page, completeMiddle.recordedAt));
+  await expect(selector.locator('option')).toHaveCount(1);
+  await expect(journalEntry(page, signalNew.recordedAt).getByText(/^Change /)).toHaveCount(0);
   const ids = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('sense6:journal')).entries.map((entry) => entry.id),
   );
@@ -145,10 +153,10 @@ for (const locale of ['ar', 'ja']) {
     const copy = journalCopy(locale);
     await page.setViewportSize({ width: 320, height: 568 });
     await openJournal(page, history, locale);
-    const current = page.locator('[data-journal-entry="signal-new"]');
+    const current = journalEntry(page, signalNew.recordedAt);
     const selector = current.getByLabel(copy.compare);
-    await expect(selector.locator('option[value="complete-middle"]')).toContainText(copy.scopes.complete);
-    await selector.selectOption('signal-old');
+    await expect(selector.locator('option:checked')).toContainText(copy.scopes.complete);
+    await selectJournalBaseline(page, signalNew.recordedAt, signalOld.recordedAt);
     await expect(current.locator('[data-journal-baseline-summary]')).toContainText(copy.scopes.signal);
     await expect(current.getByText(copy.comparable, { exact: true })).toBeVisible();
     const box = await selector.boundingBox();
@@ -168,22 +176,29 @@ test('only a current stored Signal protocol repeats its scope through normal pre
   const unknown = {
     ...signalOld,
     id: 'unknown-protocol',
+    recordedAt: '2026-06-28T12:00:00.000Z',
     protocol: { ...signalOld.protocol, methodVersion: 'riflessi-unknown' },
   };
-  const legacy = { ...signalOld, id: 'legacy-protocol', protocol: legacyProtocolPassport('riflessi') };
+  const legacy = {
+    ...signalOld,
+    id: 'legacy-protocol',
+    recordedAt: '2026-06-27T12:00:00.000Z',
+    protocol: legacyProtocolPassport('riflessi'),
+  };
   const changedMethod = {
     ...signalOld,
     id: 'changed-policy',
+    recordedAt: '2026-06-26T12:00:00.000Z',
     protocol: { ...signalOld.protocol, responsePolicy: 'unknown policy' },
   };
   await openJournal(page, [...history, unknown, legacy, changedMethod], 'it');
   const stored = await page.evaluate(() => localStorage.getItem('sense6:journal'));
-  const repeat = page.locator('[data-journal-entry="signal-new"] [data-journal-return]');
+  const repeat = journalEntry(page, signalNew.recordedAt).locator('[data-journal-return]');
   await expect(repeat).toContainText(journalCopy('it').repeatScope);
   await expect(repeat).toHaveAttribute('href', '/it/riflessi/?scope=signal');
   expect(await repeat.getAttribute('data-sense6-route')).toBeNull();
-  for (const id of ['complete-middle', 'unknown-protocol', 'legacy-protocol', 'changed-policy']) {
-    await expect(page.locator(`[data-journal-entry="${id}"] [data-journal-return]`)).toHaveAttribute(
+  for (const entry of [completeMiddle, unknown, legacy, changedMethod]) {
+    await expect(journalEntry(page, entry.recordedAt).locator('[data-journal-return]')).toHaveAttribute(
       'href',
       '/it/riflessi/',
     );
