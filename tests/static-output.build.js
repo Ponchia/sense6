@@ -47,6 +47,7 @@ const RESOURCE_STYLES = {
   'browser-timing-explorer': 'timing-explorer',
   research: 'research-resources',
   'results-and-repeatability': 'research-resources',
+  'display-colour-guide': 'research-resources',
 };
 /**
  * The descriptor half of every discovery identity. A bare brand noun is not a
@@ -120,7 +121,14 @@ test('the timing resource is useful without scripts and publishes only its compl
 });
 
 test('original teaching resources publish distinct 1200x630 previews', async () => {
-  const cards = ['browser-timing-explorer', 'browser-reaction-time-classroom'];
+  const cards = [
+    'browser-timing-explorer',
+    'browser-reaction-time-classroom',
+    'research',
+    'results-and-repeatability',
+    'colour-context-explorer',
+    'display-colour-guide',
+  ];
   for (const card of cards) {
     const png = await readFile(new URL('social/' + card + '.png', DIST));
     const svg = await readFile(new URL('social/' + card + '.svg', DIST), 'utf8');
@@ -130,6 +138,21 @@ test('original teaching resources publish distinct 1200x630 previews', async () 
     assert.equal(png.readUInt32BE(20), 630, card + ' height');
     assert.match(svg, /width="1200" height="630"/);
   }
+});
+
+test('learning previews keep encoded colours equal and identify invented results', async () => {
+  const colour = await readFile(new URL('social/colour-context-explorer.svg', DIST), 'utf8');
+  const patches = [...colour.matchAll(/<rect\b[^>]*data-social-patch="[ab]"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(patches.length, 2);
+  for (const patch of patches) {
+    assert.match(patch, /fill="#808080"/);
+    assert.doesNotMatch(patch, /opacity=|filter=|url\(/);
+  }
+  const repeatability = await readFile(new URL('social/results-and-repeatability.svg', DIST), 'utf8');
+  assert.match(repeatability, /FICTIONAL EXAMPLE/);
+  assert.match(repeatability, />250<\/text>/);
+  assert.match(repeatability, />245<\/text>/);
+  assert.match(repeatability, /no improvement claim/);
 });
 
 test('IndexNow root ownership proof is copied into the production artifact unchanged', async () => {
@@ -687,12 +710,13 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
     ['/en/colour-context-explorer/', CONTENT_DATES.colourContextExplorer],
     ['/en/research/', CONTENT_DATES.researchIndex],
     ['/en/results-and-repeatability/', CONTENT_DATES.resultsRepeatability],
+    ['/en/display-colour-guide/', CONTENT_DATES.displayColourGuide],
     [EDUCATION_RESOURCE_PATH, CONTENT_DATES.education],
     ...LEARN_PUBLISHED_LOCALES.flatMap((locale) =>
       LEARN_ROUTES.map((route) => [routePath(locale, route), learnMetadata(route, locale).dateModified]),
     ),
     ...LOCALES.flatMap(({ code }) => [
-      [routePath(code), CONTENT_DATES.site],
+      [routePath(code), code === 'en' ? CONTENT_DATES.galleryEn : CONTENT_DATES.site],
       ...EXAMS.map(({ route }) => [routePath(code, route), examContentDate(route)]),
       [routePath(code, 'about'), CONTENT_DATES.about],
     ]),
@@ -821,10 +845,10 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
   assert.ok(!italianLearn.includes('href="/education/browser-reaction-time/"'));
 
   const gallery = await readFile(new URL('en/index.html', DIST), 'utf8');
-  assert.ok(gallery.includes('aria-label="Interactive and classroom learning resources"'));
+  assert.ok(gallery.includes('aria-label="More learning resources"'));
   assert.ok(gallery.includes('href="/education/browser-reaction-time/"'));
   assert.ok(gallery.includes('href="/en/browser-timing-explorer/"'));
-  assert.ok(!italianLearn.includes('aria-label="Interactive and classroom learning resources"'));
+  assert.ok(!italianLearn.includes('aria-label="More learning resources"'));
   const italianGallery = await readFile(new URL('it/index.html', DIST), 'utf8');
   assert.ok(!italianGallery.includes('href="/education/browser-reaction-time/"'));
   assert.match(

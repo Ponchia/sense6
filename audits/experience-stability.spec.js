@@ -8,6 +8,7 @@ const ADOPTED_ROUTES = [
   ['/en/colour-context-explorer/', 'colour-context-explorer'],
   ['/en/research/', 'research-index', 'research'],
   ['/en/results-and-repeatability/', 'results-repeatability', 'results-and-repeatability'],
+  ['/en/display-colour-guide/', 'display-colour-guide'],
 ];
 
 for (const [route, view, hydrated = view] of ADOPTED_ROUTES) {

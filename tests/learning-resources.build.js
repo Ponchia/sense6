@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 import { colourContextExplorerMarkup } from '../src/colour-context-explorer.js';
 import { CONTENT_DATES } from '../src/content-dates.js';
+import { displayColourGuideMarkup } from '../src/display-colour-guide.js';
 import { LOCALES } from '../src/locale-metadata.js';
 import { researchIndexMarkup } from '../src/research-index.js';
 import { resultsRepeatabilityMarkup } from '../src/results-repeatability.js';
@@ -26,6 +27,7 @@ test('new learning resources retain complete static content, honest metadata and
       'Article',
       CONTENT_DATES.resultsRepeatability,
     ],
+    ['display-colour-guide', displayColourGuideMarkup(), 'Article', CONTENT_DATES.displayColourGuide],
   ]) {
     const html = await readFile(new URL(`en/${route}/index.html`, dist), 'utf8');
     assert.ok(html.includes(markup), `${route} must adopt the same complete markup`);
@@ -36,6 +38,9 @@ test('new learning resources retain complete static content, honest metadata and
     assert.equal(page.url, `https://sense6.net/en/${route}/`);
     assert.equal(page.inLanguage, 'en');
     assert.equal(page.dateModified, date);
+    assert.equal(page.image, `https://sense6.net/social/${route}.png`);
+    assert.ok(html.includes(`<meta property="og:image" content="https://sense6.net/social/${route}.png">`));
+    assert.ok(html.includes(`<meta name="twitter:image" content="https://sense6.net/social/${route}.png">`));
     assert.match(
       html,
       new RegExp(`<meta property="og:type" content="${schemaType === 'Article' ? 'article' : 'website'}">`),

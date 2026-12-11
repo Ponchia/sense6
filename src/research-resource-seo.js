@@ -5,7 +5,15 @@ import { CREATOR_PROFILE_URL, CREATOR_WEBSITE_URL } from './site-identity.js';
 /** Use the same visible page identity for initial HTML and client navigation. */
 export function researchResourcePageData(route, metadata) {
   const index = route === 'research';
-  if (!index && route !== 'results-and-repeatability') throw new Error('Unknown research resource');
+  const resource = {
+    research: { date: CONTENT_DATES.researchIndex, label: 'Research index' },
+    'results-and-repeatability': {
+      date: CONTENT_DATES.resultsRepeatability,
+      label: 'Results and repeatability',
+    },
+    'display-colour-guide': { date: CONTENT_DATES.displayColourGuide, label: 'Display colour guide' },
+  }[route];
+  if (!resource) throw new Error('Unknown research resource');
   const url = `${SITE_ORIGIN}/en/${route}/`;
   return {
     '@context': 'https://schema.org',
@@ -19,7 +27,7 @@ export function researchResourcePageData(route, metadata) {
         description: metadata.description,
         inLanguage: 'en',
         datePublished: metadata.datePublished,
-        dateModified: index ? CONTENT_DATES.researchIndex : CONTENT_DATES.resultsRepeatability,
+        dateModified: resource.date,
         isAccessibleForFree: true,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         author: {
@@ -38,6 +46,7 @@ export function researchResourcePageData(route, metadata) {
         relatedLink: [
           `${SITE_ORIGIN}/en/learn/`,
           `${SITE_ORIGIN}/en/${index ? 'results-and-repeatability' : 'research'}/`,
+          ...(route === 'display-colour-guide' ? [`${SITE_ORIGIN}/en/colour-context-explorer/`] : []),
         ],
       },
       {
@@ -49,7 +58,7 @@ export function researchResourcePageData(route, metadata) {
           {
             '@type': 'ListItem',
             position: 3,
-            name: index ? 'Research index' : 'Results and repeatability',
+            name: resource.label,
             item: url,
           },
         ],

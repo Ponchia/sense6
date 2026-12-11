@@ -21,7 +21,7 @@
   },
   "/ar/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "06de4715fa9cdd0567246b43615ec237"
   },
   "/ar/color-blindness/": {
@@ -31,7 +31,7 @@
   },
   "/ar/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "f40640e8bd452c0ba3ec0dd4d24c51d4"
   },
   "/ar/learn/": {
@@ -41,7 +41,7 @@
   },
   "/ar/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "aca694485e69bb14bbbd4dbf8f4d4b64"
   },
   "/ar/riflessi/": {
@@ -51,7 +51,7 @@
   },
   "/ar/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "08b79fb75e4f98fe478411e754b249fe"
   },
   "/ar/tetracromia/": {
@@ -66,7 +66,7 @@
   },
   "/ar/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "2844b11da15c5a75717ae771bfcdbde6"
   },
   "/de/": {
@@ -140,9 +140,9 @@
     "hash": "3f6cb878a3e326b60445f26debabbd09"
   },
   "/en/": {
-    "key": "site",
-    "date": "2026-11-21",
-    "hash": "5569b40a61b56013f1d459660ad8d569"
+    "key": "galleryEn",
+    "date": "2026-12-11",
+    "hash": "1850e328af412bbd5263c28fbf71b085"
   },
   "/en/about/": {
     "key": "about",
@@ -162,7 +162,7 @@
   "/en/color-blindness-guide/": {
     "key": "learn",
     "date": "2026-12-11",
-    "hash": "bd11907288fbb2c9dc30c6959c8865b5"
+    "hash": "01f3e589b3cea0c7b1e585c799c756a5"
   },
   "/en/color-blindness/": {
     "key": "exams.color-blindness",
@@ -172,7 +172,12 @@
   "/en/colour-context-explorer/": {
     "key": "colourContextExplorer",
     "date": "2026-12-11",
-    "hash": "b146ad50f9d27ad8733854b2e2c5330f"
+    "hash": "c4f35215f68ce5d7083927f1c8459692"
+  },
+  "/en/display-colour-guide/": {
+    "key": "displayColourGuide",
+    "date": "2026-12-11",
+    "hash": "1861477ce3f73c8088f8e9bcc0bcb39b"
   },
   "/en/hearing-range-guide/": {
     "key": "learn",
@@ -182,7 +187,7 @@
   "/en/learn/": {
     "key": "learnIndexEn",
     "date": "2026-12-11",
-    "hash": "e4611fda4656f7b5c6a80c98b71c8af7"
+    "hash": "ecedd7d2239a5220082013078e9b4701"
   },
   "/en/reaction-time-guide/": {
     "key": "learn",
@@ -207,7 +212,7 @@
   "/en/tetrachromacy-guide/": {
     "key": "learn",
     "date": "2026-12-11",
-    "hash": "4cbbe4b1cc18ca7ab097262bb4091ccb"
+    "hash": "fc8d911e3c65842e937f6f9a07156cf5"
   },
   "/en/tetracromia/": {
     "key": "exams.tetracromia",
@@ -241,7 +246,7 @@
   },
   "/es/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "cbb8f766740470122ebbe71684be7005"
   },
   "/es/color-blindness/": {
@@ -251,7 +256,7 @@
   },
   "/es/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "3a6b4a8e61965c1fb2fd9869efcd4f95"
   },
   "/es/learn/": {
@@ -261,7 +266,7 @@
   },
   "/es/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "5cd29e829049f2b2de0178af5ee39326"
   },
   "/es/riflessi/": {
@@ -271,7 +276,7 @@
   },
   "/es/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "d1e0ce3263827ad6fc4d5649edb879a3"
   },
   "/es/tetracromia/": {
@@ -286,7 +291,7 @@
   },
   "/es/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "8a7b2470423f8e7f8f8cac6a22d66d9d"
   },
   "/fr/": {
@@ -306,7 +311,7 @@
   },
   "/fr/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "15e49cd5b38fea990ecff2cf968d0b57"
   },
   "/fr/color-blindness/": {
@@ -316,7 +321,7 @@
   },
   "/fr/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "7b41ffbd7842601a72056c875db3d001"
   },
   "/fr/learn/": {
@@ -326,7 +331,7 @@
   },
   "/fr/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "96bd26d7ae1e6256f7eade38a7559653"
   },
   "/fr/riflessi/": {
@@ -336,7 +341,7 @@
   },
   "/fr/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "65f4e8e1b6f63c86b6b375f7c82e058a"
   },
   "/fr/tetracromia/": {
@@ -351,7 +356,7 @@
   },
   "/fr/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "59f7e0dd29f4ae62655d44f7d7cdf7d5"
   },
   "/hi/": {
@@ -371,7 +376,7 @@
   },
   "/hi/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "847c85da17ca2587c9f2c3f72e2449b0"
   },
   "/hi/color-blindness/": {
@@ -381,7 +386,7 @@
   },
   "/hi/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "d7d96dc5bf0217f3f9734e53a8a71b5a"
   },
   "/hi/learn/": {
@@ -391,7 +396,7 @@
   },
   "/hi/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "265759bcf1bddecccb8e2356d45cfb24"
   },
   "/hi/riflessi/": {
@@ -401,7 +406,7 @@
   },
   "/hi/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "05a9d1789cd3acbd3336457d357efa52"
   },
   "/hi/tetracromia/": {
@@ -416,7 +421,7 @@
   },
   "/hi/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "06e22c8ceb15f40a153db1896298b12d"
   },
   "/it/": {
@@ -436,7 +441,7 @@
   },
   "/it/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "9b8617da44fd4bd41c38c89826f69166"
   },
   "/it/color-blindness/": {
@@ -446,7 +451,7 @@
   },
   "/it/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "66247777d80366eb1ca1c99badeee215"
   },
   "/it/learn/": {
@@ -456,7 +461,7 @@
   },
   "/it/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "24c8c01643c5c064c2bf6149c2bd7e3f"
   },
   "/it/riflessi/": {
@@ -466,7 +471,7 @@
   },
   "/it/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "3b317497fe62f19226ae8448f7dc7156"
   },
   "/it/tetracromia/": {
@@ -481,7 +486,7 @@
   },
   "/it/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "3ce41fe221847138b5efb13379e6a13e"
   },
   "/ja/": {
@@ -566,7 +571,7 @@
   },
   "/ko/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "73962c8348d349bcb64be5629f6c4010"
   },
   "/ko/color-blindness/": {
@@ -576,7 +581,7 @@
   },
   "/ko/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "8d6ea1b4ac2af7672c86bfb6275f2096"
   },
   "/ko/learn/": {
@@ -586,7 +591,7 @@
   },
   "/ko/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "aaf2996e2835011685fe38d1b64c5be2"
   },
   "/ko/riflessi/": {
@@ -596,7 +601,7 @@
   },
   "/ko/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "a7020b7a0a3651252d18f8a9e02ae362"
   },
   "/ko/tetracromia/": {
@@ -611,7 +616,7 @@
   },
   "/ko/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "cb6643e935ef70095ba907b50705a83c"
   },
   "/pt-br/": {
@@ -631,7 +636,7 @@
   },
   "/pt-br/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "3b76eac55ce5398794f462998829175a"
   },
   "/pt-br/color-blindness/": {
@@ -641,7 +646,7 @@
   },
   "/pt-br/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "60a0c0838161a742543e6901302f6682"
   },
   "/pt-br/learn/": {
@@ -651,7 +656,7 @@
   },
   "/pt-br/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "c37e90dd476b886b0918f70265b08796"
   },
   "/pt-br/riflessi/": {
@@ -661,7 +666,7 @@
   },
   "/pt-br/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "d90e0761768066c82ae0991a56e1a901"
   },
   "/pt-br/tetracromia/": {
@@ -676,7 +681,7 @@
   },
   "/pt-br/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "6fb6df9a3ebe8c6572eaf5f1d6109a00"
   },
   "/pt/": {
@@ -696,7 +701,7 @@
   },
   "/pt/color-blindness-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "f0aed6c0e3b662f0fd5c3d6c9e45c10c"
   },
   "/pt/color-blindness/": {
@@ -706,7 +711,7 @@
   },
   "/pt/hearing-range-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "7821290482631b4d943a1cd233e295ef"
   },
   "/pt/learn/": {
@@ -716,7 +721,7 @@
   },
   "/pt/reaction-time-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "41bcba04c793d8100ef8b71211096c05"
   },
   "/pt/riflessi/": {
@@ -726,7 +731,7 @@
   },
   "/pt/tetrachromacy-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "403fb2fa5c0081e5a1e08a07111b1d8f"
   },
   "/pt/tetracromia/": {
@@ -741,7 +746,7 @@
   },
   "/pt/visual-acuity-guide/": {
     "key": "learn",
-    "date": "2026-12-11",
+    "date": "2026-10-11",
     "hash": "38b27be9d409813caa0c84ae5d904e77"
   },
   "/zh-hans/": {

@@ -667,6 +667,7 @@ test('the visual comparison covers a pinned set of representative routes', () =>
       '/en/colour-context-explorer/',
       '/en/research/',
       '/en/results-and-repeatability/',
+      '/en/display-colour-guide/',
       '/en/learn/',
       '/en/color-blindness-guide/',
       '/en/tetracromia/',

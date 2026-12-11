@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aboutCopy, aboutMarkup } from '../src/about.js';
-import { CONTENT_DATES, examContentDate } from '../src/content-dates.js';
+import { CONTENT_DATES, examContentDate, galleryContentDate } from '../src/content-dates.js';
 import { CRAWLER_POLICY, renderRobots } from '../src/crawler-policy.js';
 import { EDUCATION_RESOURCE } from '../src/education-resource.js';
 import { examDescriptionSource } from '../src/exams/metadata.js';
@@ -81,13 +81,14 @@ for (const { code: locale, languageTag, direction } of LOCALES) {
   const translate = (source, values = {}) =>
     interpolateMessage(messages.get(source) ?? source, values, locale);
   const galleryPath = `/${locale}/`;
-  canonicalPaths.push({ path: galleryPath, lastModified: CONTENT_DATES.site });
+  canonicalPaths.push({ path: galleryPath, lastModified: galleryContentDate(locale) });
   await writePage(`${locale}/index.html`, {
     locale,
     languageTag,
     direction,
     route: '',
     path: galleryPath,
+    lastModified: galleryContentDate(locale),
     title: translate(HOME_METADATA.title),
     description: translate(HOME_METADATA.description),
     socialImage: '/social/sense6.png',
@@ -109,6 +110,7 @@ for (const { code: locale, languageTag, direction } of LOCALES) {
       translate(
         'Private browser tests for colour, response timing, and hearing. Answers and results stay in your browser.',
       ),
+      galleryContentDate(locale),
     ),
   });
 

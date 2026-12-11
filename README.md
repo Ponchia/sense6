@@ -61,7 +61,13 @@ lets you change two surrounds while the encoded target colours remain equal.
 Remove the context or bring the patches together to inspect the construction.
 It is an original teaching demonstration with no score or saved result.
 
-These three resources are currently in English and are linked from Learn.
+The [display-colour guide](https://sense6.net/en/display-colour-guide/)
+explains why colours differ between screens, what the reported gamut badge
+means, and which conditions to keep consistent for a repeat. Its checklist
+links the explanation to the explorer and both colour labs.
+
+These four resources are currently in English and are linked from Learn and
+the English gallery. Their sharing previews describe each resource separately.
 
 ### Browser Timing Explorer
 

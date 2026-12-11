@@ -51,6 +51,17 @@ export async function prepareLearningResource(route, { app, search = '' }) {
       () => mountResultsRepeatability({ app }),
     );
   }
+  if (route === 'display-colour-guide') {
+    const { mountDisplayColourGuide, DISPLAY_COLOUR_GUIDE_METADATA } = await import(
+      './display-colour-guide.js'
+    );
+    return resourceRoute(
+      route,
+      DISPLAY_COLOUR_GUIDE_METADATA,
+      researchResourcePageData(route, DISPLAY_COLOUR_GUIDE_METADATA),
+      () => mountDisplayColourGuide({ app }),
+    );
+  }
   throw new Error('Unknown English learning resource');
 }
 

@@ -5,8 +5,8 @@ export const COLOUR_CONTEXT_EXPLORER_METADATA = Object.freeze({
   title: 'Colour context explorer — same grey, different surrounds | Sense6',
   description:
     'Explore how surroundings can change the appearance of two identically encoded grey patches. Adjust the surrounds, remove them, and bring the patches together.',
-  socialImage: '/social/sense6.png',
-  socialImageAlt: 'Sense6 browser perception experiments',
+  socialImage: '/social/colour-context-explorer.png',
+  socialImageAlt: 'Two patches encoded as RGB 128, 128, 128 on different grey surrounds.',
   datePublished: '2026-12-11',
   dateModified: '2026-12-11',
 });
@@ -66,7 +66,7 @@ export function colourContextExplorerMarkup() {
       <h2 id="colour-explanation-title">Why equal values can look different</h2>
       <div class="colour-context__reading">
         <section><h3>Appearance depends on context</h3><p>A grey patch can appear lighter against a dark surround and darker against a light one. This is a simple simultaneous-lightness contrast demonstration. Our perception of a surface depends on information around it as well as the patch itself.</p><p><a href="https://persci.mit.edu/gaz/publications/gazzan.dir/gazzan.htm" rel="noreferrer">Edward Adelson’s chapter on lightness perception (2000)</a> discusses this two-surround example and more complex effects. This page uses its own simple construction; it does not reproduce a research test.</p></section>
-        <section><h3>Encoded colour is not measured light</h3><p>The page can keep the two CSS colour values identical. It cannot verify the light emitted by the corresponding parts of your display. Display processing, brightness settings, viewing angle and room light can affect what reaches your eyes.</p><p>The <a href="https://www.w3.org/TR/css-color-4/#sRGB-space" rel="noreferrer">W3C CSS Color specification</a> defines these sRGB values. Establishing physical luminance would require a suitable measurement instrument. Removing the surrounds does not calibrate your screen.</p></section>
+        <section><h3>Encoded colour is not measured light</h3><p>The page can keep the two CSS colour values identical. It cannot verify the light emitted by the corresponding parts of your display. Display processing, brightness settings, viewing angle and room light can affect what reaches your eyes.</p><p>The <a href="https://www.w3.org/TR/css-color-4/#sRGB-space" rel="noreferrer">W3C CSS Color specification</a> defines these sRGB values. Establishing physical luminance would require a suitable measurement instrument. Removing the surrounds does not calibrate your screen.</p><p>The <a data-sense6-route="display-colour-guide" href="/en/display-colour-guide/">display-colour guide</a> explains why colours can differ between screens and which conditions to keep steady for a repeat.</p></section>
         <section><h3>What if the difference seems small?</h3><p>You may see a strong difference, a subtle difference or little difference in this setup. You can compare the views without having to reach a particular perceptual result. The page has no pass mark, threshold or population comparison.</p><p>It cannot establish tetrachromacy, diagnose colour-vision differences or show that your vision improved. The <a data-sense6-route="tetrachromacy-guide" href="/en/tetrachromacy-guide/">screen-colour guide</a> explains why browser observations have these limits.</p></section>
       </div>
     </section>
