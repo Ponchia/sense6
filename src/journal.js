@@ -18,6 +18,10 @@ import {
 } from './lib/journal.js';
 import { localeMetadata } from './locales.js';
 
+// Keep obsolete DOM references invalid even after a journal route remount.
+// Stored IDs remain exact JavaScript strings and never cross the HTML parser.
+let journalRenderGeneration = 0;
+
 export function renderJournal(context) {
   const { app, exams, locale, localeHref, t } = context;
   const copy = journalCopy(locale);
@@ -29,6 +33,7 @@ export function renderJournal(context) {
   const controller = new AbortController();
   let filter = 'all';
   const baselines = new Map();
+  let entryIds = new Map();
 
   render();
 
@@ -36,20 +41,23 @@ export function renderJournal(context) {
   app.addEventListener('click', handleClick, { signal: controller.signal });
 
   function render() {
-    const focus = captureJournalFocus(app);
+    const focus = captureJournalFocus(app, entryIds);
     const journal = readJournalState();
     const entries = journal.entries;
     reconcileBaselines(entries, baselines);
+    const generation = ++journalRenderGeneration;
     const runLabels = new Map(
       entries.map((entry, index) => [
         entry.id,
         {
+          token: `journal-${generation}-${index}`,
           comparisonId: `journal-comparison-${index}`,
           date: dateFormatter.format(new Date(entry.recordedAt)),
           scope: scopeLabel(entry, copy),
         },
       ]),
     );
+    entryIds = new Map([...runLabels].map(([id, label]) => [label.token, id]));
     const recoveryRequired = !journal.writable;
     const visible = filter === 'all' ? entries : entries.filter((entry) => entry.examId === filter);
     app.innerHTML = `
@@ -83,18 +91,29 @@ export function renderJournal(context) {
               : emptyMarkup(copy)
         }
       </article>`;
-    restoreJournalFocus(app, focus);
+    restoreJournalFocus(app, focus, entryIds);
+  }
+
+  function changeBaseline(baseline) {
+    const entryId = entryIds.get(baseline.dataset.journalBaseline);
+    const baselineId = entryIds.get(baseline.value);
+    if (entryId === undefined || baselineId === undefined) {
+      // A stale or unknown UI reference cannot replace a valid selection.
+      render();
+      return;
+    }
+    const entries = readJournalState().entries;
+    const entry = entries.find((candidate) => candidate.id === entryId);
+    if (entry && earlierRuns(entry, entries).some((candidate) => candidate.id === baselineId))
+      baselines.set(entry.id, baselineId);
+    else baselines.delete(entryId);
+    render();
   }
 
   async function handleChange(event) {
     const baseline = event.target.closest('[data-journal-baseline]');
     if (baseline) {
-      const entries = readJournalState().entries;
-      const entry = entries.find((candidate) => candidate.id === baseline.dataset.journalBaseline);
-      if (entry && earlierRuns(entry, entries).some((candidate) => candidate.id === baseline.value))
-        baselines.set(entry.id, baseline.value);
-      else baselines.delete(baseline.dataset.journalBaseline);
-      render();
+      changeBaseline(baseline);
       return;
     }
     if (event.target.matches('[data-journal-filter]')) {
@@ -139,9 +158,14 @@ export function renderJournal(context) {
       return;
     }
     const deleteButton = event.target.closest('[data-journal-delete]');
-    if (deleteButton && window.confirm(copy.confirmOne)) {
-      if (!removeJournalEntry(deleteButton.dataset.journalDelete))
-        toast(copy.storageFailure, { tone: 'danger' });
+    if (deleteButton) {
+      const entryId = entryIds.get(deleteButton.dataset.journalDelete);
+      if (entryId === undefined) {
+        render();
+        return;
+      }
+      if (!window.confirm(copy.confirmOne)) return;
+      if (!removeJournalEntry(entryId)) toast(copy.storageFailure, { tone: 'danger' });
       render();
       return;
     }
@@ -185,10 +209,10 @@ function entryMarkup(entry, entries, exams, copy, locale, localeHref, t, baselin
   const repeatSignal = isCurrentSignalRun(entry);
   const returnLabel = repeatSignal ? copy.repeatScope : t('Open test');
   const returnHref = `${localeHref(entry.examId)}${repeatSignal ? '?scope=signal' : ''}`;
-  return `<section class="journal-entry" data-journal-entry="${escapeAttribute(entry.id)}">
+  return `<section class="journal-entry" data-journal-entry="${escapeAttribute(label.token)}">
     <header>
-      <div><p class="ui-eyebrow">${escapeHtml(t(definition?.category ?? entry.examId))}</p><h2>${escapeHtml(t(definition?.name ?? entry.examId))}</h2><p>${escapeHtml(label.date)} · ${escapeHtml(label.scope)} · ${escapeHtml(t(qualitySource(entry.quality)))}</p></div>
-      <button class="ui-button ui-button--subtle ui-button--sm" type="button" data-journal-delete="${escapeAttribute(entry.id)}">${escapeHtml(copy.deleteOne)}</button>
+      <div><p class="ui-eyebrow">${escapeHtml(t(definition?.category ?? entry.examId))}</p><h2>${escapeHtml(t(definition?.name ?? entry.examId))}</h2><p><time datetime="${escapeAttribute(entry.recordedAt)}">${escapeHtml(label.date)}</time> · ${escapeHtml(label.scope)} · ${escapeHtml(t(qualitySource(entry.quality)))}</p></div>
+      <button class="ui-button ui-button--subtle ui-button--sm" type="button" data-journal-delete="${escapeAttribute(label.token)}">${escapeHtml(copy.deleteOne)}</button>
     </header>
     <div class="journal-entry__grid">
       <section><h3>${escapeHtml(copy.measurements)}</h3><dl class="journal-measurements">${entry.measurements.map((measurement) => measurementMarkup(measurement, changes, copy, t)).join('')}</dl></section>
@@ -235,8 +259,8 @@ function baselinePickerMarkup(entry, earlier, previous, copy, runLabels) {
   const previousLabel = runLabels.get(previous.id);
   return `<label class="journal-comparison__picker">
     <span class="ui-eyebrow">${escapeHtml(copy.compare)}</span>
-    <select data-journal-baseline="${escapeAttribute(entry.id)}" aria-describedby="${escapeAttribute(runLabels.get(entry.id).comparisonId)}">
-      ${earlier.map((candidate) => `<option value="${escapeAttribute(candidate.id)}"${candidate.id === previous.id ? ' selected' : ''}>${escapeHtml(`${runLabels.get(candidate.id).date} · ${runLabels.get(candidate.id).scope}`)}</option>`).join('')}
+    <select data-journal-baseline="${escapeAttribute(runLabels.get(entry.id).token)}" aria-describedby="${escapeAttribute(runLabels.get(entry.id).comparisonId)}">
+      ${earlier.map((candidate) => `<option value="${escapeAttribute(runLabels.get(candidate.id).token)}"${candidate.id === previous.id ? ' selected' : ''}>${escapeHtml(`${runLabels.get(candidate.id).date} · ${runLabels.get(candidate.id).scope}`)}</option>`).join('')}
     </select>
   </label>
   <p class="journal-comparison__baseline" data-journal-baseline-summary><time datetime="${escapeAttribute(previous.recordedAt)}">${escapeHtml(previousLabel.date)}</time> · ${escapeHtml(previousLabel.scope)}</p>`;
