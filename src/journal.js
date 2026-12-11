@@ -1,4 +1,5 @@
 import { toast } from '@ponchia/ui/behaviors';
+import { examContract } from './exams/contracts.js';
 import { protocolPassport } from './exams/protocols.js';
 import { relatedGuideFor } from './exams/related-guide.js';
 import { journalCopy, journalMetricLabel, journalSetupLabel } from './journal-copy.js';
@@ -10,6 +11,7 @@ import {
   exportJournal,
   importJournal,
   JOURNAL_DISCLOSURE_KEYS,
+  JOURNAL_EXPORT_SCHEMA,
   JOURNAL_LIMITS,
   measurementChanges,
   previewJournalImport,
@@ -88,7 +90,9 @@ export function renderJournal(context) {
             ? ''
             : visible.length
               ? `<div class="journal-list">${visible.map((entry) => entryMarkup(entry, entries, exams, copy, locale, localeHref, t, baselines.get(entry.id), runLabels)).join('')}</div>`
-              : emptyMarkup(copy)
+              : entries.length
+                ? filteredEmptyMarkup(copy)
+                : emptyMarkup(copy)
         }
       </article>`;
     restoreJournalFocus(app, focus, entryIds);
@@ -152,6 +156,11 @@ export function renderJournal(context) {
 
   function handleClick(event) {
     if (handleRecoveryClick(event)) return;
+    if (event.target.closest('[data-journal-show-all]')) {
+      filter = 'all';
+      render();
+      return;
+    }
     const exportButton = event.target.closest('[data-journal-export]');
     if (exportButton) {
       downloadJournal(exportJournal());
@@ -204,6 +213,8 @@ function entryMarkup(entry, entries, exams, copy, locale, localeHref, t, baselin
   const earlier = earlierRuns(entry, entries);
   const previous = earlier.find((candidate) => candidate.id === baselineId) ?? earlier[0];
   const comparison = previous ? compareJournalEntries(entry, previous) : null;
+  const policy = examContract(entry.examId)?.journal;
+  const explanations = [...new Set(comparison?.reasons.map((reason) => reasonLabel(reason, copy, policy)))];
   const changes = previous ? measurementChanges(entry, previous) : [];
   const label = runLabels.get(entry.id);
   const repeatSignal = isCurrentSignalRun(entry);
@@ -227,7 +238,7 @@ function entryMarkup(entry, entries, exams, copy, locale, localeHref, t, baselin
       ${comparison ? baselinePickerMarkup(entry, earlier, previous, copy, runLabels) : `<p class="ui-eyebrow">${escapeHtml(copy.latest)}</p>`}
       <div id="${escapeAttribute(label.comparisonId)}">
         <strong>${escapeHtml(comparison ? statusLabel(comparison.status, copy) : copy.noPrevious)}</strong>
-        ${comparison?.reasons.length ? `<ul>${comparison.reasons.map((reason) => `<li>${escapeHtml(reasonLabel(reason, copy))}</li>`).join('')}</ul>` : ''}
+        ${explanations.length ? `<ul>${explanations.map((explanation) => `<li>${escapeHtml(explanation)}</li>`).join('')}</ul>` : ''}
       </div>
     </aside>
     ${
@@ -302,6 +313,10 @@ function filterOptions(exams, copy, selected, t) {
   ].join('');
 }
 
+function filteredEmptyMarkup(copy) {
+  return `<section class="journal-empty" data-journal-filtered-empty><h2>${escapeHtml(copy.filteredEmptyTitle)}</h2><button class="ui-button ui-button--ghost" type="button" data-journal-show-all>${escapeHtml(copy.all)}</button></section>`;
+}
+
 function emptyMarkup(copy) {
   return `<section class="journal-empty"><p class="ui-eyebrow">0 ${escapeHtml(copy.entries)}</p><h2>${escapeHtml(copy.emptyTitle)}</h2><p>${escapeHtml(copy.empty)}</p></section>`;
 }
@@ -350,24 +365,18 @@ function qualitySource(quality) {
   return 'Limited run';
 }
 
-function reasonLabel(reason, copy) {
+function reasonLabel(reason, copy, policy) {
   if (reason === 'different-instrument') return copy.reasonInstrument;
-  if (
-    reason === 'legacy-protocol' ||
-    ['methodVersion', 'profileId', 'configDigest', 'stimulusVersion'].some((field) => reason.includes(field))
-  )
-    return copy.reasonProtocol ?? journalCopy('en').reasonProtocol;
+  if (reason === 'legacy-protocol') return copy.reasonProtocol;
   if (reason === 'volume-not-verifiable') return copy.reasonVolume;
   if (reason === 'limited-run') return copy.reasonLimited;
-  if (reason.startsWith('changed:') || reason.startsWith('missing:'))
-    return reason.includes('display') ||
-      reason.includes('inputMode') ||
-      reason.includes('device') ||
-      reason.includes('sampleRate') ||
-      reason.includes('correction') ||
-      reason.includes('distanceMm')
-      ? copy.reasonSetup
-      : copy.reasonMinor;
+  if (reason === 'no-common-eye') return copy.reasonEyes;
+  if (reason.startsWith('changed:') || reason.startsWith('missing:')) {
+    const field = reason.slice(reason.indexOf(':') + 1);
+    if (JOURNAL_EXPORT_SCHEMA.protocol.includes(field)) return copy.reasonProtocol;
+    if (field === 'completedEyes') return copy.reasonEyes;
+    if (policy?.hard.includes(field) || policy?.distanceTolerance?.field === field) return copy.reasonSetup;
+  }
   return copy.reasonMinor;
 }
 

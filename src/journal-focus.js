@@ -9,6 +9,7 @@
 
 const CONTROL_SELECTORS = [
   '[data-journal-filter]',
+  '[data-journal-show-all]',
   '[data-journal-export]',
   '[data-journal-import]',
   '[data-journal-clear]',

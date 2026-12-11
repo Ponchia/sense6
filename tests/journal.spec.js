@@ -85,7 +85,7 @@ test('the local journal compares, filters, exports, and deletes runs accessibly'
   expect((await download).suggestedFilename()).toMatch(/^sense6-journal-/);
 
   await page.getByLabel('Show instrument').selectOption('udito');
-  await expect(page.getByRole('heading', { name: 'No recorded runs yet' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No saved runs for this instrument' })).toBeVisible();
   await expect(page.locator('[data-journal-starter]')).toHaveCount(0);
   await expect(page.locator('[data-journal-clear]')).toBeEnabled();
   await page.getByLabel('Show instrument').selectOption('all');

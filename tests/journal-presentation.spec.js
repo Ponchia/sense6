@@ -158,6 +158,7 @@ test('setup explanations deduplicate while distinct caution messages remain visi
     copy.reasonVolume,
     copy.reasonLimited,
   ]);
+  await expect(row.getByText('Change 0 Hz', { exact: true })).toBeVisible();
 
   const changedConnection = {
     ...hearingCurrent,
@@ -188,6 +189,16 @@ test('eye coverage explanations preserve blocked and caution states', async ({ p
   await expect(row.locator('.journal-comparison strong')).toHaveText(copy.caution);
   await expect(row.locator('.journal-comparison li')).toHaveText([copy.reasonEyes]);
   await expect(row.getByText(/^Change /)).toHaveCount(1);
+
+  const missing = acuityRun(previous.id, previous.recordedAt, ['left']);
+  delete missing.setup.completedEyes;
+  delete missing.setup.completionVariant;
+  missing.measurements = [{ id: 'high', value: 3, unit: 'arcmin' }];
+  await replaceEntries(page, [repeatedLeft, missing]);
+  row = page.locator('[data-journal-entry]').first();
+  await expect(row.locator('.journal-comparison strong')).toHaveText(copy.notComparable);
+  await expect(row.locator('.journal-comparison li')).toHaveText([copy.reasonEyes]);
+  await expect(row.getByText(/^Change /)).toHaveCount(0);
 });
 
 function acuityRun(id, recordedAt, eyes) {
