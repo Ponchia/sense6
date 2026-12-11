@@ -203,6 +203,26 @@ budgets (CLS at most 0.1, LCP at most 2500 ms, TBT at most 200 ms). Missing,
 repeated, cross-origin, or incomplete reports fail the gate. The visual,
 browser, Lighthouse and release jobs remain mandatory for publishing.
 
+## Classify scheduled passive-security findings
+
+The weekly passive-security job is separate from Lighthouse and runs the pinned
+ZAP baseline directly against production. A new warning keeps its failing exit
+status until its exact rule and affected response have been reviewed. Read that
+job's findings before treating a red Site audit workflow as a performance failure.
+
+`.zap-rules.tsv` records the reviewed exceptions. Rule
+[10109, Modern Web Application](https://www.zaproxy.org/docs/alerts/10109/), is
+informational: it suggests that a client-side spider may discover more of an
+application and requires no application remediation. Its exact-rule exception
+classifies this discovery hint; it does not establish additional scan coverage
+or exempt a vulnerability. Existing static-site exceptions retain their reasons.
+
+Keep new and unknown alerts visible. Do not add a blanket warning override,
+ZAP's `-I` option, or `continue-on-error` to make the scan pass. The workflow
+policy test protects the reviewed rule set and the scanner's failure behavior.
+When an actionable finding appears, preserve the affected URL and evidence,
+fix the relevant source, and verify it through the same scan owner.
+
 ## Optional IndexNow change notifications (Bing and other participating engines)
 
 IndexNow is separate from the verified Cloudflare deployment and does **not**

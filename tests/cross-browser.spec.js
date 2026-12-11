@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { protocolPassport } from '../src/exams/protocols.js';
+import { exportJournal, saveJournalRun } from '../src/lib/journal.js';
 import { loadMessages } from '../src/locales.js';
 import { captureMetrics } from './helpers/browser.js';
 
@@ -53,6 +55,104 @@ test('every browser loads the pre-rendered page and hands it over to the bundle 
   await expect(page.locator('#app > .static-entry')).toHaveCount(0);
 
   expect(await page.evaluate(() => window.__sense6CspViolations)).toEqual([]);
+});
+
+test('every browser keeps journal comparison choice and focus through local updates @pr-smoke', async ({
+  page,
+}) => {
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  const metrics = await captureMetrics(page);
+  await gotoHydrated(page, '/en/journal/?metrics=off');
+  await expect(page.locator('[data-journal-entry]')).toHaveCount(0);
+
+  // Produce a normal portable export in the test process. The built application
+  // imports it through the same preview/confirmation flow a person uses.
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+  };
+  for (const [id, day, profile, median] of [
+    ['signal-oldest', 9, 'signal', 260],
+    ['complete-middle', 10, 'complete', 250],
+    ['signal-latest', 11, 'signal', 240],
+  ]) {
+    expect(
+      saveJournalRun(
+        {
+          id,
+          examId: 'riflessi',
+          recordedAt: `2026-12-${String(day).padStart(2, '0')}T12:00:00.000Z`,
+          locale: 'en',
+          quality: 'usable',
+          protocol: protocolPassport('riflessi', profile),
+          setup: { display: '100x100@1', inputMode: 'keyboard', frameCadence: 16.7 },
+          measurements: [{ id: 'signal-median', value: median, unit: 'ms' }],
+        },
+        storage,
+      ),
+    ).toBe('saved');
+  }
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.locator('[data-journal-import]').setInputFiles({
+    name: 'journal-comparison.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportJournal(storage)),
+  });
+  await expect(page.locator('[data-journal-entry]')).toHaveCount(3);
+
+  const latest = page.locator('[data-journal-entry="signal-latest"]');
+  const baseline = latest.locator('[data-journal-baseline]');
+  await expect(baseline).toHaveValue('complete-middle');
+  await expect(latest.locator('.journal-comparison')).toContainText('Not comparable');
+  await expect(baseline).toHaveAccessibleDescription(/Not comparable/);
+  await expect(latest.locator('[data-journal-baseline-summary] time')).toHaveAttribute(
+    'datetime',
+    '2026-12-10T12:00:00.000Z',
+  );
+  await expect(latest.getByText(/^Change /)).toHaveCount(0);
+
+  await baseline.focus();
+  await baseline.selectOption('signal-oldest');
+  await expect(baseline).toBeFocused();
+  await expect(baseline.locator('option:checked')).toContainText('2026');
+  await expect(baseline.locator('option:checked')).toContainText('Signal');
+  await expect(baseline).toHaveAccessibleDescription('Comparable');
+  await expect(latest.locator('[data-journal-baseline-summary] time')).toHaveAttribute(
+    'datetime',
+    '2026-12-09T12:00:00.000Z',
+  );
+  await expect(latest.getByText('Change -20 ms', { exact: true })).toBeVisible();
+
+  const filter = page.locator('[data-journal-filter]');
+  await filter.focus();
+  await filter.selectOption('udito');
+  await expect(filter).toBeFocused();
+  await filter.selectOption('riflessi');
+  await expect(filter).toBeFocused();
+  await expect(baseline).toHaveValue('signal-oldest');
+
+  const deleteBaseline = page.locator('[data-journal-delete="signal-oldest"]');
+  await deleteBaseline.focus();
+  page.once('dialog', (dialog) => dialog.accept());
+  await deleteBaseline.press('Enter');
+  await expect(page.locator('[data-journal-entry]')).toHaveCount(2);
+  await expect(baseline).toHaveValue('complete-middle');
+  await expect(latest.locator('.journal-comparison')).toContainText('Not comparable');
+  await expect(latest.getByText(/^Change /)).toHaveCount(0);
+  await expect(page.locator('[data-journal-delete="complete-middle"]')).toBeFocused();
+  expect(metrics).toEqual([]);
+
+  await latest.locator('[data-journal-return]').click();
+  await expect(page).toHaveURL(/\/en\/riflessi\/\?scope=signal$/);
+  await expect(page.locator('[data-rx-scope-picker] [data-scope="signal"]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.locator('[data-rx-consent]')).not.toBeChecked();
+  await expect(page.locator('[data-action="rx-start"]')).toBeDisabled();
+  expect(pageErrors).toEqual([]);
 });
 
 test('every browser hydrates and changes a shared timing example without inventing device measurements @pr-smoke', async ({

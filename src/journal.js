@@ -1,6 +1,8 @@
 import { toast } from '@ponchia/ui/behaviors';
+import { protocolPassport } from './exams/protocols.js';
 import { relatedGuideFor } from './exams/related-guide.js';
 import { journalCopy, journalMetricLabel, journalSetupLabel } from './journal-copy.js';
+import { captureJournalFocus, restoreJournalFocus } from './journal-focus.js';
 import { journalRecoveryCopy } from './journal-recovery-copy.js';
 import {
   clearJournal,
@@ -20,8 +22,13 @@ export function renderJournal(context) {
   const { app, exams, locale, localeHref, t } = context;
   const copy = journalCopy(locale);
   const recoveryCopy = journalRecoveryCopy(locale);
+  const dateFormatter = new Intl.DateTimeFormat(localeMetadata(locale).languageTag, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
   const controller = new AbortController();
   let filter = 'all';
+  const baselines = new Map();
 
   render();
 
@@ -29,8 +36,20 @@ export function renderJournal(context) {
   app.addEventListener('click', handleClick, { signal: controller.signal });
 
   function render() {
+    const focus = captureJournalFocus(app);
     const journal = readJournalState();
     const entries = journal.entries;
+    reconcileBaselines(entries, baselines);
+    const runLabels = new Map(
+      entries.map((entry, index) => [
+        entry.id,
+        {
+          comparisonId: `journal-comparison-${index}`,
+          date: dateFormatter.format(new Date(entry.recordedAt)),
+          scope: scopeLabel(entry, copy),
+        },
+      ]),
+    );
     const recoveryRequired = !journal.writable;
     const visible = filter === 'all' ? entries : entries.filter((entry) => entry.examId === filter);
     app.innerHTML = `
@@ -60,13 +79,24 @@ export function renderJournal(context) {
           recoveryRequired
             ? ''
             : visible.length
-              ? `<div class="journal-list">${visible.map((entry) => entryMarkup(entry, entries, exams, copy, locale, localeHref, t)).join('')}</div>`
+              ? `<div class="journal-list">${visible.map((entry) => entryMarkup(entry, entries, exams, copy, locale, localeHref, t, baselines.get(entry.id), runLabels)).join('')}</div>`
               : emptyMarkup(copy)
         }
       </article>`;
+    restoreJournalFocus(app, focus);
   }
 
   async function handleChange(event) {
+    const baseline = event.target.closest('[data-journal-baseline]');
+    if (baseline) {
+      const entries = readJournalState().entries;
+      const entry = entries.find((candidate) => candidate.id === baseline.dataset.journalBaseline);
+      if (entry && earlierRuns(entry, entries).some((candidate) => candidate.id === baseline.value))
+        baselines.set(entry.id, baseline.value);
+      else baselines.delete(baseline.dataset.journalBaseline);
+      render();
+      return;
+    }
     if (event.target.matches('[data-journal-filter]')) {
       filter = event.target.value;
       render();
@@ -144,21 +174,20 @@ export function renderJournal(context) {
   return () => controller.abort();
 }
 
-function entryMarkup(entry, entries, exams, copy, locale, localeHref, t) {
+function entryMarkup(entry, entries, exams, copy, locale, localeHref, t, baselineId, runLabels) {
   const definition = exams.find((exam) => exam.id === entry.examId);
   const relatedGuide = relatedGuideFor(entry.examId, locale);
-  const previous = entries.find(
-    (candidate) => candidate.examId === entry.examId && candidate.recordedAt < entry.recordedAt,
-  );
+  const earlier = earlierRuns(entry, entries);
+  const previous = earlier.find((candidate) => candidate.id === baselineId) ?? earlier[0];
   const comparison = previous ? compareJournalEntries(entry, previous) : null;
   const changes = previous ? measurementChanges(entry, previous) : [];
-  const date = new Intl.DateTimeFormat(localeMetadata(locale).languageTag, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(new Date(entry.recordedAt));
+  const label = runLabels.get(entry.id);
+  const repeatSignal = isCurrentSignalRun(entry);
+  const returnLabel = repeatSignal ? copy.repeatScope : t('Open test');
+  const returnHref = `${localeHref(entry.examId)}${repeatSignal ? '?scope=signal' : ''}`;
   return `<section class="journal-entry" data-journal-entry="${escapeAttribute(entry.id)}">
     <header>
-      <div><p class="ui-eyebrow">${escapeHtml(t(definition?.category ?? entry.examId))}</p><h2>${escapeHtml(t(definition?.name ?? entry.examId))}</h2><p>${escapeHtml(date)} · ${escapeHtml(t(qualitySource(entry.quality)))}</p></div>
+      <div><p class="ui-eyebrow">${escapeHtml(t(definition?.category ?? entry.examId))}</p><h2>${escapeHtml(t(definition?.name ?? entry.examId))}</h2><p>${escapeHtml(label.date)} · ${escapeHtml(label.scope)} · ${escapeHtml(t(qualitySource(entry.quality)))}</p></div>
       <button class="ui-button ui-button--subtle ui-button--sm" type="button" data-journal-delete="${escapeAttribute(entry.id)}">${escapeHtml(copy.deleteOne)}</button>
     </header>
     <div class="journal-entry__grid">
@@ -171,19 +200,66 @@ function entryMarkup(entry, entries, exams, copy, locale, localeHref, t) {
         .join('')}</dl></section>
     </div>
     <aside class="journal-comparison journal-comparison--${comparison?.status ?? 'latest'}">
-      <p class="ui-eyebrow">${escapeHtml(comparison ? copy.compare : copy.latest)}</p>
-      <strong>${escapeHtml(comparison ? statusLabel(comparison.status, copy) : copy.noPrevious)}</strong>
-      ${comparison?.reasons.length ? `<ul>${comparison.reasons.map((reason) => `<li>${escapeHtml(reasonLabel(reason, copy))}</li>`).join('')}</ul>` : ''}
+      ${comparison ? baselinePickerMarkup(entry, earlier, previous, copy, runLabels) : `<p class="ui-eyebrow">${escapeHtml(copy.latest)}</p>`}
+      <div id="${escapeAttribute(label.comparisonId)}">
+        <strong>${escapeHtml(comparison ? statusLabel(comparison.status, copy) : copy.noPrevious)}</strong>
+        ${comparison?.reasons.length ? `<ul>${comparison.reasons.map((reason) => `<li>${escapeHtml(reasonLabel(reason, copy))}</li>`).join('')}</ul>` : ''}
+      </div>
     </aside>
     ${
       definition
         ? `<div class="journal-entry__actions">
-      <a class="ui-link" data-sense6-route="${escapeAttribute(entry.examId)}" data-journal-return href="${escapeAttribute(localeHref(entry.examId))}" aria-label="${escapeAttribute(`${t('Open test')}: ${t(definition.name)}`)}">${escapeHtml(t('Open test'))} <span aria-hidden="true">→</span></a>
+      <a class="ui-link"${repeatSignal ? '' : ` data-sense6-route="${escapeAttribute(entry.examId)}"`} data-journal-return href="${escapeAttribute(returnHref)}" aria-label="${escapeAttribute(`${returnLabel}: ${t(definition.name)}`)}">${escapeHtml(returnLabel)} <span aria-hidden="true">→</span></a>
       ${relatedGuide ? `<a class="ui-link" data-sense6-route="${relatedGuide.route}" data-journal-guide href="${escapeAttribute(relatedGuide.href)}">${escapeHtml(relatedGuide.title)} <span aria-hidden="true">→</span></a>` : ''}
     </div>`
         : ''
     }
   </section>`;
+}
+
+function earlierRuns(entry, entries) {
+  return entries.filter(
+    (candidate) => candidate.examId === entry.examId && candidate.recordedAt < entry.recordedAt,
+  );
+}
+
+function reconcileBaselines(entries, baselines) {
+  for (const [entryId, baselineId] of baselines) {
+    const entry = entries.find((candidate) => candidate.id === entryId);
+    if (!entry || !earlierRuns(entry, entries).some((candidate) => candidate.id === baselineId))
+      baselines.delete(entryId);
+  }
+}
+
+function baselinePickerMarkup(entry, earlier, previous, copy, runLabels) {
+  const previousLabel = runLabels.get(previous.id);
+  return `<label class="journal-comparison__picker">
+    <span class="ui-eyebrow">${escapeHtml(copy.compare)}</span>
+    <select data-journal-baseline="${escapeAttribute(entry.id)}" aria-describedby="${escapeAttribute(runLabels.get(entry.id).comparisonId)}">
+      ${earlier.map((candidate) => `<option value="${escapeAttribute(candidate.id)}"${candidate.id === previous.id ? ' selected' : ''}>${escapeHtml(`${runLabels.get(candidate.id).date} · ${runLabels.get(candidate.id).scope}`)}</option>`).join('')}
+    </select>
+  </label>
+  <p class="journal-comparison__baseline" data-journal-baseline-summary><time datetime="${escapeAttribute(previous.recordedAt)}">${escapeHtml(previousLabel.date)}</time> · ${escapeHtml(previousLabel.scope)}</p>`;
+}
+
+function scopeLabel(entry, copy) {
+  const profiles = {
+    tetracromia: ['quick-observation'],
+    'color-blindness': ['exploratory-adaptive'],
+    riflessi: ['signal', 'signal-choice', 'complete'],
+    udito: ['focused', 'standard'],
+    acutezza: ['focused', 'standard'],
+  };
+  if (entry.protocol.profileId === 'legacy-exploratory') return copy.scopeLegacy;
+  return profiles[entry.examId]?.includes(entry.protocol.profileId)
+    ? copy.scopes[entry.protocol.profileId]
+    : copy.scopeUnknown;
+}
+
+function isCurrentSignalRun(entry) {
+  if (entry.examId !== 'riflessi') return false;
+  const signal = protocolPassport('riflessi', 'signal');
+  return Object.keys(signal).every((field) => entry.protocol[field] === signal[field]);
 }
 
 function measurementMarkup(measurement, changes, copy, t) {

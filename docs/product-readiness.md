@@ -1,7 +1,7 @@
 # Sense6 product-readiness review
 <!-- vale Vale.Spelling = NO -->
 
-Status: current, 2026-10-12
+Status: current, 2026-12-11
 
 Lifecycle: current
 
@@ -18,11 +18,12 @@ and [development-tooling security #137](https://github.com/Ponchia/sense6/issues
 
 ## What is shipped, and what is not demonstrated
 
-As of 12 October 2026, the build generates 157 canonical URLs: the localized
-experiment/site pages plus 72 Learn pages (five guides and one index in each
-of 12 published languages). All five experiments have device-relative results,
-research links, and an optional private local journal. Automated test and
-source-review coverage is substantial, but it is **software verification**.
+As of 11 December 2026, the build generates 159 canonical URLs: the localized
+experiment/site pages, 72 Learn pages (five guides and one index in each of 12
+published languages), and the English Browser Timing Explorer and classroom
+lesson. All five experiments have device-relative results, research links,
+and an optional private local journal. Automated test and source-review
+coverage is substantial, but it is **software verification**.
 It does not prove user comprehension, repeatability in humans, clinical
 validity, discoverability in search engines, or a translation's native fluency.
 
@@ -119,10 +120,10 @@ operator should use the verified **Google Search Console** and **Bing
 Webmaster Tools** properties, without pasting authentication tokens or private
 account credentials into issues.
 
-Record a dated baseline after the 11 October multilingual release: property,
-sitemap submitted/last read, discovered and indexed counts (not confused
-with the 157 published URLs), excluded pages and reasons, and representative
-URL inspection for English, Italian, Spanish and Arabic/Asian editions.
+Keep a dated baseline for the current release: property, sitemap submitted/last
+read, discovered and indexed counts (not confused with the 159 published URLs),
+excluded pages and reasons, and representative URL inspection for English,
+Italian, Spanish and Arabic/Asian editions.
 Track impressions, clicks, top queries and landing pages weekly. The first
 few days after publishing are insufficient to conclude that a translation is
 underperforming. Do not use the Google Indexing API for ordinary article pages

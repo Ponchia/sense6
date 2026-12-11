@@ -69,8 +69,9 @@ reproducing a physical measurement from software.
 - Five interactive experiments with explicit setup, interruption handling,
   separate result measures, and links to their research explanations.
 - A [local journal](https://sense6.net/en/journal/) with up to 100 runs,
-  protocol-aware comparison, individual or complete deletion, and validated
-  JSON export and import.
+  an explicit earlier-run comparison showing its date and scope, individual
+  or complete deletion, and validated JSON export and import. Protocol and
+  setup checks determine whether each comparison can show a change.
 - English, Italian, Spanish, German, French, European Portuguese, Brazilian
   Portuguese, Arabic, Japanese, Korean, Hindi, and Simplified Chinese.
 - Localized HTML entry pages with useful content before JavaScript runs;

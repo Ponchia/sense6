@@ -502,6 +502,38 @@ test('weekly link exceptions cover the actual ignore file and remain exact live 
   }
 });
 
+test('passive security ignores only reviewed findings and still fails on new warnings', () => {
+  const job = parseWorkflow('site-audit.yml').jobs.find((candidate) => candidate.id === 'passive-security');
+  assert.ok(job, 'the weekly passive security job must remain present');
+  const command = job.lines.join('\n');
+  assert.match(command, /ghcr\.io\/zaproxy\/zaproxy:stable@sha256:[a-f0-9]{64}/);
+  assert.match(command, /zap-baseline\.py/);
+  assert.match(command, /-c \.zap-rules\.tsv/);
+  assert.doesNotMatch(command, /(?:^|\s)-I(?:\s|$)|continue-on-error:\s*true|\|\|\s*true|exit\s+0/m);
+
+  const rules = readFileSync(new URL('../.zap-rules.tsv', import.meta.url), 'utf8')
+    .trim()
+    .split('\n')
+    .filter((line) => !line.startsWith('#'))
+    .map((line) => line.split('\t'));
+  // Every exception needs an explicit rule-level review. Unknown warnings retain
+  // ZAP's failing baseline exit status; wildcard/default suppression is forbidden.
+  const reviewedIds = ['10015', '10049', '10050', '10055', '10096', '10098', '10109', '90004'];
+  assert.deepEqual(rules.map(([id]) => id).sort(), reviewedIds);
+  for (const [id, disposition, reason, ...extra] of rules) {
+    assert.match(id, /^\d+$/);
+    assert.equal(disposition, 'IGNORE');
+    assert.ok(reason.length > 30, `${id} needs its reviewed reason`);
+    assert.equal(extra.length, 0, 'each exception must name one exact rule');
+  }
+  const modernApp = rules.find(([id]) => id === '10109');
+  assert.match(modernApp[2], /Informational/);
+  assert.equal(
+    modernApp[2],
+    'Informational modern-app detection requires no application remediation: https://www.zaproxy.org/docs/alerts/10109/',
+  );
+});
+
 test('PR smoke spans every instrument while production runs the full browser matrix', () => {
   const verify = workflow('verify.yml');
   assert.match(verify, /name: Verify representative browser journeys for pull requests/);
