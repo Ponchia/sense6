@@ -24,6 +24,7 @@ test('the static resource has labelled disabled controls and useful content with
   assert.match(html, /<legend>Compare the patches<\/legend>/);
   assert.match(html, /aria-describedby="colour-figure-description"/);
   assert.match(html, /<noscript><p>JavaScript enables the controls/);
-  assert.match(html, /https:\/\/persci\.mit\.edu\/gaz\/publications\/gazzan\.dir\/gazzan\.htm/);
+  const links = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href);
+  assert.ok(links.includes('https://persci.mit.edu/gaz/publications/gazzan.dir/gazzan.htm'));
   assert.doesNotMatch(html, /onclick=|javascript:|undefined|NaN/);
 });
