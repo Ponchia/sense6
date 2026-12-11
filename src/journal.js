@@ -1,6 +1,7 @@
 import { toast } from '@ponchia/ui/behaviors';
 import { relatedGuideFor } from './exams/related-guide.js';
 import { journalCopy, journalMetricLabel, journalSetupLabel } from './journal-copy.js';
+import { captureJournalFocus, restoreJournalFocus } from './journal-focus.js';
 import { journalRecoveryCopy } from './journal-recovery-copy.js';
 import {
   clearJournal,
@@ -29,6 +30,7 @@ export function renderJournal(context) {
   app.addEventListener('click', handleClick, { signal: controller.signal });
 
   function render() {
+    const focus = captureJournalFocus(app);
     const journal = readJournalState();
     const entries = journal.entries;
     const recoveryRequired = !journal.writable;
@@ -64,6 +66,7 @@ export function renderJournal(context) {
               : emptyMarkup(copy)
         }
       </article>`;
+    restoreJournalFocus(app, focus);
   }
 
   async function handleChange(event) {

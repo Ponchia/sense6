@@ -90,6 +90,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Journal filters and local-data updates preserve the current keyboard focus.
+  Deleting a run moves focus to the next surviving run, a previous run, or an
+  enabled toolbar control; pending imports respect focus moved elsewhere.
+
 - Research guides expose the related experiment as a larger, wrapping touch
   target immediately after the short answer. Its setup and interpretation hint
   is also the link's accessible description; opening it still leads to the
