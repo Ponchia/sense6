@@ -47,6 +47,7 @@ const RESOURCE_STYLES = {
   'browser-timing-explorer': 'timing-explorer',
   research: 'research-resources',
   'results-and-repeatability': 'research-resources',
+  'display-colour-guide': 'research-resources',
 };
 /**
  * The descriptor half of every discovery identity. A bare brand noun is not a
@@ -687,12 +688,13 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
     ['/en/colour-context-explorer/', CONTENT_DATES.colourContextExplorer],
     ['/en/research/', CONTENT_DATES.researchIndex],
     ['/en/results-and-repeatability/', CONTENT_DATES.resultsRepeatability],
+    ['/en/display-colour-guide/', CONTENT_DATES.displayColourGuide],
     [EDUCATION_RESOURCE_PATH, CONTENT_DATES.education],
     ...LEARN_PUBLISHED_LOCALES.flatMap((locale) =>
       LEARN_ROUTES.map((route) => [routePath(locale, route), learnMetadata(route, locale).dateModified]),
     ),
     ...LOCALES.flatMap(({ code }) => [
-      [routePath(code), CONTENT_DATES.site],
+      [routePath(code), code === 'en' ? CONTENT_DATES.galleryEn : CONTENT_DATES.site],
       ...EXAMS.map(({ route }) => [routePath(code, route), examContentDate(route)]),
       [routePath(code, 'about'), CONTENT_DATES.about],
     ]),

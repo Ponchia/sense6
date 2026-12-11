@@ -1,4 +1,9 @@
 import { CONTENT_DATES } from '../src/content-dates.js';
+import {
+  DISPLAY_COLOUR_GUIDE_METADATA,
+  DISPLAY_COLOUR_GUIDE_ROUTE,
+  displayColourGuideMarkup,
+} from '../src/display-colour-guide.js';
 import { RESEARCH_INDEX_METADATA, RESEARCH_INDEX_ROUTE, researchIndexMarkup } from '../src/research-index.js';
 import { researchResourcePageData } from '../src/research-resource-seo.js';
 import {
@@ -21,6 +26,12 @@ export async function writeResearchResourcePages({ writePage, canonicalPaths, ro
       metadata: RESULTS_REPEATABILITY_METADATA,
       main: resultsRepeatabilityMarkup(),
       date: CONTENT_DATES.resultsRepeatability,
+    },
+    {
+      route: DISPLAY_COLOUR_GUIDE_ROUTE,
+      metadata: DISPLAY_COLOUR_GUIDE_METADATA,
+      main: displayColourGuideMarkup(),
+      date: CONTENT_DATES.displayColourGuide,
     },
   ]) {
     const path = `/en/${resource.route}/`;

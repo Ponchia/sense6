@@ -12,6 +12,7 @@ export const LEARN_ROUTES = Object.freeze([
 export const ARTICLE_ROUTES = Object.freeze([
   ...LEARN_ROUTES.filter((route) => route !== 'learn'),
   'results-and-repeatability',
+  'display-colour-guide',
 ]);
 export const UTILITY_ROUTES = Object.freeze(['about', 'journal', 'privacy']);
 export const NON_INDEXABLE_ROUTES = Object.freeze(['journal', 'privacy']);
@@ -22,6 +23,7 @@ export const ENGLISH_ONLY_ROUTES = Object.freeze([
   'colour-context-explorer',
   'research',
   'results-and-repeatability',
+  'display-colour-guide',
 ]);
 export const STATIC_ADOPTED_ROUTES = Object.freeze([
   '',

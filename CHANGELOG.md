@@ -11,6 +11,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- An English display-colour guide connecting encoded values, reported gamut,
+  physical display behaviour and repeat conditions to the existing colour
+  explorer and labs. It includes a printable checklist and primary sources.
+- Original social previews for the research index, repeatability guide, colour
+  explorer and display-colour guide, with matching accessible descriptions.
+
 - An English annotated research index with 19 papers, explicit source roles,
   contributions, limits, and links to the relevant labs and guides.
 - An English results-and-repeatability guide with fictional comparisons and a
@@ -55,6 +61,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   and true transitive startup-bundle ratchets.
 
 ### Changed
+
+- The English homepage and Learn hub share links to all four learning resources,
+  preserving the existing guides and timing/classroom entry points. The hub
+  labels its actual update separately from article research-review dates.
+- English navigation updates now advance only the affected English guide and
+  gallery dates. Unchanged translated guides and galleries retain their own
+  content dates in structured data and the sitemap.
 
 - Reviewed dependency updates, including Bronto UI, the browser test tooling,
   Lighthouse, and patched glob/minimatch overrides. The six Playwright image

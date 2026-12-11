@@ -55,7 +55,7 @@ instrument.
 | Shared landing views | `src/exams/landing.js` | Render repeated instrument, method, and research structures |
 | Localization | `src/i18n.js`, `src/i18n/message-ids.js`, `src/i18n/catalog-audit.js`, `src/locales/` | Generate coordinated locale rows, load one catalog, translate stable shared IDs and source-keyed prose, apply locale metadata, and report catalog drift |
 | Static generator | `scripts/generate-static-pages.mjs`, `scripts/static-structured-data.mjs` | Produce localized discovery HTML, structured metadata, sitemap, crawler files, and the 404 page |
-| Research and interpretation | `src/research-index.js`, `src/results-repeatability.js` | Render annotated sources and fictional repeat-run examples through shared static/runtime markup |
+| Research and interpretation | `src/research-index.js`, `src/results-repeatability.js`, `src/display-colour-guide.js` | Render annotated sources, fictional repeat-run examples and display-colour explanations through shared static/runtime markup |
 | Colour context resource | `src/colour-context-explorer.js` | Demonstrate equal encoded target colours under adjustable surroundings without storing results |
 | Educational resource | `src/timing-explorer.js`, `src/timing-explorer-model.js`, `src/timing-explorer-seo.js` | Render a hypothetical comparison and printable activity, validate shared example settings, and describe its published English page |
 | Local journal | `src/lib/journal.js`, `src/journal.js` | Validate, store, compare, import, export, and render structured runs |
@@ -140,21 +140,26 @@ to that locale's gallery. Its parameters describe fictional examples only,
 remain separate from result storage, and are shared only through an explicit
 copy-link action. It loads its own module and styles and adopts generated HTML.
 
-The English research index and result-repeatability guide use the same
-standalone route boundary. Their articles are separate from the complete
-translated Learn catalogs. The original Colour Context Explorer has equal
-encoded target values, adjustable surrounding values, and no score or stored
-result. The Learn index exposes all three; existing English guides link to
-relevant resources. Static generation, runtime metadata, sitemap, content
-fingerprints and route audits include their complete English editions.
+The English research index, result-repeatability guide and display-colour
+guide use the same standalone route boundary. Their articles are separate from
+the complete translated Learn catalogs. The original Colour Context Explorer
+has equal encoded target values, adjustable surrounding values, and no score
+or stored result. Learn and the English gallery share one four-resource
+catalog; existing English guides link to relevant resources. Static generation,
+runtime metadata, sitemap, content fingerprints and route audits include their
+complete English editions. Resource-specific original social previews use the
+existing image generator and matching metadata.
 
 The English Learn index and reaction-time guide link to the timing resource. Their
 published modification dates include this resource addition; the existing
 scientific-review dates and translation-review records remain unchanged.
 The shared guide experiment entry uses a wrapping touch target and retains its
 setup hint as the link's accessible description. `CONTENT_DATES.learnNavigation`
-tracks that public navigation change in article metadata and the sitemap,
-without advancing the visible research-review or translation-review dates.
+tracks English article navigation changes in metadata and the sitemap, without
+advancing translated pages or visible research-review dates. The Learn hub
+labels its own update separately. `CONTENT_DATES.galleryEn` similarly scopes
+English gallery additions without advancing unchanged translated galleries or
+the root language gateway.
 `scripts/canonical-redirects.mjs` validates the authored Pages redirects against
 Cloudflare adjacent-slash normalization. Generated doubled-slash aliases
 were removed after they caused canonical self-redirects on 21 November 2026.

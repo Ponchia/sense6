@@ -79,6 +79,7 @@ function staleContentMessage(stale, today) {
 function contentDateKey(path) {
   if (path === EDUCATION_RESOURCE_PATH) return 'education';
   if (path === '/en/learn/') return 'learnIndexEn';
+  if (path === '/en/') return 'galleryEn';
   const route = path.split('/').filter(Boolean)[1];
   if (!route) return 'site';
   if (route === 'about') return 'about';
@@ -86,6 +87,7 @@ function contentDateKey(path) {
   if (route === 'colour-context-explorer') return 'colourContextExplorer';
   if (route === 'research') return 'researchIndex';
   if (route === 'results-and-repeatability') return 'resultsRepeatability';
+  if (route === 'display-colour-guide') return 'displayColourGuide';
   if (LEARN_ROUTES.includes(route)) return 'learn';
   return EXAM_IDS.includes(route) ? `exams.${route}` : null;
 }

@@ -9,6 +9,7 @@ const ORIGIN = SITE_ORIGIN;
 export function websiteData(
   locale,
   description = 'Private, device-relative browser perception experiments.',
+  dateModified = CONTENT_DATES.site,
 ) {
   return {
     '@context': 'https://schema.org',
@@ -20,7 +21,7 @@ export function websiteData(
     inLanguage: locale,
     description,
     image: `${ORIGIN}/social/sense6.png`,
-    dateModified: CONTENT_DATES.site,
+    dateModified,
     creator: creatorData(),
   };
 }

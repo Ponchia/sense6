@@ -65,7 +65,9 @@ export async function activeRouteModuleFiles(locale, route, dist = new URL('../d
   if (ENGLISH_ONLY_ROUTES.includes(route)) roots.push('src/learning-resource-routes.js');
   if (route === 'browser-timing-explorer') roots.push('src/timing-explorer-seo.js');
   if (route === 'colour-context-explorer') roots.push('src/colour-context-explorer-seo.js');
-  if (['research', 'results-and-repeatability'].includes(route)) roots.push('src/research-resource-seo.js');
+  if (['research', 'results-and-repeatability', 'display-colour-guide'].includes(route)) {
+    roots.push('src/research-resource-seo.js');
+  }
   if (SUPPLEMENTAL_LOCALES.has(locale) && ['journal', 'privacy'].includes(route)) {
     roots.push(`src/locales/supplemental/${locale}.js`);
   }
@@ -98,6 +100,7 @@ function routeModuleEntry(route) {
   if (route === 'browser-timing-explorer') return 'src/timing-explorer.js';
   if (route === 'colour-context-explorer') return 'src/colour-context-explorer.js';
   if (route === 'research') return 'src/research-index.js';
+  if (route === 'display-colour-guide') return 'src/display-colour-guide.js';
   if (route === 'results-and-repeatability') return 'src/results-repeatability.js';
   if (route === 'about') return 'src/about.js';
   if (route === 'journal') return 'src/journal.js';

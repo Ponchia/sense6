@@ -1,11 +1,6 @@
 {
   "schemaVersion": 1,
-  "widths": [
-    320,
-    375,
-    768,
-    1280
-  ],
+  "widths": [320, 375, 768, 1280],
   "selectors": {
     "learn": ".learn-view",
     "hero": ".learn-hero",
@@ -80,7 +75,7 @@
       "id": "learn-en-resource-cards-present",
       "type": "selector-count",
       "element": "resourceCards",
-      "exactly": 3
+      "exactly": 4
     }
   ]
 }
