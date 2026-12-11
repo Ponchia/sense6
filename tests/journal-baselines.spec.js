@@ -67,6 +67,35 @@ test('an explicit earlier baseline preserves protocol and setup guards @pr-smoke
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(stored);
 });
 
+test('imported IDs with spaces and quotes keep a resolvable comparison description', async ({ page }) => {
+  await openJournal(page, history);
+  const imported = run('imported run "quoted"', '2026-07-04T12:00:00.000Z', 'signal', 230);
+  await importEntries(page, [imported]);
+  const current = page.locator('[data-journal-entry]').first();
+  await expect(current).toHaveAttribute('data-journal-entry', imported.id);
+  const selector = current.getByLabel('Compare with an earlier run');
+  await expect(selector).toHaveAttribute('data-journal-baseline', imported.id);
+  await expect(selector).toHaveValue('signal-new');
+  await expect(current.getByText('Change -10 ms', { exact: true })).toBeVisible();
+
+  for (const [baseline, expectedStatus] of [
+    ['complete-middle', 'Not comparable'],
+    ['signal-old', 'Comparable'],
+  ]) {
+    await selector.selectOption(baseline);
+    const description = await selector.evaluate((select) => {
+      const references = (select.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
+      return references.map((id) => ({
+        exists: Boolean(document.getElementById(id)),
+        status: document.getElementById(id)?.querySelector('strong')?.textContent,
+      }));
+    });
+    expect(description).toEqual([{ exists: true, status: expectedStatus }]);
+    await expect(current.getByText(/^Change /)).toHaveCount(baseline === 'signal-old' ? 1 : 0);
+  }
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
 test('baseline choices survive filtering but stay local to the mounted journal', async ({ page }) => {
   await openJournal(page, history);
   const selector = page.locator('[data-journal-baseline="signal-new"]');
