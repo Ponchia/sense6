@@ -133,13 +133,15 @@ test('every browser keeps journal comparison choice and focus through local upda
   await expect(filter).toBeFocused();
   await expect(baseline).toHaveValue('signal-oldest');
 
+  const deleteBaseline = page.locator('[data-journal-delete="signal-oldest"]');
+  await deleteBaseline.focus();
   page.once('dialog', (dialog) => dialog.accept());
-  await page.locator('[data-journal-delete="signal-oldest"]').click();
+  await deleteBaseline.press('Enter');
   await expect(page.locator('[data-journal-entry]')).toHaveCount(2);
   await expect(baseline).toHaveValue('complete-middle');
   await expect(latest.locator('.journal-comparison')).toContainText('Not comparable');
   await expect(latest.getByText(/^Change /)).toHaveCount(0);
-  await expect(page.locator('[data-journal-delete]:focus')).toHaveCount(1);
+  await expect(page.locator('[data-journal-delete="complete-middle"]')).toBeFocused();
   expect(metrics).toEqual([]);
 
   await latest.locator('[data-journal-return]').click();
