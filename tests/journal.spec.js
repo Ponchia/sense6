@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { journalCopy, prepareJournalCopy } from '../src/journal-copy.js';
 import { localeMetadata } from '../src/locales.js';
+import { journalEntry } from './helpers/journal.js';
 
 const storedJournal = JSON.stringify({
   format: 'sense6-journal',
@@ -90,7 +91,7 @@ test('the local journal compares, filters, exports, and deletes runs accessibly'
   await page.getByLabel('Show instrument').selectOption('all');
 
   page.once('dialog', (dialog) => dialog.accept());
-  await page.locator('[data-journal-entry="latest"]').getByRole('button', { name: 'Delete run' }).click();
+  await journalEntry(page, '2026-07-19T12:00:00.000Z').getByRole('button', { name: 'Delete run' }).click();
   await expect(page.locator('[data-journal-entry]')).toHaveCount(1);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
@@ -99,7 +100,7 @@ test('a saved run offers a working experiment return path and honest research co
   page,
 }) => {
   await page.goto('/en/journal/');
-  const first = page.locator('[data-journal-entry="latest"]');
+  const first = journalEntry(page, '2026-07-19T12:00:00.000Z');
   await expect(first.locator('[data-journal-return]')).toHaveAttribute('href', '/en/tetracromia/');
   await expect(first.locator('[data-journal-return]')).toHaveAttribute(
     'aria-label',
@@ -116,7 +117,7 @@ test('a saved run offers a working experiment return path and honest research co
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(journal);
 
   await page.goto('/en/journal/');
-  await page.locator('[data-journal-entry="latest"] [data-journal-return]').click();
+  await journalEntry(page, '2026-07-19T12:00:00.000Z').locator('[data-journal-return]').click();
   await expect(page).toHaveURL(/\/en\/tetracromia\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Tetracromia');
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(journal);
@@ -126,7 +127,7 @@ test('non-English journals return to experiments and their real localized resear
   page,
 }) => {
   await page.goto('/it/journal/');
-  const first = page.locator('[data-journal-entry="latest"]');
+  const first = journalEntry(page, '2026-07-19T12:00:00.000Z');
   await expect(first.getByRole('heading', { level: 2 })).toHaveText('Laboratorio colore su schermo');
   await expect(page.locator('[data-journal-filter] option[value="tetracromia"]')).toHaveText(
     'Laboratorio colore su schermo',
@@ -142,7 +143,7 @@ test('non-English journals return to experiments and their real localized resear
   await expect(page).toHaveURL(/\/it\/tetrachromacy-guide\/$/);
   await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'tetrachromacy-guide');
   await page.goto('/it/journal/');
-  await page.locator('[data-journal-entry="latest"] [data-journal-return]').click();
+  await journalEntry(page, '2026-07-19T12:00:00.000Z').locator('[data-journal-return]').click();
   await expect(page).toHaveURL(/\/it\/tetracromia\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
 });
@@ -201,7 +202,7 @@ test('journal import previews every outcome and writes only after confirmation @
   await previewDialog.dismiss();
   await previewUploadPromise;
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(before);
-  await expect(page.locator('[data-journal-entry="previewed-import"]')).toHaveCount(0);
+  await expect(journalEntry(page, '2026-07-20T12:00:00.000Z')).toHaveCount(0);
 
   const confirmationDialogPromise = page.waitForEvent('dialog');
   const confirmedUploadPromise = input.setInputFiles({
@@ -212,7 +213,7 @@ test('journal import previews every outcome and writes only after confirmation @
   const confirmationDialog = await confirmationDialogPromise;
   await confirmationDialog.accept();
   await confirmedUploadPromise;
-  await expect(page.locator('[data-journal-entry="previewed-import"]')).toBeVisible();
+  await expect(journalEntry(page, '2026-07-20T12:00:00.000Z')).toBeVisible();
   await expect(page.locator('[data-journal-entry]')).toHaveCount(3);
 });
 
@@ -335,7 +336,7 @@ test('a deferred journal file read cannot write or render after route disposal',
 
   expect(await page.evaluate(() => localStorage.getItem('sense6:journal'))).toBe(before);
   await expect(page.getByRole('heading', { name: /Explore how you see, hear and react/i })).toBeVisible();
-  await expect(page.locator('[data-journal-entry="deferred-import"]')).toHaveCount(0);
+  await expect(journalEntry(page, '2026-07-20T12:00:00.000Z')).toHaveCount(0);
 });
 
 function run(id, recordedAt, value) {

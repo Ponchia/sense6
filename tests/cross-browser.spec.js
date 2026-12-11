@@ -4,6 +4,7 @@ import { protocolPassport } from '../src/exams/protocols.js';
 import { exportJournal, saveJournalRun } from '../src/lib/journal.js';
 import { loadMessages } from '../src/locales.js';
 import { captureMetrics } from './helpers/browser.js';
+import { journalEntry, journalToken, selectJournalBaseline } from './helpers/journal.js';
 
 /**
  * The cross-browser matrix.
@@ -73,10 +74,17 @@ test('every browser keeps journal comparison choice and focus through local upda
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => values.set(key, value),
   };
+  // These valid imported IDs collide if passed through raw HTML attributes.
+  const ids = { oldest: 'signal\0oldest', middle: 'signal\nlatest', latest: 'signal\rlatest' };
+  const dates = {
+    oldest: '2026-12-09T12:00:00.000Z',
+    middle: '2026-12-10T12:00:00.000Z',
+    latest: '2026-12-11T12:00:00.000Z',
+  };
   for (const [id, day, profile, median] of [
-    ['signal-oldest', 9, 'signal', 260],
-    ['complete-middle', 10, 'complete', 250],
-    ['signal-latest', 11, 'signal', 240],
+    [ids.oldest, 9, 'signal', 260],
+    [ids.middle, 10, 'complete', 250],
+    [ids.latest, 11, 'signal', 240],
   ]) {
     expect(
       saveJournalRun(
@@ -102,9 +110,9 @@ test('every browser keeps journal comparison choice and focus through local upda
   });
   await expect(page.locator('[data-journal-entry]')).toHaveCount(3);
 
-  const latest = page.locator('[data-journal-entry="signal-latest"]');
+  const latest = journalEntry(page, dates.latest);
   const baseline = latest.locator('[data-journal-baseline]');
-  await expect(baseline).toHaveValue('complete-middle');
+  await expect(baseline).toHaveValue(await journalToken(page, dates.middle));
   await expect(latest.locator('.journal-comparison')).toContainText('Not comparable');
   await expect(baseline).toHaveAccessibleDescription(/Not comparable/);
   await expect(latest.locator('[data-journal-baseline-summary] time')).toHaveAttribute(
@@ -114,7 +122,7 @@ test('every browser keeps journal comparison choice and focus through local upda
   await expect(latest.getByText(/^Change /)).toHaveCount(0);
 
   await baseline.focus();
-  await baseline.selectOption('signal-oldest');
+  await selectJournalBaseline(page, dates.latest, dates.oldest);
   await expect(baseline).toBeFocused();
   await expect(baseline.locator('option:checked')).toContainText('2026');
   await expect(baseline.locator('option:checked')).toContainText('Signal');
@@ -131,17 +139,22 @@ test('every browser keeps journal comparison choice and focus through local upda
   await expect(filter).toBeFocused();
   await filter.selectOption('riflessi');
   await expect(filter).toBeFocused();
-  await expect(baseline).toHaveValue('signal-oldest');
+  await expect(baseline).toHaveValue(await journalToken(page, dates.oldest));
 
-  const deleteBaseline = page.locator('[data-journal-delete="signal-oldest"]');
+  const deleteBaseline = journalEntry(page, dates.oldest).locator('[data-journal-delete]');
   await deleteBaseline.focus();
   page.once('dialog', (dialog) => dialog.accept());
   await deleteBaseline.press('Enter');
   await expect(page.locator('[data-journal-entry]')).toHaveCount(2);
-  await expect(baseline).toHaveValue('complete-middle');
+  await expect(baseline).toHaveValue(await journalToken(page, dates.middle));
   await expect(latest.locator('.journal-comparison')).toContainText('Not comparable');
   await expect(latest.getByText(/^Change /)).toHaveCount(0);
-  await expect(page.locator('[data-journal-delete="complete-middle"]')).toBeFocused();
+  await expect(journalEntry(page, dates.middle).locator('[data-journal-delete]')).toBeFocused();
+  expect(
+    await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('sense6:journal')).entries.map((entry) => entry.id),
+    ),
+  ).toEqual([ids.latest, ids.middle]);
   expect(metrics).toEqual([]);
 
   await latest.locator('[data-journal-return]').click();

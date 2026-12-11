@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { journalEntry } from './helpers/journal.js';
 
 const storedJournal = JSON.stringify({
   format: 'sense6-journal',
@@ -35,13 +36,13 @@ test('journal filtering retains keyboard focus and the next toolbar stop @pr-smo
 
 test('deleting journal runs follows the next row, previous row, then toolbar @pr-smoke', async ({ page }) => {
   await page.goto('/en/journal/?metrics=off');
-  await page.locator('[data-journal-delete="middle"]').focus();
+  await journalEntry(page, '2026-07-18T12:00:00.000Z').locator('[data-journal-delete]').focus();
   await confirmKeyboardAction(page);
-  await expect(page.locator('[data-journal-delete="earliest"]')).toBeFocused();
+  await expect(journalEntry(page, '2026-07-17T12:00:00.000Z').locator('[data-journal-delete]')).toBeFocused();
   expect(await savedIds(page)).toEqual(['latest', 'earliest']);
 
   await confirmKeyboardAction(page);
-  await expect(page.locator('[data-journal-delete="latest"]')).toBeFocused();
+  await expect(journalEntry(page, '2026-07-19T12:00:00.000Z').locator('[data-journal-delete]')).toBeFocused();
   expect(await savedIds(page)).toEqual(['latest']);
 
   await confirmKeyboardAction(page);
