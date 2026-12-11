@@ -64,6 +64,37 @@ instrument.
 
 <!-- markdownlint-enable MD013 -->
 
+## Restricted public-page audience measurement
+
+`src/audience-config.js` explicitly controls the restricted measurement mode.
+The default is disabled until the collector, current privacy notice and
+processor arrangements are verified. Preview origins never collect data.
+
+When enabled, `src/audience.js` records an approved public path only after the
+router commits it. The shared client sends that path and an optional approved
+referrer hostname, with no cookies, query strings, fragments, results or journal
+content. Experiment and journal paths are excluded. The standalone teaching
+resource uses the same client through `scripts/audience-resource.mjs`.
+
+The footer offers a persistent objection control in all twelve locales. Its
+single local preference also stops the anonymous D1 product counters. Do Not
+Track, Global Privacy Control and unavailable preference storage suppress
+measurement. The explicit `?metrics=off` inspection mode remains separate so an
+ordinary objection can be reversed through the footer without collecting a
+backlog. Stopping future requests cannot retract a request already received.
+
+Active restricted mode disables the legacy Cloudflare beacon and removes its
+CSP permission. Generated headers use Cloudflare's documented `no-transform`
+policy to prevent automatic beacon injection. When restricted mode is disabled,
+the existing canonical-host Cloudflare behavior remains. Its historic reports
+remain a separate source; new measurement does not backfill missing traffic.
+
+Privacy copy is loaded with the privacy route, while the small localized control
+labels live separately. The client never enables itself from a query parameter,
+preview environment or remote setting. Deployment activation is a reviewed
+source change. Reports describe estimated visitors with their provider and
+reporting window; daily estimates are not monthly unique people.
+
 ## Runtime flow
 
 1. The static HTML identifies the canonical route and provides useful content

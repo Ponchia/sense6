@@ -23,6 +23,7 @@ import { ROOT_GATEWAY, rootGatewayMarkup } from '../src/root-gateway.js';
 import { ARTICLE_ROUTES, createRouteMetadata, SITE_ORIGIN, UTILITY_ROUTES } from '../src/routes.js';
 import { HOME_METADATA } from '../src/site-copy.js';
 import { ENGLISH_EXPLAINER_COPY, STATIC_SEARCH_INTENT_COPY } from '../src/static-discovery.js';
+import { writeAudienceResource } from './audience-resource.mjs';
 import { assertNoNormalizedSelfRedirects } from './canonical-redirects.mjs';
 import { writeColourContextExplorerPage } from './colour-context-explorer-page.mjs';
 import { recordContentFingerprint, verifyContentFingerprints } from './content-fingerprints.mjs';
@@ -198,6 +199,7 @@ await writeColourContextExplorerPage({ writePage, canonicalPaths, routeStyles })
 await writeResearchResourcePages({ writePage, canonicalPaths, routeStyles });
 canonicalPaths.push(EDUCATION_RESOURCE);
 
+await writeAudienceResource(DIST);
 await recordEducationResourceFingerprint(DIST);
 
 await write404();
