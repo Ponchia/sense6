@@ -198,6 +198,12 @@ Journal imports first validate and canonicalize the file, then show additions,
 duplicates, discarded additions, existing-entry evictions, and the resulting
 total. The journal writes only after explicit confirmation of that preview.
 
+Imported run identities remain exact strings in local storage and exports.
+Each journal render gives rows and baseline options fresh opaque tokens and
+resolves actions through its current token registry. Focus snapshots retain
+the underlying run identity across replacement. HTML parsing therefore cannot
+normalize an imported identifier into a different run's identity.
+
 Each journal entry defaults to the immediately preceding earlier run from the
 same instrument. A person can select another earlier run; its date, scope, and
 comparison status identify the chosen baseline. Selection exists only in the
@@ -205,6 +211,15 @@ mounted journal, and deletion or import reconciles it against the current
 entries. The comparison model remains authoritative for method, scope, setup,
 and measurement compatibility. Selecting a different baseline cannot override
 those guards or turn a difference into evidence of improvement.
+
+Visible explanations use the exported protocol-field schema and each
+experiment's setup contract. Repeated translated explanations appear once,
+with distinct wording for recorded eye coverage. Comparison status, raw reason
+codes, and measurement deltas remain owned by the comparison model.
+
+Filtering retains the total saved-run count. A filter with no matching entries
+shows a scoped message and an All instruments action; activating it returns
+focus to the filter. An empty journal retains its first-run guidance.
 
 Journal rerenders preserve the active control when it survives and choose a
 nearby journal control when its row is removed. An asynchronous import checks

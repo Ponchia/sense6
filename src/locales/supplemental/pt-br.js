@@ -67,6 +67,7 @@ export const journal = Object.freeze({
   privacy:
     'O Sense6 nunca envia este diário. Um arquivo exportado contém suas medições e os detalhes de configuração; portanto, armazene-o onde preferir.',
   emptyTitle: 'Nenhuma sessão registrada ainda',
+  filteredEmptyTitle: 'Nenhuma sessão salva para este instrumento',
   empty: 'Conclua qualquer experimento do Sense6 e o resultado estruturado aparecerá aqui.',
   filter: 'Exibir instrumento',
   all: 'Todos os instrumentos',
@@ -109,6 +110,7 @@ export const journal = Object.freeze({
   entries: 'sessões salvas',
   reasonInstrument: 'As sessões usam instrumentos diferentes.',
   reasonProtocol: 'As sessões usam protocolos experimentais diferentes ou anteriores.',
+  reasonEyes: 'As sessões abrangem olhos diferentes, ou faltam os dados registrados sobre os olhos.',
   reasonSetup: 'Uma condição obrigatória da configuração mudou ou está ausente.',
   reasonVolume: 'O volume do navegador não pode ser verificado entre as sessões.',
   reasonLimited: 'Pelo menos uma sessão tem qualidade limitada de configuração ou medição.',

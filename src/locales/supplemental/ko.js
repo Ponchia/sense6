@@ -67,6 +67,7 @@ export const journal = Object.freeze({
   privacy:
     'Sense6는 이 기록을 업로드하지 않습니다. 내보낸 파일에는 측정값과 설정 정보가 포함되므로 원하는 곳에 안전하게 보관하세요.',
   emptyTitle: '아직 기록된 회차가 없습니다',
+  filteredEmptyTitle: '이 도구에 저장된 회차가 없습니다',
   empty: 'Sense6 실험을 완료하면 구조화된 결과가 여기에 표시됩니다.',
   filter: '도구 표시',
   all: '모든 도구',
@@ -109,6 +110,7 @@ export const journal = Object.freeze({
   entries: '저장된 회차',
   reasonInstrument: '두 회차에서 서로 다른 도구를 사용했습니다.',
   reasonProtocol: '두 회차에서 서로 다르거나 이전의 실험 프로토콜을 사용했습니다.',
+  reasonEyes: '측정한 눈이 서로 다르거나, 어느 눈을 측정했는지 기록이 없습니다.',
   reasonSetup: '필수 설정 조건이 바뀌었거나 누락되었습니다.',
   reasonVolume: '회차 간 브라우저 음량이 같은지 확인할 수 없습니다.',
   reasonLimited: '한 회차 이상에서 설정 또는 측정 품질이 제한적입니다.',
