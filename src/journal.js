@@ -41,9 +41,10 @@ export function renderJournal(context) {
     const entries = journal.entries;
     reconcileBaselines(entries, baselines);
     const runLabels = new Map(
-      entries.map((entry) => [
+      entries.map((entry, index) => [
         entry.id,
         {
+          comparisonId: `journal-comparison-${index}`,
           date: dateFormatter.format(new Date(entry.recordedAt)),
           scope: scopeLabel(entry, copy),
         },
@@ -200,7 +201,7 @@ function entryMarkup(entry, entries, exams, copy, locale, localeHref, t, baselin
     </div>
     <aside class="journal-comparison journal-comparison--${comparison?.status ?? 'latest'}">
       ${comparison ? baselinePickerMarkup(entry, earlier, previous, copy, runLabels) : `<p class="ui-eyebrow">${escapeHtml(copy.latest)}</p>`}
-      <div id="journal-comparison-${escapeAttribute(entry.id)}">
+      <div id="${escapeAttribute(label.comparisonId)}">
         <strong>${escapeHtml(comparison ? statusLabel(comparison.status, copy) : copy.noPrevious)}</strong>
         ${comparison?.reasons.length ? `<ul>${comparison.reasons.map((reason) => `<li>${escapeHtml(reasonLabel(reason, copy))}</li>`).join('')}</ul>` : ''}
       </div>
@@ -234,7 +235,7 @@ function baselinePickerMarkup(entry, earlier, previous, copy, runLabels) {
   const previousLabel = runLabels.get(previous.id);
   return `<label class="journal-comparison__picker">
     <span class="ui-eyebrow">${escapeHtml(copy.compare)}</span>
-    <select data-journal-baseline="${escapeAttribute(entry.id)}" aria-describedby="journal-comparison-${escapeAttribute(entry.id)}">
+    <select data-journal-baseline="${escapeAttribute(entry.id)}" aria-describedby="${escapeAttribute(runLabels.get(entry.id).comparisonId)}">
       ${earlier.map((candidate) => `<option value="${escapeAttribute(candidate.id)}"${candidate.id === previous.id ? ' selected' : ''}>${escapeHtml(`${runLabels.get(candidate.id).date} · ${runLabels.get(candidate.id).scope}`)}</option>`).join('')}
     </select>
   </label>
