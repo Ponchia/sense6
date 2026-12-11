@@ -142,13 +142,16 @@ localized summary rather than padding Japanese, Korean or Chinese to an English
 character-count target. After a real correction, request a fresh crawl; the old
 warning may remain until the search engine processes it.
 
-When available, record Google Search Console's generative-AI report separately
-from Bing Webmaster Tools' AI Performance report. Preserve each report's date
-range, property, source coverage and metric definition. AI impressions,
-citations, citation share, conventional search clicks and referral visits are
-different measures. A Bing citation is not evidence of a ChatGPT or Claude
-recommendation, and a crawl is not evidence of any recommendation. Keep private
-account exports and operational evidence outside the public repository.
+Record Google Search Console's generative-AI report separately from Bing
+Webmaster Tools' AI Performance report. The Search Analytics API now provides
+`scope: generativeAi`; follow the maintained [search and GEO checkpoint](education/distribution-and-measurement.md#repeatable-search-and-geo-checkpoint)
+for source dates, completeness, aggregation and scope. Google's AI-search
+metrics are a subset of its overall totals, not additional traffic. Bing
+citations, Google AI impressions/clicks and assistant-domain referral pageviews
+remain different measures. A Bing citation is not evidence of a ChatGPT or
+Claude recommendation, and a crawl is not evidence of any recommendation.
+Keep private account exports and operational evidence outside the public
+repository.
 
 Preserve the distinction in `src/crawler-policy.js` between training crawlers
 and search/user retrieval. Neither ownership verification nor indexing requests

@@ -110,6 +110,10 @@ copy-link action. It loads its own module and styles and adopts generated HTML.
 The English Learn index and reaction-time guide link to the resource. Their
 published modification dates include this resource addition; the existing
 scientific-review dates and translation-review records remain unchanged.
+The shared guide experiment entry uses a wrapping touch target and retains its
+setup hint as the link's accessible description. `CONTENT_DATES.learnNavigation`
+tracks that public navigation change in article metadata and the sitemap,
+without advancing the visible research-review or translation-review dates.
 `scripts/canonical-redirects.mjs` validates the authored Pages redirects against
 Cloudflare adjacent-slash normalization. Generated doubled-slash aliases
 were removed after they caused canonical self-redirects on 21 November 2026.

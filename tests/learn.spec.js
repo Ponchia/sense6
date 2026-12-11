@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { learnMetadata, learnPage } from '../src/learn.js';
 import { isLearnPublished, LEARN_PUBLISHED_LOCALES } from '../src/learn-publication.js';
 import { LOCALES } from '../src/locales.js';
 import { LEARN_ROUTES } from '../src/routes.js';
@@ -115,6 +116,50 @@ test('the mobile research answer offers its experiment before the long article @
   await expect(page.locator('[data-rx-consent]')).not.toBeChecked();
   await expect(page.locator('[data-action="rx-start"]')).toBeDisabled();
 });
+
+for (const locale of ['en', 'ja', 'zh-hans', 'de', 'ar']) {
+  test(`${locale} tetrachromacy guide has a reachable touch entry to safe setup @pr-smoke`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'This journey checks real touch input');
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`/${locale}/tetrachromacy-guide/`);
+      await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'tetrachromacy-guide');
+      await page.evaluate(async () => document.fonts.ready);
+      const early = page.locator('[data-learn-early-experiment]');
+      const hint = page.locator('.learn-answer__try-note');
+      await expect(early).toHaveAttribute('href', `/${locale}/tetracromia/`);
+      await expect(early).toHaveAccessibleDescription((await hint.textContent()).trim());
+      await early.scrollIntoViewIfNeeded();
+      const geometry = await early.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return {
+          height: rect.height,
+          fits: rect.left >= 0 && rect.right <= document.documentElement.clientWidth,
+          reachable: hit === element || element.contains(hit),
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        };
+      });
+      expect(
+        geometry.height,
+        `${locale} at ${width}px needs a comfortable touch target`,
+      ).toBeGreaterThanOrEqual(48);
+      expect(geometry.fits).toBe(true);
+      expect(geometry.reachable).toBe(true);
+      expect(geometry.overflow).toBe(false);
+      await early.tap();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/tetracromia/$`));
+      await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'tetracromia');
+      await expect(page.locator('[data-action="setup"]').first()).toBeVisible();
+      await expect(page.locator('[data-choice]')).toHaveCount(0);
+      await page.locator('[data-action="setup"]').first().tap();
+      await expect(page.locator('#screen-ready')).not.toBeChecked();
+      await expect(page.locator('[data-action="start"]')).toBeDisabled();
+    }
+  });
+}
 
 test('the accessible hypothetical timing model responds on a real mobile viewport @pr-smoke', async ({
   page,
@@ -568,7 +613,11 @@ test('Learn navigation updates Article identity and retires claims when returnin
     );
   expect(article.inLanguage).toBe('en');
   expect(article.url).toBe('https://sense6.net/en/tetrachromacy-guide/');
-  expect(article.dateModified).toBe(await page.locator('.learn-hero time').getAttribute('datetime'));
+  expect(article.dateModified).toBe(learnMetadata('tetrachromacy-guide').dateModified);
+  await expect(page.locator('.learn-hero time')).toHaveAttribute(
+    'datetime',
+    learnPage('tetrachromacy-guide').dateModified,
+  );
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(LEARN_PUBLISHED_LOCALES.length);
   await expect(page.locator('link[rel="alternate"][hreflang="it"]')).toHaveAttribute(
     'href',

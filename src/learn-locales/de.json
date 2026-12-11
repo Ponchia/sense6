@@ -1,7 +1,7 @@
 {
   "locale": "de",
   "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
-  "reviewedDate": "2026-10-11",
+  "reviewedDate": "2026-12-11",
   "review": {
     "reviewer": "AI-assisted translation and source-consistency review (no native-language human or clinical certification)",
     "complete": true,
@@ -16,15 +16,15 @@
       "description": "Fünf Artikel zu Farbsehen, Reaktionszeit, Hören und Sehschärfe – mit Forschungsquellen und verständlichen Erklärungen zu den Grenzen von Browsertests.",
       "intro": "Ein Farbverlauf, eine Reaktionszeit in Millisekunden, ein kaum hörbarer Ton: All das scheint eine einfache Antwort über unsere Sinne zu liefern. Diese fünf Artikel erklären, was die Aufgaben untersuchen, wie die Geräte das Ergebnis beeinflussen und welche Rolle die Forschung spielt. Jeder Artikel verlinkt ein Sense6-Experiment zum Ausprobieren.",
       "boundary": "Sense6 ist ein Browserlabor zum Erkunden der Wahrnehmung. Seine Experimente sind nicht klinisch validiert und können weder Erkrankungen diagnostizieren noch biologische Merkmale nachweisen.",
-      "updated": "11. Oktober 2026"
+      "updated": "11. Dezember 2026"
     },
     "articles": {
       "tetrachromacy-guide": {
         "title": "Kann ein Onlinetest Tetrachromatie nachweisen?",
         "eyebrow": "Farbsehen · 4 Minuten Lesezeit",
-        "metaTitle": "Kann ein Onlinetest Tetrachromatie nachweisen? | Sense6",
-        "description": "Was ein zusätzliches Zapfensignal bedeuten würde, warum das Zählen von Streifen in einem Farbverlauf es nicht nachweist und was das Screen Colour Lab tatsächlich erfasst.",
-        "updated": "11. Oktober 2026",
+        "metaTitle": "Tetrachromatie-Test online: Grenzen erklärt | Sense6",
+        "description": "Ein RGB-Bildschirm kann Tetrachromatie nicht nachweisen. Warum Farbstreifen kein Beleg sind und was du im Screen Colour Lab ausprobieren kannst.",
+        "updated": "11. Dezember 2026",
         "summary": "Kein gewöhnlicher Test auf einem RGB-Bildschirm kann funktionelle Tetrachromatie nachweisen. Kleine Farbunterschiede auf einem Bildschirm zu erkennen ist eine andere Aufgabe, als zu zeigen, dass jemand ein viertes unabhängiges Signal für das Farbsehen nutzt.",
         "sections": [
           {
@@ -89,14 +89,14 @@
           }
         ],
         "publishedDate": "2026-10-09",
-        "dateModified": "2026-10-11"
+        "dateModified": "2026-12-11"
       },
       "reaction-time-guide": {
         "title": "Wie genau ist ein Reaktionszeittest im Browser?",
         "eyebrow": "Reaktionszeiten · 4 Minuten Lesezeit",
         "metaTitle": "Wie genau sind Reaktionszeittests im Browser? | Sense6",
         "description": "Wo Bildschirm und Eingabegerät die gemessene Reaktionszeit verzögern, wie du einen Median liest und welche Bedingungen bei Wiederholungen von Riflessi gleich bleiben sollten.",
-        "updated": "11. Oktober 2026",
+        "updated": "11. Dezember 2026",
         "summary": "Eine Reaktionszeit im Browser enthält neben deiner Reaktion auch Verzögerungen durch Bildschirm und Eingabegerät. Sie ist keine mit Messgeräten kalibrierte Messung menschlicher Reflexgeschwindigkeit. Derselbe Aufbau erleichtert die Einordnung von Wiederholungen, beseitigt diese Verzögerungen aber nicht.",
         "sections": [
           {
@@ -162,14 +162,14 @@
           }
         ],
         "publishedDate": "2026-10-09",
-        "dateModified": "2026-10-11"
+        "dateModified": "2026-12-11"
       },
       "color-blindness-guide": {
         "title": "Was kann ein Onlinetest auf Farbsehschwäche aussagen?",
         "eyebrow": "Unterschiede im Farbsehen · 4 Minuten Lesezeit",
         "metaTitle": "Was kann ein Onlinetest auf Farbsehschwäche aussagen? | Sense6",
         "description": "Wie sich Punktetafeln und Lückenaufgaben mit visueller Störung unterscheiden, warum Helligkeit einen Hinweis geben kann und wie du Daltonias getrennte Bildschirmfarbreihen einordnest.",
-        "updated": "11. Oktober 2026",
+        "updated": "11. Dezember 2026",
         "summary": "Eine Onlineaufgabe kann erfassen, welche dargestellten Farbunterschiede du erkannt hast. Allein kann sie eine Farbsehschwäche weder bestätigen noch ausschließen. Sowohl der Bildschirm als auch die Gestaltung der Aufgabe beeinflussen die Bedeutung des Ergebnisses.",
         "sections": [
           {
@@ -234,14 +234,14 @@
           }
         ],
         "publishedDate": "2026-10-09",
-        "dateModified": "2026-10-11"
+        "dateModified": "2026-12-11"
       },
       "hearing-range-guide": {
         "title": "Kann ein Browser deinen Hörbereich testen?",
         "eyebrow": "Hören und Kopfhörer · 4 Minuten Lesezeit",
         "metaTitle": "Kann ein Browser deinen Hörbereich testen? | Sense6",
         "description": "Warum die Frequenz eines Tons nichts über seinen Pegel am Ohr aussagt, was Uditos Einrichtungskontrollen zeigen und wie sich die Ergebnisse von einer Audiometrie unterscheiden.",
-        "updated": "11. Oktober 2026",
+        "updated": "11. Dezember 2026",
         "publishedDate": "2026-10-10",
         "summary": "Ein Browser kann Töne erzeugen, kennt aber ihren Schalldruck an deinen Ohren nicht. Die höchste Frequenz, die du mit einem bestimmten Aufbau wahrnimmst, ist weder ein Audiogramm noch eine Diagnose von Hörverlust oder ein Maß für das Höralter.",
         "sections": [
@@ -313,14 +313,14 @@
             "id": "sense6-udito"
           }
         ],
-        "dateModified": "2026-10-11"
+        "dateModified": "2026-12-11"
       },
       "visual-acuity-guide": {
         "title": "Kann ein Online-Sehschärfetest eine Augenuntersuchung ersetzen?",
         "eyebrow": "Sehschärfe und Bildschirme · 4 Minuten Lesezeit",
         "metaTitle": "Kann ein Online-Sehschärfetest eine Augenuntersuchung ersetzen? | Sense6",
         "description": "Wie Pixelgröße und Betrachtungsabstand ein kleines Sehzeichen beeinflussen, was Acutezzas Modellintervall abdeckt und warum Sehschärfe nur ein Teil einer Augenuntersuchung ist.",
-        "updated": "11. Oktober 2026",
+        "updated": "11. Dezember 2026",
         "publishedDate": "2026-10-10",
         "summary": "Nein. Eine Bildschirmaufgabe kann erfassen, welche kleinen Formen du aus einem angegebenen Abstand erkannt hast. Sie kann weder die Augengesundheit feststellen noch Korrekturgläser verordnen oder eine Augenuntersuchung ersetzen. Ihre Schätzung hängt auch davon ab, wie genau Bildschirmmaßstab und Betrachtungsabstand eingestellt wurden.",
         "sections": [
@@ -392,7 +392,7 @@
             "id": "sense6-acutezza"
           }
         ],
-        "dateModified": "2026-10-11"
+        "dateModified": "2026-12-11"
       }
     }
   },

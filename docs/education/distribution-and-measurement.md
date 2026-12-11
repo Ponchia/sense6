@@ -1,6 +1,6 @@
 # Sense6: educational distribution and discovery evidence
 
-Lifecycle: current — 21 November 2026
+Lifecycle: current — 11 December 2026
 
 Owner: Sense6 maintainer. Related: [first-visitor field kit](first-visitor-field-kit.md),
 [product readiness](../product-readiness.md),
@@ -61,49 +61,145 @@ and a real account-holder submission. It is a draft, **not a submitted listing**
 | Suggested subjects | Science, computing, media literacy, statistics |
 | Rights | Unmodified classroom use only, with attribution and limitations preserved; no general CC license declared |
 
-### Potential earned-discovery placements
+### Prepared submission routes
 
-- [OER Commons: Submit from Web](https://help.oercommons.org/support/solutions/articles/42000046849-submit-oer)
-  requires an accurate use-rights selection and editorial review.
-  [Its submission requirements](https://help.oercommons.org/support/solutions/articles/42000046850-submission-guidelines)
-  accept stated noncommercial/educational use but expect clear learning context.
-- [MERLOT: Add a Material](https://info.merlot.org/merlothelp/Add_a_Material.htm)
-  supports linked online resources with a discipline, audience, type, author
-  and description. Its form also distinguishes Creative Commons content.
-- A genuine educator who has **actually used** the activity can describe it
-  to a relevant teaching community where self-promotion is permitted. Do not
-  manufacture endorsements, contact schools in bulk, or post link farms.
+Policies checked on 11 December 2026. These are prepared records, not submitted
+listings. Obtain the maintainer's explicit approval before contacting an editor
+or publishing a submission on their behalf. Use the exact live worksheet URL,
+not the general homepage, and retain its limited classroom-use permission.
 
-Submission acceptance, editor approval, referral visits and backlinks are
+| Destination | Proposed submission | Rights and account checks |
+| --- | --- | --- |
+| [OER Commons: Submit from Web](https://help.oercommons.org/support/solutions/articles/42000046849-submit-oer) | Use the listing record above; English, secondary level, science/computing/statistics, lesson and worksheet. | Its [submission rubric](https://help.oercommons.org/support/solutions/articles/42000046850-submission-guidelines) requires clear teaching context, full access and stated reuse rights. It permits stated educational-use rights; select only an option matching the published permission. An account and editorial acceptance are separate steps. |
+| [MERLOT: Add a Material](https://info.merlot.org/merlothelp/Add_a_Material.htm) | Link the worksheet; use the title, creator, audience, keywords and description above. Choose the closest actual lesson/activity type in the current form. | A MERLOT member submits metadata. Report the cost as free, the language as English and Creative Commons as not declared. Do not equate public source code with an open license for all teaching content. |
+
+Before either submission, check for an existing listing to avoid duplicates.
+Inspect the current form's rights choices; if none accurately describes the
+permission, stop that submission rather than widening the license. A real
+educator who has used the activity may offer independent feedback, but their
+use or endorsement must never be inferred from a submission.
+
+### Editorial cover note — ready for maintainer review
+
+> I maintain Sense6, a free collection of browser perception experiments. This
+> 25-minute classroom activity uses fictional reaction-time readings to explore
+> median, mean and measurement uncertainty. Students can work from the printable
+> worksheet without sharing their own measurements or creating an account.
+> The activity includes an alternative for anyone who does not take part in the
+> timed task. It is educational and recreational, with clear device limitations.
+> The page permits printing and sharing the unchanged worksheet for classroom
+> learning, with its creator and context retained. Would it fit your collection?
+>
+> https://sense6.net/education/browser-reaction-time/
+
+Personalize that note to an actual relevant editor only after approval. Keep
+Hacker News separate: its [guidelines](https://news.ycombinator.com/newsguidelines.html)
+require the maker's own writing; this AI-assisted draft is not submission copy
+for that community.
+
+Submission acceptance, editorial review, referral views and backlinks are
 independent observations. Record the actual listing URL and date if accepted.
 Do not claim a listing was published just because this document exists.
 
 ## Measurement method
 
-Use the already-active first-party Bronto Pulse resources. Do not add tags,
-cookies, fingerprints, student response uploads or a second analytics service.
+Use the existing first-party Bronto Pulse resources and authenticated webmaster
+reports. Keep private account exports and operational evidence outside this
+public repository. Confirm the authoritative deployed backend before assessing
+freshness; a retired database's last date is not a current collection failure.
+No extra visitor tags, cookies, fingerprints or student response uploads are
+needed for these checks.
 
-1. Confirm the exact deployed SHA, the live self-canonical response and a
-   valid sitemap entry. IndexNow HTTP 200/202 means URL notification received,
-   **not** crawl, index, ranking or an AI citation.
-2. Google Search Console: inspect exact URLs for the classroom lesson,
-   Timing Explorer, English reaction guide, German tetrachromacy guide and
-   a localized experiment. Record indexed, excluded or unknown status and
-   the actual crawl date. Compare *complete* equal-length windows; separate
-   branded and nonbranded intents. Page/query samples are provider-limited.
-3. Bing Webmaster Tools: inspect the sitemap and the AI Performance report.
-   Record cited-page URLs and grouped grounding-query themes, if available.
-   Citations are not visits or a ranking score.
-4. Bronto Pulse: read Cloudflare page-level views/referrers and GSC page-level
-   impressions/clicks for each new resource. Do not join visitors or interpret
-   a pageview as an individual person. Annotate release outages separately.
-5. First-time visits: ask 5–8 consenting volunteers to find the lesson,
-   printable worksheet, model controls and real experiment. Record only
-   non-identifying friction and whether limits are understood, using the
-   existing [field kit](first-visitor-field-kit.md).
-6. Human language review: begin with German tetrachromacy queries showing
-   actual GSC exposure; then review English source clarity and additional
-   locales as data warrants. Automated locale checks are not native review.
+### Repeatable search and GEO checkpoint
+
+1. Record the live source SHA, observation timestamp and provider date range.
+   Verify the exact canonical page, its HTTP response and sitemap membership.
+   IndexNow HTTP 200/202 records a notification, not indexing or a citation.
+2. Choose two adjacent, equal-length finalized windows, normally 28 days each.
+   Use the same property, search type, dimensions and aggregation in both.
+   Preserve Google source dates in `America/Los_Angeles`; do not relabel them
+   as the operator's local dates. Record any incomplete or missing days.
+3. Read Google property totals separately from page and query breakdowns.
+   Compute CTR from summed clicks divided by summed impressions. Page grouping
+   changes aggregation; query rows omit some data. Neither breakdown has to
+   sum to the property total. Weighted position applies only where supplied.
+4. Read Google's generative-AI scope as its own series using the request below.
+   It is a **subset of overall performance**, so never add the two totals.
+   Preserve clicks, impressions and CTR; do not manufacture a position or a
+   query-level AI series. A returned zero row is an observed zero. A failed
+   request or missing collection partition is unknown, not zero. A successful
+   empty AI response means no impressions were reported for that request.
+5. Keep Bing's AI Performance citations in a separate source-labelled series.
+   Record report availability, selected dates and any sampling/preview limits.
+   A citation is not a click, a visitor or a cross-platform ranking.
+6. Read Pulse's Cloudflare RUM page/referrer observations and anonymous product
+   counters separately. Compare growth only when coverage and methodology
+   match. Missing daily buckets and sampled rows must remain visible; never
+   compute a visitor conversion rate from independent event totals.
+7. Investigate actual usability with the [first-visitor field kit](first-visitor-field-kit.md).
+   Review the localized guides receiving traffic, while keeping AI copy review
+   separate from native-speaker approval.
+
+Google added `scope: generativeAi` to the Search Analytics API on 9 December
+2026. Use the existing read-only Search Console credential and the same domain
+property; no broader account permission is required. This example asks for
+daily AI-search observations, with exact dates supplied by the caller:
+
+```json
+{
+  "startDate": "2026-11-11",
+  "endDate": "2026-12-08",
+  "type": "web",
+  "scope": "generativeAi",
+  "dataState": "final",
+  "dimensions": ["date"],
+  "rowLimit": 28
+}
+```
+
+Use a separate Pulse resource identity for this scope. Keep its default overall
+resource intact, and configure only supported groups. The AI API supports
+page, country, device and date breakdowns; it supplies neither average position
+nor query breakdowns. Do not treat general Google or Bing referrers as AI
+attribution. Source: [Google's API release](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)
+and [Search Analytics request and response contract](https://developers.google.com/webmaster-tools/v1/searchanalytics/query).
+
+### Coverage and freshness record
+
+Retain these fields with each checkpoint, using the existing authenticated
+Pulse health/report surfaces rather than credentials in screenshots:
+
+| Evidence | Record | Interpretation |
+| --- | --- | --- |
+| Overall Google Search | Source dates, property, type, clicks, impressions, aggregation and completeness | Search discovery; includes generative-AI results |
+| Google generative AI | Same dates/property/type, explicit scope, clicks and impressions | Google AI-search visibility and clicks, not ChatGPT or Bing citations |
+| Bing AI Performance | Report dates, cited URLs, citation metric and availability/coverage notes | Bing's own reported AI citations; unavailable is not zero |
+| AI-domain referrals | Exact referrer hostname, dates, pageviews, sampling and observed-day coverage | Observed inbound pageviews, not unique people or answer citations |
+| Product events | Event/test name, counts, coverage and instrumentation-change dates | Independent anonymous activity, not a joined user funnel |
+| Collection health | Last request success, latest source day, failures and configured lag/grace | Request freshness and source-data freshness are different checks |
+
+For an AI-referral view, match known assistant hostnames exactly or with a dot
+subdomain boundary, such as `chatgpt.com`, `chat.openai.com`, `perplexity.ai`,
+`claude.ai`, `gemini.google.com` and `copilot.microsoft.com`. Do not match an
+arbitrary hostname merely because it contains one of these strings. Preserve
+unclassified and absent referrers; browser privacy, app links and stripping of
+referrers mean this view is incomplete. Keep the existing RUM data boundary;
+do not add referrer or query-string fields to Sense6's product-counter API.
+
+An unchanged successful source query can be healthy when its provider has no
+new finalized data. Conversely, an HTTP success alone does not establish fresh
+observations. Investigate the existing health report before replaying a
+collector or creating a second scheduler.
+
+### Exact URL inspection
+
+Use the [URL Inspection API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect)
+to retain the index verdict, exclusion reason, last crawl time and both declared
+and Google-selected canonical for each priority page. It reads Google's stored
+index state, not a live-page test. For a discovered-but-not-indexed page, verify
+the live HTML, links and indexability before deciding whether a single manual
+index request is appropriate. Keep the request outcome separate from eventual
+indexing. Ordinary articles do not belong in Google's job/video Indexing API.
 
 ### Dated baseline and review windows
 
@@ -137,11 +233,16 @@ than introducing incompatible website-growth counters.
   work and seek authentic education listings, not invented schema, bulk AI
   pages, paid backlinks or automated AI citation checks.
 
-## Current acceptance status
+## Acceptance evidence and remaining human work
 
-The corrected 21 November release and guarded IndexNow changed-URL
-notification have been verified separately in the growth issue. The page and
-preview refinements in this change are source modifications until a new
-protected release is deployed and checked. Neither educational catalog
-submission, native-language approval, human usability sessions nor external
-AI citations have been established by this document.
+Keep deployment receipts and dated source observations in the private work
+record; report only approved summaries publicly. A source change, a passing
+build and a verified live release are separate facts. Measure a release after
+its source data matures, retaining its exact release date without claiming
+causation from a before/after comparison alone.
+
+The listing record and cover note are ready for maintainer review. Publication
+still requires an approved submission and a real destination receipt. Native
+language sign-off and first-user sessions require actual people; automated
+checks and AI copy review cannot complete those steps. The measurement method
+above does not itself establish any citation or traffic result.
