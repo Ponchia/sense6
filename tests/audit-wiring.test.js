@@ -528,7 +528,10 @@ test('passive security ignores only reviewed findings and still fails on new war
   }
   const modernApp = rules.find(([id]) => id === '10109');
   assert.match(modernApp[2], /Informational/);
-  assert.match(modernApp[2], /https:\/\/www\.zaproxy\.org\/docs\/alerts\/10109\//);
+  assert.equal(
+    modernApp[2],
+    'Informational modern-app detection requires no application remediation: https://www.zaproxy.org/docs/alerts/10109/',
+  );
 });
 
 test('PR smoke spans every instrument while production runs the full browser matrix', () => {
