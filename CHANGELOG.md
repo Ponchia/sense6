@@ -43,6 +43,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
+- Clearer Japanese and Simplified Chinese explanations of the tetrachromacy
+  guide's display limits and adaptive ending values, plus a German search title
+  and description that explain the limits of online tetrachromacy tests. The
+  three catalogs were rechecked against the unchanged English source with AI
+  assistance; independent human language review remains pending.
+
 - Clearer homepage language and experiment search titles across all 12 UI
   languages. Gallery cards describe the activities visitors can try; experiment
   methods, setup, consent and interpretation boundaries remain unchanged.
