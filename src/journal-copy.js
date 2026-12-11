@@ -5,7 +5,7 @@ import {
 } from './locales/supplemental.js';
 
 /** @typedef {{ schema: string, exportTime: string, identifiers: string, timestamps: string, locale: string, protocol: string, setup: string, quality: string, measurements: string, notes: string, idPurpose: string }} JournalDisclosure */
-/** @typedef {{ title: string, eyebrow: string, intro: string, privacy: string, emptyTitle: string, empty: string, filter: string, all: string, export: string, import: string, deleteAll: string, deleteOne: string, back: string, setup: string, measurements: string, latest: string, compare: string, repeatScope: string, scopeLegacy: string, scopeUnknown: string, scopes: Readonly<Record<string, string>>, comparable: string, caution: string, notComparable: string, noPrevious: string, change: string, bounded: string, lowerBound: string, upperBound: string, yes: string, no: string, importSuccess: string, importFailure: string, storageFailure: string, confirmAll: string, confirmOne: string, entries: string, reasonInstrument: string, reasonProtocol: string, reasonSetup: string, reasonVolume: string, reasonLimited: string, reasonMinor: string, modelInterval: string, importPreview: string, exportDisclosure: Readonly<JournalDisclosure> }} JournalCopy */
+/** @typedef {{ title: string, eyebrow: string, intro: string, privacy: string, emptyTitle: string, filteredEmptyTitle: string, empty: string, filter: string, all: string, export: string, import: string, deleteAll: string, deleteOne: string, back: string, setup: string, measurements: string, latest: string, compare: string, repeatScope: string, scopeLegacy: string, scopeUnknown: string, scopes: Readonly<Record<string, string>>, comparable: string, caution: string, notComparable: string, noPrevious: string, change: string, bounded: string, lowerBound: string, upperBound: string, yes: string, no: string, importSuccess: string, importFailure: string, storageFailure: string, confirmAll: string, confirmOne: string, entries: string, reasonInstrument: string, reasonProtocol: string, reasonEyes: string, reasonSetup: string, reasonVolume: string, reasonLimited: string, reasonMinor: string, modelInterval: string, importPreview: string, exportDisclosure: Readonly<JournalDisclosure> }} JournalCopy */
 
 /** @type {Readonly<Record<string, Readonly<JournalCopy>>>} */
 const COPY = Object.freeze({
@@ -17,6 +17,7 @@ const COPY = Object.freeze({
     privacy:
       'Sense6 never uploads this journal. An exported file contains your measurements and setup details, so store it where you choose.',
     emptyTitle: 'No recorded runs yet',
+    filteredEmptyTitle: 'No saved runs for this instrument',
     empty: 'Complete any Sense6 experiment and its structured result will appear here.',
     filter: 'Show instrument',
     all: 'All instruments',
@@ -59,6 +60,7 @@ const COPY = Object.freeze({
     entries: 'saved runs',
     reasonInstrument: 'The runs use different instruments.',
     reasonProtocol: 'The runs use different or legacy experiment protocols.',
+    reasonEyes: 'The runs cover different eyes, or the recorded eye information is missing.',
     reasonSetup: 'A required setup condition changed or is missing.',
     reasonVolume: 'Browser volume cannot be verified between runs.',
     reasonLimited: 'At least one run has limited setup or measurement quality.',
@@ -89,6 +91,7 @@ const COPY = Object.freeze({
     privacy:
       'Sense6 non carica mai questo diario. Un file esportato contiene misurazioni e dettagli di configurazione: conservalo dove preferisci.',
     emptyTitle: 'Nessuna sessione registrata',
+    filteredEmptyTitle: 'Nessuna sessione salvata per questo strumento',
     empty: 'Completa un esperimento Sense6 e il risultato strutturato comparirà qui.',
     filter: 'Mostra strumento',
     all: 'Tutti gli strumenti',
@@ -131,6 +134,7 @@ const COPY = Object.freeze({
     entries: 'sessioni salvate',
     reasonInstrument: 'Le sessioni usano strumenti diversi.',
     reasonProtocol: 'Le sessioni usano protocolli sperimentali diversi o precedenti.',
+    reasonEyes: 'Le sessioni riguardano occhi diversi oppure mancano le informazioni registrate sugli occhi.',
     reasonSetup: 'Una condizione necessaria della configurazione è cambiata o manca.',
     reasonVolume: 'Il volume del browser non può essere verificato tra sessioni.',
     reasonLimited: 'Almeno una sessione ha qualità di configurazione o misura limitata.',
@@ -160,6 +164,7 @@ const COPY = Object.freeze({
     privacy:
       'Sense6 lädt dieses Journal nie hoch. Eine exportierte Datei enthält Ihre Messungen und Einrichtungsdetails. Bewahren Sie sie an einem Ort Ihrer Wahl auf.',
     emptyTitle: 'Noch keine Durchläufe gespeichert',
+    filteredEmptyTitle: 'Keine gespeicherten Durchläufe für dieses Instrument',
     empty: 'Schließen Sie ein Sense6-Experiment ab. Das strukturierte Ergebnis erscheint dann hier.',
     filter: 'Instrument anzeigen',
     all: 'Alle Instrumente',
@@ -202,6 +207,8 @@ const COPY = Object.freeze({
     entries: 'gespeicherte Durchläufe',
     reasonInstrument: 'Die Durchläufe verwenden unterschiedliche Instrumente.',
     reasonProtocol: 'Die Durchläufe verwenden unterschiedliche oder ältere Versuchsprotokolle.',
+    reasonEyes:
+      'Die Durchläufe betreffen unterschiedliche Augen, oder die aufgezeichneten Angaben zu den Augen fehlen.',
     reasonSetup: 'Eine erforderliche Einrichtungsbedingung hat sich geändert oder fehlt.',
     reasonVolume: 'Die Browserlautstärke kann zwischen Durchläufen nicht geprüft werden.',
     reasonLimited: 'Mindestens ein Durchlauf hat eingeschränkte Einrichtungs- oder Messqualität.',
@@ -232,6 +239,7 @@ const COPY = Object.freeze({
     privacy:
       'Sense6 ne téléverse jamais ce journal. Un fichier exporté contient vos mesures et les détails de configuration. Conservez-le où vous le souhaitez.',
     emptyTitle: 'Aucune session enregistrée',
+    filteredEmptyTitle: 'Aucune session enregistrée pour cet instrument',
     empty: 'Terminez une expérience Sense6 et son résultat structuré apparaîtra ici.',
     filter: 'Afficher l’instrument',
     all: 'Tous les instruments',
@@ -274,6 +282,8 @@ const COPY = Object.freeze({
     entries: 'sessions enregistrées',
     reasonInstrument: 'Les sessions utilisent des instruments différents.',
     reasonProtocol: 'Les sessions utilisent des protocoles expérimentaux différents ou anciens.',
+    reasonEyes:
+      'Les sessions portent sur des yeux différents, ou les informations enregistrées sur les yeux sont manquantes.',
     reasonSetup: 'Une condition de configuration requise a changé ou manque.',
     reasonVolume: 'Le volume du navigateur ne peut pas être vérifié entre les sessions.',
     reasonLimited: 'Au moins une session a une qualité de configuration ou de mesure limitée.',
@@ -304,6 +314,7 @@ const COPY = Object.freeze({
     privacy:
       'Sense6 nunca sube este diario. Un archivo exportado contiene tus mediciones y detalles de configuración; guárdalo donde prefieras.',
     emptyTitle: 'Aún no hay sesiones registradas',
+    filteredEmptyTitle: 'No hay sesiones guardadas para este instrumento',
     empty: 'Completa cualquier experimento de Sense6 y su resultado estructurado aparecerá aquí.',
     filter: 'Mostrar instrumento',
     all: 'Todos los instrumentos',
@@ -346,6 +357,8 @@ const COPY = Object.freeze({
     entries: 'sesiones guardadas',
     reasonInstrument: 'Las sesiones usan instrumentos distintos.',
     reasonProtocol: 'Las sesiones usan protocolos experimentales distintos o anteriores.',
+    reasonEyes:
+      'Las sesiones corresponden a ojos distintos o falta la información registrada sobre los ojos.',
     reasonSetup: 'Una condición necesaria de la configuración cambió o falta.',
     reasonVolume: 'El volumen del navegador no puede verificarse entre sesiones.',
     reasonLimited: 'Al menos una sesión tiene calidad limitada de configuración o medición.',
@@ -376,6 +389,7 @@ const COPY = Object.freeze({
     privacy:
       'A Sense6 nunca envia este diário. Um ficheiro exportado contém medições e detalhes de configuração; guarde-o onde preferir.',
     emptyTitle: 'Ainda não existem sessões registadas',
+    filteredEmptyTitle: 'Não existem sessões guardadas para este instrumento',
     empty: 'Conclua uma experiência Sense6 e o resultado estruturado aparecerá aqui.',
     filter: 'Mostrar instrumento',
     all: 'Todos os instrumentos',
@@ -418,6 +432,7 @@ const COPY = Object.freeze({
     entries: 'sessões guardadas',
     reasonInstrument: 'As sessões usam instrumentos diferentes.',
     reasonProtocol: 'As sessões usam protocolos experimentais diferentes ou anteriores.',
+    reasonEyes: 'As sessões abrangem olhos diferentes, ou faltam os dados registados sobre os olhos.',
     reasonSetup: 'Uma condição necessária da configuração mudou ou está em falta.',
     reasonVolume: 'O volume do navegador não pode ser verificado entre sessões.',
     reasonLimited: 'Pelo menos uma sessão tem qualidade limitada de configuração ou medição.',
@@ -729,9 +744,9 @@ const SETUP_LABELS = Object.freeze({
   ]),
 });
 
-/** @param {string} locale */
+/** @param {string} locale @returns {Readonly<JournalCopy>} */
 export function journalCopy(locale) {
-  return COPY[locale] ?? supplementalJournal(locale) ?? COPY.en;
+  return COPY[locale] ?? supplementalJournal(locale) ?? /** @type {Readonly<JournalCopy>} */ (COPY.en);
 }
 
 /** @param {string} locale */

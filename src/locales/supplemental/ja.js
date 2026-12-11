@@ -66,6 +66,7 @@ export const journal = Object.freeze({
   privacy:
     'Sense6 がこのジャーナルをアップロードすることはありません。エクスポートしたファイルには測定値と設定の詳細が含まれるため、自分で選んだ安全な場所に保管してください。',
   emptyTitle: '記録済みの測定はまだありません',
+  filteredEmptyTitle: 'この測定項目の保存済み記録はありません',
   empty: 'Sense6 のいずれかの実験を完了すると、構造化された結果がここに表示されます。',
   filter: '測定項目を表示',
   all: 'すべての測定項目',
@@ -108,6 +109,7 @@ export const journal = Object.freeze({
   entries: '件の保存済み測定',
   reasonInstrument: '測定項目が異なります。',
   reasonProtocol: '異なる、または以前の実験プロトコルが使われています。',
+  reasonEyes: '測定対象の目が異なるか、対象の目の情報が記録されていません。',
   reasonSetup: '必須の設定条件が変わっているか、記録されていません。',
   reasonVolume: '測定間でブラウザの音量が同じか確認できません。',
   reasonLimited: '少なくとも一方の測定で、設定または測定の品質が限定的です。',
