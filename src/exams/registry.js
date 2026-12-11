@@ -2,6 +2,7 @@
  * Presentation metadata for routing, gallery cards, static output, and module
  * loading. Non-visual service rules live in contracts.js.
  */
+import { messageSource } from '../i18n/message-ids.js';
 import { EXAM_IDS as CONTRACT_IDS, examContract } from './contracts.js';
 
 /** @typedef {import('./contracts.js').ExamId} ExamId */
@@ -104,7 +105,7 @@ export const EXAMS = Object.freeze([
       paragraphs: [
         'Udito checks headphone-like presentation, maps an upper audibility boundary, and estimates pitch discrimination at two frequencies. Every result belongs to this device, volume, room, and run.',
         'The instruments stay separate because confidence in the setup is not the same thing as audibility or pitch discrimination.',
-        'Start with device volume low. Raise it only until the reference is quiet and comfortable, never beyond about 60%. Then lock it for the whole run.',
+        messageSource('safety.udito.volumeSetup'),
       ],
       related: ['riflessi', 'acutezza'],
     },

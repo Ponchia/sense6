@@ -74,9 +74,10 @@ export function uditoIntroMarkup(previous, message, locale = 'en') {
 
       <section class="method section au-safety" aria-labelledby="au-safety-title">
         <div class="ui-container ui-container--wide method__layout">
-          <div class="method__intro"><p class="ui-eyebrow">Before listening</p><h2 id="au-safety-title">Comfort sets the ceiling.</h2><p>Start with device volume low. Raise it only until the reference is quiet and comfortable, never beyond about 60%. Then lock it for the whole run.</p></div>
+          <div class="method__intro"><p class="ui-eyebrow">Before listening</p><h2 id="au-safety-title">${message('safety.udito.referenceHeading')}</h2><p>${message('safety.udito.volumeSetup')}</p></div>
           <div class="au-safety__copy">
-            <div class="au-safety-meter" aria-hidden="true">${Array.from({ length: 12 }, (_, index) => `<i style="--level:${index}"></i>`).join('')}<span>60%</span></div>
+            <p class="au-safety__reminder"><strong>${message('safety.udito.keepVolume')}</strong></p>
+            <p>${message('safety.udito.volumeLimit')}</p>
             <p><strong>Never raise volume to chase a missing high tone.</strong> Stop immediately for discomfort, pain, pressure, or ringing.</p>
           </div>
         </div>

@@ -183,8 +183,8 @@ function renderSetup() {
         </div>
         <aside class="au-setup__rules" aria-label="Safe listening rules">
           <p class="ui-eyebrow">${t('Volume contract')}</p>
-          <strong>≤ 60%</strong>
-          <p>${t('A device control, not a measured sound-pressure level. The browser cannot know dB SPL.')}</p>
+          <strong>${m('safety.udito.referenceLabel')}</strong>
+          <p>${m('safety.udito.volumeLimit')}</p>
           <ol><li>${t('Start low')}</li><li>${t('Find quiet comfort')}</li><li>${t('Lock volume')}</li><li>${t('Stop for discomfort')}</li></ol>
           <dl><div><dt>${t('Upload')}</dt><dd>${t('None')}</dd></div><div><dt>${t('Microphone')}</dt><dd>${t('Not used')}</dd></div><div><dt>${t('Calibration')}</dt><dd>${t('User-set only')}</dd></div></dl>
         </aside>
