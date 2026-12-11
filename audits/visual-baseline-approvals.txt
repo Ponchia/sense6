@@ -25,7 +25,6 @@
 en-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the expanded English resource grid stacks in the existing mobile reading flow with direct research, repeatability, colour context and display-colour links
 en-learn-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: distinguish the English hub update from article review dates and add the fourth resource card for display colour
 en-learn-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the honest hub update label and four-resource grid wrap in the existing 320px Learn flow
-en-color-blindness-guide-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: add the display-colour explanation to the contextual learning links for the colour-vision guide
 en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the added display-colour resource link wraps within the existing colour-vision reading flow at 320px
 
 en-journal-desktop-chromium-linux.png  # first-time journal starter moves beside introduction, ahead of export details
