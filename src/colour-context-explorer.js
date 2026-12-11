@@ -5,8 +5,8 @@ export const COLOUR_CONTEXT_EXPLORER_METADATA = Object.freeze({
   title: 'Colour context explorer — same grey, different surrounds | Sense6',
   description:
     'Explore how surroundings can change the appearance of two identically encoded grey patches. Adjust the surrounds, remove them, and bring the patches together.',
-  socialImage: '/social/sense6.png',
-  socialImageAlt: 'Sense6 browser perception experiments',
+  socialImage: '/social/colour-context-explorer.png',
+  socialImageAlt: 'Two patches encoded as RGB 128, 128, 128 on different grey surrounds.',
   datePublished: '2026-12-11',
   dateModified: '2026-12-11',
 });

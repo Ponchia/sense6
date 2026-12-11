@@ -36,6 +36,9 @@ test('new learning resources retain complete static content, honest metadata and
     assert.equal(page.url, `https://sense6.net/en/${route}/`);
     assert.equal(page.inLanguage, 'en');
     assert.equal(page.dateModified, date);
+    assert.equal(page.image, `https://sense6.net/social/${route}.png`);
+    assert.ok(html.includes(`<meta property="og:image" content="https://sense6.net/social/${route}.png">`));
+    assert.ok(html.includes(`<meta name="twitter:image" content="https://sense6.net/social/${route}.png">`));
     assert.match(
       html,
       new RegExp(`<meta property="og:type" content="${schemaType === 'Article' ? 'article' : 'website'}">`),

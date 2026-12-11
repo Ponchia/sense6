@@ -6,8 +6,9 @@ export const RESEARCH_INDEX_METADATA = Object.freeze({
   title: 'Perception research: methods, findings and limits | Sense6',
   description:
     'An annotated reading index for colour, hearing, visual detail, reaction time and repeatability. See what each source contributes and what it cannot establish.',
-  socialImage: '/social/sense6.png',
-  socialImageAlt: 'Sense6 browser perception experiments',
+  socialImage: '/social/research.png',
+  socialImageAlt:
+    'Sense6 research index: colour, hearing, timing and visual detail, with contribution and limit labels.',
   datePublished: '2026-12-11',
   dateModified: '2026-12-11',
   references: RESEARCH_ENTRIES.map(({ source }) => ({
