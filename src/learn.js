@@ -208,8 +208,7 @@ function articleMarkup(route, article, content, ui, locale) {
           <section class="learn-experiment" aria-labelledby="related-experiment">
             <h2 id="related-experiment">${esc(article.experiment.title)}</h2>
             <p>${esc(article.experiment.hint)}</p>
-            <a class="ui-button" href="${esc(experimentPath)}">${esc(ui['Open the experiment \u2192'])}</a>
-            ${
+            <a class="ui-button" href="${esc(experimentPath)}">${esc(ui['Open the experiment \u2192'])}</a>${
               locale === 'en' && route === 'reaction-time-guide'
                 ? `<p>Teaching this topic? <a class="ui-link" href="${EDUCATION_RESOURCE_PATH}">Use the printable reaction-time worksheet</a> to compare five fictional readings and discuss timing uncertainty.</p>`
                 : ''
