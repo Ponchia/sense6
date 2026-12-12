@@ -75,7 +75,7 @@ export function examData(definition, locale, path, tr, description) {
         isAccessibleForFree: true,
         inLanguage: locale,
         image: `${ORIGIN}/social/${definition.id}.png`,
-        dateModified: examContentDate(definition.id),
+        dateModified: examContentDate(definition.id, locale),
         creator: creatorData(),
         isPartOf: {
           '@type': 'WebSite',

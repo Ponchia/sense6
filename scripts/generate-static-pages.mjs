@@ -117,8 +117,10 @@ for (const { code: locale, languageTag, direction } of LOCALES) {
   for (const definition of EXAMS) {
     const path = `/${locale}/${definition.route}/`;
     const description = translate(examDescriptionSource(definition, locale));
-    canonicalPaths.push({ path, lastModified: examContentDate(definition.id) });
+    const lastModified = examContentDate(definition.id, locale);
+    canonicalPaths.push({ path, lastModified });
     await writePage(`${locale}/${definition.route}/index.html`, {
+      lastModified,
       locale,
       languageTag,
       direction,

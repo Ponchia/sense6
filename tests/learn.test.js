@@ -23,7 +23,11 @@ test('English-only guides have original substantive answers, methods and referen
     const meta = learnMetadata(route);
     const content = learnPage(route);
     const html = learnMarkup(route);
-    assert.equal(meta.title, content.metaTitle);
+    const expectedTitle =
+      route === 'tetrachromacy-guide'
+        ? 'What an online tetrachromacy test can tell you | Sense6'
+        : content.metaTitle;
+    assert.equal(meta.title, expectedTitle);
     assert.equal(meta.description, content.description);
     const expectedImage =
       route === 'learn' ? '/social/sense6.png' : `/social/${content.experiment.route}.png`;

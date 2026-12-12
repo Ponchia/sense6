@@ -212,7 +212,12 @@ test('reaction guide explains hardware delay without short-circuiting consent @p
     'https://sense6.net/en/reaction-time-guide/',
   );
   await expect(page.getByText(/not an instrument-calibrated measurement/i)).toBeVisible();
-  await page.locator('.learn-experiment a').click();
+  const related = page.locator('.learn-experiment');
+  await expect(related.getByRole('link', { name: /printable reaction-time worksheet/i })).toHaveAttribute(
+    'href',
+    '/education/browser-reaction-time/',
+  );
+  await related.getByRole('link', { name: /Open the experiment/i }).click();
   await expect(page).toHaveURL(/\/en\/riflessi\/\?scope=signal$/);
   await expect(page.locator('[data-rx-scope-picker] [data-scope="signal"]')).toHaveAttribute(
     'aria-pressed',

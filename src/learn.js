@@ -1,4 +1,5 @@
 import { CONTENT_DATES } from './content-dates.js';
+import { EDUCATION_RESOURCE_PATH } from './education-resource.js';
 import { learnCatalog } from './learn-catalog.js';
 import { isLearnPublished } from './learn-publication.js';
 import { activateTimingIllustration, timingIllustrationMarkup } from './learn-timing-illustration.js';
@@ -26,7 +27,10 @@ export function learnMetadata(route, locale = 'en') {
   const resourceDate =
     locale === 'en' && ['learn', 'reaction-time-guide'].includes(route) ? CONTENT_DATES.timingExplorer : '';
   return {
-    title: page.metaTitle,
+    title:
+      locale === 'en' && route === 'tetrachromacy-guide'
+        ? 'What an online tetrachromacy test can tell you | Sense6'
+        : page.metaTitle,
     description: page.description,
     // Each article reuses the existing 1200x630 card for its related
     // instrument; the Learn index retains the generic Sense6 preview.
@@ -36,6 +40,8 @@ export function learnMetadata(route, locale = 'en') {
     dateModified: [
       editorialDate,
       resourceDate,
+      locale === 'en' && route === 'reaction-time-guide' ? CONTENT_DATES.classroomLinksEn : '',
+      locale === 'en' && route === 'tetrachromacy-guide' ? CONTENT_DATES.tetrachromacyTitleEn : '',
       // A navigation improvement is a public page change, not a new review.
       locale === 'en' && route !== 'learn' ? CONTENT_DATES.learnNavigation : '',
       locale === 'en' && route === 'learn' ? CONTENT_DATES.learnIndexEn : '',
@@ -202,7 +208,11 @@ function articleMarkup(route, article, content, ui, locale) {
           <section class="learn-experiment" aria-labelledby="related-experiment">
             <h2 id="related-experiment">${esc(article.experiment.title)}</h2>
             <p>${esc(article.experiment.hint)}</p>
-            <a class="ui-button" href="${esc(experimentPath)}">${esc(ui['Open the experiment \u2192'])}</a>
+            <a class="ui-button" href="${esc(experimentPath)}">${esc(ui['Open the experiment \u2192'])}</a>${
+              locale === 'en' && route === 'reaction-time-guide'
+                ? `<p>Teaching this topic? <a class="ui-link" href="${EDUCATION_RESOURCE_PATH}">Use the printable reaction-time worksheet</a> to compare five fictional readings and discuss timing uncertainty.</p>`
+                : ''
+            }
           </section>
           <section class="learn-references" aria-labelledby="research-sources">
             <h2 id="research-sources">${esc(ui['Sources and their roles'])}</h2>

@@ -1,3 +1,4 @@
+import { EDUCATION_RESOURCE_PATH } from '../education-resource.js';
 import { isLearnPublished, learnNavigationLabel } from '../learn-publication.js';
 import { LEARN_ROUTES } from '../routes.js';
 import localizedTitles from './related-guide-titles.json' with { type: 'json' };
@@ -30,8 +31,7 @@ export function relatedGuideFor(examId, locale) {
 
 /**
  * Static and interactive experiment landings render the same localized link.
- * English markup remains visually unchanged; published translations use their
- * real guide titles, never a duplicated English fallback.
+ * The classroom worksheet is only available in English.
  * @param {import('./contracts.js').ExamId} examId
  * @param {string} locale
  */
@@ -42,7 +42,11 @@ export function relatedGuideMarkup(examId, locale) {
   const eyebrow = locale === 'en' ? 'Research, explained' : learnNavigationLabel(locale);
   return `<aside class="experiment-guide-link ui-container ui-container--wide" aria-label="${esc(label)}">
     <p class="ui-eyebrow">${esc(eyebrow)}</p>
-    <a class="ui-link" data-sense6-route="${guide.route}" href="${guide.href}">${esc(guide.title)} →</a>
+    <a class="ui-link" data-sense6-route="${guide.route}" href="${guide.href}">${esc(guide.title)} →</a>${
+      examId === 'riflessi' && locale === 'en'
+        ? `<a class="ui-link" href="${EDUCATION_RESOURCE_PATH}">Try the 25-minute classroom activity →</a>`
+        : ''
+    }
   </aside>`;
 }
 

@@ -468,7 +468,7 @@ test('experiment discovery pages expose useful copy, related routes, images, and
       data['@graph'].map((entry) => entry['@type']),
       ['WebApplication', 'BreadcrumbList'],
     );
-    assert.equal(data['@graph'][0].dateModified, examContentDate(definition.id));
+    assert.equal(data['@graph'][0].dateModified, examContentDate(definition.id, 'en'));
     assert.equal(data['@graph'][0].creator.name, 'Zeno');
     assert.equal(data['@graph'][0].creator.url, undefined);
     assert.equal(data['@graph'][0].image, `https://sense6.net/social/${definition.id}.png`);
@@ -717,7 +717,7 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
     ),
     ...LOCALES.flatMap(({ code }) => [
       [routePath(code), code === 'en' ? CONTENT_DATES.galleryEn : CONTENT_DATES.site],
-      ...EXAMS.map(({ route }) => [routePath(code, route), examContentDate(route)]),
+      ...EXAMS.map(({ route }) => [routePath(code, route), examContentDate(route, code)]),
       [routePath(code, 'about'), CONTENT_DATES.about],
     ]),
   ]);
@@ -808,6 +808,11 @@ test('sitemap, robots, llms index, and 404 match the registry', async () => {
   assert.match(lesson, /"@type": "LearningResource"/);
   assert.match(lesson, /"educationalLevel": "secondary school"/);
   assert.match(lesson, /href="\/en\/browser-timing-explorer\/"/);
+  assert.ok(lesson.includes('href="/en/reaction-time-guide/"'));
+  for (const route of ['reaction-time-guide', 'riflessi']) {
+    const landing = await readFile(new URL(`en/${route}/index.html`, DIST), 'utf8');
+    assert.ok(landing.includes(`href="${EDUCATION_RESOURCE_PATH}"`), route);
+  }
   assert.match(lesson, /You may print and share this worksheet unchanged with students/);
   assert.match(lesson, /class="worksheet-credit">Sense6 · Zeno Trevisan/);
   assert.match(
