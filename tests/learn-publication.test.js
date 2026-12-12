@@ -246,6 +246,7 @@ test('isolated activation exercises generation, loader, references and reciproca
       'learn-timing-illustration.js',
       'learn-content.json',
       'content-dates.js',
+      'education-resource.js',
       'routes.js',
       'locale-metadata.js',
       'site-identity.js',
