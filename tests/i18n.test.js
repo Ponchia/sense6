@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { aboutCopy, aboutMarkup } from '../src/about.js';
+import { audienceConfig } from '../src/audience-config.js';
 import { EXAM_METADATA, examDescriptionSource } from '../src/exams/metadata.js';
 import { EXAMS } from '../src/exams/registry.js';
 import { MESSAGE_SOURCES, messageSource } from '../src/i18n/message-ids.js';
@@ -170,12 +171,19 @@ test('privacy and journal routes have dedicated copy in every supported language
     assert.ok(journal.title);
     assert.ok(journal.reasonSetup);
     assert.ok(privacy.sections[1].paragraphs[1].length > 180, `${code} export disclosure is incomplete`);
-    assert.match(privacy.updated, /14/);
-    const webAnalytics = privacy.sections.find(({ paragraphs }) =>
-      paragraphs.some((paragraph) => paragraph.includes('Cloudflare Web Analytics')),
-    );
-    assert.ok(webAnalytics, `${code} privacy notice must disclose Cloudflare Web Analytics`);
-    assert.ok(webAnalytics.paragraphs[0].length > 150, `${code} website analytics notice is incomplete`);
+    assert.match(privacy.updated, audienceConfig.enabled ? /11/ : /14/);
+    const webAnalytics = privacy.sections[3];
+    const disclosure = webAnalytics.paragraphs.join(' ');
+    if (audienceConfig.enabled) {
+      assert.equal(webAnalytics.paragraphs.length, 4);
+      assert.ok(webAnalytics.paragraphs.every((paragraph) => paragraph.trim().length > 0));
+      assert.match(disclosure, /Do Not Track/);
+      assert.match(disclosure, /Global Privacy Control/);
+      assert.doesNotMatch(disclosure, /Cloudflare Web Analytics/);
+    } else {
+      assert.match(disclosure, /Cloudflare Web Analytics/);
+      assert.ok(webAnalytics.paragraphs[0].length > 150, `${code} website analytics notice is incomplete`);
+    }
     assert.deepEqual(
       Object.keys(journal).sort(),
       englishJournalKeys,

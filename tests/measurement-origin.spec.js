@@ -21,12 +21,22 @@ for (const excluded of [false, true]) {
     page,
   }) => {
     const metrics = [];
+    const views = [];
     const beacons = [];
     const unexpected = [];
     // No route continues to the network. The origin is production-like, but
     // every first-party byte is the local candidate and every measurement is inert.
     await page.route('**/*', async (route) => {
       const url = new URL(route.request().url());
+      if (url.href === 'https://audience.brontolotto.observer/collect') {
+        views.push(Object.fromEntries(new URLSearchParams(route.request().postData())));
+        await route.fulfill({
+          status: 204,
+          headers: { 'Access-Control-Allow-Origin': origin },
+          body: '',
+        });
+        return;
+      }
       if (url.origin === origin && url.pathname === '/api/metric') {
         metrics.push(route.request().postDataJSON());
         await route.fulfill({ status: 204, body: '' });
@@ -74,7 +84,7 @@ for (const excluded of [false, true]) {
     if (!excluded) {
       expect(metrics).toContainEqual({ event: 'site_loaded', test: 'site' });
       expect(metrics).toContainEqual({ event: 'test_viewed', test: 'tetracromia' });
-      expect(beacons).toHaveLength(1);
+      expect(beacons).toEqual([]);
     }
 
     // Mount another real experiment after the initial flag has left the URL.
@@ -91,8 +101,19 @@ for (const excluded of [false, true]) {
       await expect(page.locator('script[data-cf-beacon]')).toHaveCount(0);
     } else {
       expect(metrics).toContainEqual({ event: 'test_viewed', test: 'riflessi' });
-      expect(beacons).toHaveLength(1);
+      expect(beacons).toEqual([]);
     }
+    // Both experiments are private. A public same-document route is the
+    // positive control for page counts, including the initial inspection flag.
+    expect(views).toEqual([]);
+    await page.evaluate(() => {
+      history.pushState(null, '', '/en/about/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'about');
+    await page.waitForLoadState('networkidle');
+    expect(views).toEqual(excluded ? [] : [{ site: 'sense6', path: '/en/about/' }]);
+    expect(beacons).toEqual([]);
     expect(unexpected).toEqual([]);
   });
 }

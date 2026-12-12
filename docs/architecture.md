@@ -67,8 +67,8 @@ instrument.
 ## Restricted public-page audience measurement
 
 `src/audience-config.js` explicitly controls the restricted measurement mode.
-The default is disabled until the collector, current privacy notice and
-processor arrangements are verified. Preview origins never collect data.
+The production configuration enables restricted counts on the reviewed public
+paths. Preview origins never collect data.
 
 When enabled, `src/audience.js` records an approved public path only after the
 router commits it. The shared client sends that path and an optional approved

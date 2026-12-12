@@ -42,8 +42,8 @@ hi-about-desktop-chromium-linux.png  # Hindi About now provides the three contex
 ja-about-desktop-chromium-linux.png  # Japanese About adds localized context for author homepage, public GitHub profile, and optional Ko-fi support beneath the existing maintainer section
 ja-about-mobile-chromium-linux.png  # Japanese About wraps its new maintainer and support paragraph on narrow devices without changing visual experiments or the footer
 
-en-privacy-desktop-chromium-linux.png  # explicitly disclosed Cloudflare RUM introduces a separate website-analytics privacy section in all languages; the longer English privacy page is intentional and leaves test UX unchanged
-en-privacy-mobile-chromium-linux.png  # expanded multilingual Cloudflare RUM disclosure intentionally increases the full mobile privacy page height; no measurement flows or visual experiment surfaces change
+en-privacy-desktop-chromium-linux.png  # PR 208 replaces the Cloudflare notice with the restricted audience and objection disclosures
+en-privacy-mobile-chromium-linux.png  # PR 208 reflows the new descriptions of page counts, retention and objection on the narrow privacy page
 root-desktop-chromium-linux.png  # language gateway heading now names seeing, hearing and reacting to match the localized galleries
 root-mobile-chromium-linux.png  # revised language gateway heading wraps at 320px while preserving every language choice
 en-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: retain the three guide cards and add four concise learning resources to the existing homepage resource grid beside timing and classroom pathways
