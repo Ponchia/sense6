@@ -8,7 +8,11 @@ test('experiment research sections link to the matching explanation @pr-smoke', 
   ]) {
     await page.goto(`/en/${experiment}/`);
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', experiment);
-    const link = page.locator('.experiment-guide-link a');
+    const related = page.locator('.experiment-guide-link');
+    const worksheet = related.locator('a[href="/education/browser-reaction-time/"]');
+    await expect(related.getByRole('link')).toHaveCount(experiment === 'riflessi' ? 2 : 1);
+    if (experiment === 'riflessi') await expect(worksheet).toBeVisible();
+    const link = related.locator('a[data-sense6-route]');
     await expect(link).toHaveAttribute('href', `/en/${guide}/`);
     await expect(link).toBeVisible();
     await link.click();
