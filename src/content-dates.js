@@ -15,6 +15,8 @@ export const CONTENT_DATES = Object.freeze({
   learn: '2026-10-11',
   // Shared guide navigation changed; existing research/translation reviews did not.
   learnNavigation: '2026-12-11',
+  classroomLinksEn: '2026-12-12',
+  tetrachromacyTitleEn: '2026-12-12',
   timingExplorer: '2026-11-21',
   learnIndexEn: '2026-12-11',
   researchIndex: '2026-12-11',
@@ -36,9 +38,15 @@ export function galleryContentDate(locale) {
   return locale === 'en' ? CONTENT_DATES.galleryEn : CONTENT_DATES.site;
 }
 
-/** @param {string} examId */
-export function examContentDate(examId) {
+/**
+ * @param {keyof typeof CONTENT_DATES.exams} examId
+ * @param {string} locale
+ */
+export function examContentDate(examId, locale) {
   const date = CONTENT_DATES.exams[examId];
   if (!date) throw new Error(`Missing public-content date for ${examId}`);
+  if (examId === 'riflessi' && locale === 'en' && CONTENT_DATES.classroomLinksEn > date) {
+    return CONTENT_DATES.classroomLinksEn;
+  }
   return date;
 }
