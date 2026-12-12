@@ -540,8 +540,10 @@ test('a stale catalog failure cannot roll back a later successful selection', as
   expect(pageErrors).toEqual([]);
 });
 
-test('preview origins never load Cloudflare Web Analytics', async ({ page }) => {
+test('previews omit analytics loaders and production-only preferences', async ({ page }) => {
   await page.goto('/en/');
+  await expect(page.locator('.ui-sitefooter')).toBeVisible();
+  await expect(page.locator('.audience-control')).toHaveCount(0);
   await expect(page.locator('script[src*="cloudflareinsights.com"]')).toHaveCount(0);
 });
 

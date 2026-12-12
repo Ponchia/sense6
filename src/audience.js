@@ -11,6 +11,8 @@ const audience = createAudienceMeasurement({
 if (audienceConfig.enabled) bindAudiencePermission(() => audience.state() === 'active');
 
 export function recordPublicPage(path, locale = 'en') {
+  // Previews do not collect and cannot change the production preference.
+  if (!audienceConfig.origins.includes(window.location.origin)) return;
   Object.assign(labels, audienceLabels(locale));
   audience.attachControl(document.querySelector('.ui-sitefooter'), labels);
   audience.pageview(path);
