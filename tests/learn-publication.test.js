@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -14,6 +15,25 @@ import english from '../src/learn-content.json' with { type: 'json' };
 import englishUI from '../src/learn-locales/en-ui.json' with { type: 'json' };
 import { isLearnPublished, LEARN_PUBLISHED_LOCALES, learnAlternates } from '../src/learn-publication.js';
 import { LOCALES } from '../src/locale-metadata.js';
+import { LEARN_ROUTES } from '../src/routes.js';
+
+test('review sheets pair published routes with their sources and leave every decision open', () => {
+  const sheet = (locale) =>
+    spawnSync(process.execPath, ['scripts/check-learn-locales.mjs', '--review-sheet', locale], {
+      encoding: 'utf8',
+    });
+  const { status, stdout, stderr } = sheet('it');
+  assert.equal(status, 0, stderr);
+  assert.ok(stdout.includes(learnSourceHash()));
+  for (const route of LEARN_ROUTES) {
+    assert.ok(stdout.includes(`https://sense6.net/it/${route}/`));
+    assert.ok(stdout.includes(`https://sense6.net/en/${route}/`));
+  }
+  assert.doesNotMatch(stdout, /\[x\]/i);
+  const unknown = sheet('unpublished');
+  assert.notEqual(unknown.status, 0);
+  assert.equal(unknown.stdout, '');
+});
 
 // Synthetic French software fixture, never an authored/reviewed translation.
 // It lives only in an isolated temporary source tree during this test.

@@ -94,6 +94,13 @@ recorded pass. English deserves the same plain-language comprehension test.
 Work first on the languages with actual readership; in the absence of traffic
 data, start with English, Italian, Spanish, then broaden deliberately.
 
+Generate a blank Markdown worksheet with `npm run --silent learn:check -- --review-sheet it`.
+Replace `it` with the published locale. The sheet pairs each page with its
+English source and fingerprints the local content and UI. Check that the
+published text matches the checkout before signing off. Regenerate the
+sheet after changes. Keep [first-visitor observations](education/first-visitor-field-kit.md)
+separate from editorial decisions.
+
 For each locale, a reviewer should read all five **complete** guides and the
 Learn index in the rendered desktop and mobile site, checking:
 
