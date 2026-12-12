@@ -1,6 +1,6 @@
 // Activate only with the verified collector and a matching published privacy notice.
 export const audienceConfig = {
-  enabled: false,
+  enabled: true,
   site: 'sense6',
   origins: ['https://sense6.net'],
   paths: [
@@ -26,9 +26,13 @@ export const audienceConfig = {
     '/en/about/',
     '/en/browser-timing-explorer/',
     '/en/color-blindness-guide/',
+    '/en/colour-context-explorer/',
+    '/en/display-colour-guide/',
     '/en/hearing-range-guide/',
     '/en/learn/',
     '/en/reaction-time-guide/',
+    '/en/research/',
+    '/en/results-and-repeatability/',
     '/en/tetrachromacy-guide/',
     '/en/visual-acuity-guide/',
     '/es/',
