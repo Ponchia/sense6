@@ -153,6 +153,22 @@ test('optotype renderers keep square backing stores and execute complete drawing
   assert.ok(landolt.calls.some(([name]) => name === 'fillRect'));
 });
 
+test('a missing device pixel ratio uses one device pixel per CSS pixel before supersampling', () => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  try {
+    Object.defineProperty(globalThis, 'window', { configurable: true, value: {} });
+    const ring = drawLandoltRing(fakeCanvas().canvas, {
+      boxCssPx: 100,
+      diameterCssPx: 25,
+      orientationDegrees: 90,
+    });
+    assert.deepEqual(ring, { backing: 300, diameter: 75, unit: 15 });
+  } finally {
+    if (descriptor) Object.defineProperty(globalThis, 'window', descriptor);
+    else delete globalThis.window;
+  }
+});
+
 test('optotype renderers reject canvases without a two-dimensional context', () => {
   const canvas = {
     getContext: () => null,

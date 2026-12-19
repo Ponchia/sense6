@@ -19,10 +19,10 @@ export const CONTENT_DATES = Object.freeze({
   tetrachromacyTitleEn: '2026-12-12',
   timingExplorer: '2026-11-21',
   learnIndexEn: '2026-12-11',
-  researchIndex: '2026-12-11',
+  researchIndex: '2026-12-19',
   resultsRepeatability: '2026-12-11',
-  colourContextExplorer: '2026-12-11',
-  displayColourGuide: '2026-12-11',
+  colourContextExplorer: '2026-12-19',
+  displayColourGuide: '2026-12-19',
   education: '2026-11-21',
   exams: Object.freeze({
     tetracromia: '2026-11-21',

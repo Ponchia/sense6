@@ -291,7 +291,7 @@ export const RESEARCH_ENTRIES = Object.freeze([
       id: 'treisman-feature-integration',
       role: 'comparator',
       label: 'Treisman and Gelade (1980): A feature-integration theory of attention',
-      href: 'https://www.sciencedirect.com/science/article/pii/0010028580900055',
+      href: 'https://pubmed.ncbi.nlm.nih.gov/7351125/',
     },
     contribution:
       'Presents foundational experiments and a theory about combining visual features, including predictions for visual search.',
