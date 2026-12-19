@@ -41,6 +41,19 @@ test('native sharing receives a canonical URL without touching the clipboard', a
   assert.equal(copied, '');
 });
 
+test('sharing fails explicitly when neither native sharing nor clipboard access exists', async () => {
+  await assert.rejects(
+    shareOrCopyResult({
+      title: 'Riflessi',
+      summary: 'Device-relative result',
+      route: 'riflessi',
+      locale: 'en',
+      browserNavigator: {},
+    }),
+    /Clipboard access is unavailable/,
+  );
+});
+
 test('clipboard fallback includes the canonical result page', async () => {
   let copied = '';
   const outcome = await shareOrCopyResult({

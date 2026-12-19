@@ -82,11 +82,13 @@ for (const excluded of [false, true]) {
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'tetracromia');
     await page.waitForLoadState('networkidle');
     if (!excluded) {
-      expect(metrics).toContainEqual({ event: 'site_loaded', test: 'site' });
-      expect(metrics).toContainEqual({ event: 'test_viewed', test: 'tetracromia' });
+      await expect.poll(() => metrics).toContainEqual({ event: 'site_loaded', test: 'site' });
+      await expect.poll(() => metrics).toContainEqual({ event: 'test_viewed', test: 'tetracromia' });
       expect(beacons).toEqual([]);
     }
 
+    // A same-document transition can retain the previous networkidle state.
+    // Wait for each positive control in the request handler's observations.
     // Mount another real experiment after the initial flag has left the URL.
     // This is a same-document router transition, not a fresh page with a flag.
     await page.evaluate(() => {
@@ -100,7 +102,7 @@ for (const excluded of [false, true]) {
       expect(beacons).toEqual([]);
       await expect(page.locator('script[data-cf-beacon]')).toHaveCount(0);
     } else {
-      expect(metrics).toContainEqual({ event: 'test_viewed', test: 'riflessi' });
+      await expect.poll(() => metrics).toContainEqual({ event: 'test_viewed', test: 'riflessi' });
       expect(beacons).toEqual([]);
     }
     // Both experiments are private. A public same-document route is the
@@ -112,7 +114,7 @@ for (const excluded of [false, true]) {
     });
     await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'about');
     await page.waitForLoadState('networkidle');
-    expect(views).toEqual(excluded ? [] : [{ site: 'sense6', path: '/en/about/' }]);
+    await expect.poll(() => views).toEqual(excluded ? [] : [{ site: 'sense6', path: '/en/about/' }]);
     expect(beacons).toEqual([]);
     expect(unexpected).toEqual([]);
   });

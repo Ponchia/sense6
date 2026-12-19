@@ -43,7 +43,7 @@ const SOURCES = Object.freeze([
   {
     id: 'context',
     title: 'Adelson (2000): Lightness Perception and Lightness Illusions',
-    href: 'https://persci.mit.edu/gaz/publications/gazzan.dir/gazzan.htm',
+    href: 'https://cs.uwaterloo.ca/~mannr/cs484-w13/gazzan.pdf',
     role: 'boundary',
     note: 'Primary author explanation of lightness and context; no article figures are reproduced here.',
   },
@@ -57,7 +57,7 @@ export const DISPLAY_COLOUR_GUIDE_METADATA = Object.freeze({
   socialImageAlt:
     'Encoded RGB values beside a screen, with a reminder that display capability is not calibration.',
   datePublished: '2026-12-11',
-  dateModified: '2026-12-11',
+  dateModified: '2026-12-19',
   references: SOURCES.map(({ title, href, role }) => ({ title, href, role })),
 });
 
