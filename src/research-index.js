@@ -10,7 +10,7 @@ export const RESEARCH_INDEX_METADATA = Object.freeze({
   socialImageAlt:
     'Sense6 research index: colour, hearing, timing and visual detail, with contribution and limit labels.',
   datePublished: '2026-12-11',
-  dateModified: '2026-12-11',
+  dateModified: '2026-12-19',
   references: RESEARCH_ENTRIES.map(({ source }) => ({
     title: source.label,
     href: source.href,
