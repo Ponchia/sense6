@@ -933,3 +933,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* The narrowest phones keep two tests on one screen. */
+@media (max-width: 22.5rem) {
+  .exam-card__link,
+  .exam-grid > .exam-card:last-child:nth-child(odd) .exam-card__link {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .exam-card__body {
+    padding: 0.75rem;
+  }
+
+  .exam-card__body h3 {
+    font-size: 1.05rem;
+  }
+}

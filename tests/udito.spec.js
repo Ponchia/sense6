@@ -64,7 +64,7 @@ test('Udito completes three safe-listening instruments and keeps results separat
   await page.getByRole('button', { name: /Toggle light and dark theme/i }).click();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole('button', { name: /Toggle light and dark theme/i }).click();
-  await page.getByRole('button', { name: /See the method/i }).click();
+  await page.getByRole('link', { name: /See the method/i }).click();
   await expect(page.getByRole('heading', { name: /Three questions. No synthetic score/i })).toBeInViewport();
 
   await page.getByRole('button', { name: /Prepare the sound lab/i }).click();

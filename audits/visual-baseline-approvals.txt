@@ -23,8 +23,6 @@
 #
 
 en-mobile-chromium-linux.png  # 23 Dec six labs: Illusioni joins the gallery, phones list each test in one short row, and the greys demonstration is linked beside the introduction
-en-learn-desktop-chromium-linux.png  # 23 Dec six labs: the closing link and introduction no longer say five experiments
-en-learn-mobile-chromium-linux.png  # 23 Dec six labs: the closing link and introduction no longer say five experiments
 en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the added display-colour resource link wraps within the existing colour-vision reading flow at 320px
 
 en-journal-desktop-chromium-linux.png  # first-time journal starter moves beside introduction, ahead of export details
@@ -53,12 +51,6 @@ en-browser-timing-explorer-mobile-chromium-linux.png  # 21 Nov 320px first-scree
 en-udito-desktop-chromium-linux.png  # 23 Dec hearing estimate: the threshold source changes and the start button moves into the first laptop screen
 en-colour-context-explorer-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: add an explanatory return link from encoded colour values to the new display-colour guide
 en-colour-context-explorer-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the new display-colour explanation link wraps in the explorer reading section at 320px
-en-research-desktop-chromium-linux.png  # 23 Dec method update: the threshold sources and the link to all labs match the new estimators
-en-results-and-repeatability-desktop-chromium-linux.png  # 23 Dec six labs: adds how to compare repeated Illusioni runs
 en-tetracromia-desktop-chromium-linux.png  # 23 Dec colour estimate: new method sentence and source; the start button moves into the first laptop screen
 en-acutezza-desktop-chromium-linux.png  # 23 Dec clarity: removes the retired Meridiani score from the introduction; the start button moves into the first laptop screen
-en-color-blindness-desktop-chromium-linux.png  # 23 Dec accuracy: says a small brightness difference can remain between target and field
-en-research-mobile-chromium-linux.png  # 23 Dec method update: the threshold sources and the link to all labs match the new estimators
-en-results-and-repeatability-mobile-chromium-linux.png  # 23 Dec six labs: adds how to compare repeated Illusioni runs
-en-color-blindness-mobile-chromium-linux.png  # 23 Dec accuracy: says a small brightness difference can remain between target and field
 en-riflessi-desktop-chromium-linux.png  # 23 Dec first screen: tighter introduction keeps the start button visible on laptops
