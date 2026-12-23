@@ -22,7 +22,7 @@
 #   en-tetracromia-desktop-chromium-linux.png  # new hero layout, PR #58
 #
 
-en-mobile-chromium-linux.png  # 23 Dec six labs: Illusioni joins the gallery, phones list each test in one short row, and the greys demonstration is linked beside the introduction
+en-mobile-chromium-linux.png  # 24 Dec each test card shows the question the test answers instead of a description, so card text wraps differently at 320px
 en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the added display-colour resource link wraps within the existing colour-vision reading flow at 320px
 
 en-journal-desktop-chromium-linux.png  # first-time journal starter moves beside introduction, ahead of export details
