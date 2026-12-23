@@ -182,6 +182,14 @@ test('capture ignores a phone address bar but still reports a real height change
     const resized = capture(400);
     assert.ok(resized);
     assert.equal(displayGeometryMatches(barShown, resized), false);
+
+    scope.document = documentWithProbe(0).document;
+    const unmeasured = capture(700);
+    assert.equal(
+      /** @type {any} */ (unmeasured)?.height,
+      700,
+      'an unmeasured probe falls back to the window',
+    );
   } finally {
     for (const [key, value] of Object.entries(previous)) {
       if (value === undefined) delete scope[key];

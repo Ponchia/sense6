@@ -56,13 +56,13 @@
   },
   "/ar/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "e7bcac5b26a367c974113a7d2771a5db"
+    "date": "2026-12-23",
+    "hash": "3cf7f04cee6b2fc0b66c9ca41546571b"
   },
   "/ar/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "00e95ffe510f018182d8cc87909250b6"
+    "date": "2026-12-23",
+    "hash": "ebfc27b804f563658de377475e76b432"
   },
   "/ar/visual-acuity-guide/": {
     "key": "learn",
@@ -121,13 +121,13 @@
   },
   "/de/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "010518c803a8f3192e3994396aaed21e"
+    "date": "2026-12-23",
+    "hash": "b6d141cfa88793506d955c305e3297d1"
   },
   "/de/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "6b9479f6c9750b82c9cfe4f7e8e698a8"
+    "date": "2026-12-23",
+    "hash": "4c16b9a32e4acd8848d11a9d18a8efaf"
   },
   "/de/visual-acuity-guide/": {
     "key": "learn",
@@ -196,8 +196,8 @@
   },
   "/en/research/": {
     "key": "researchIndex",
-    "date": "2026-12-19",
-    "hash": "56c0b892b9fea46bbd9c89a5dc7c5e6a"
+    "date": "2026-12-23",
+    "hash": "e23ded5099b6c4a8106db242d3d572e4"
   },
   "/en/results-and-repeatability/": {
     "key": "resultsRepeatability",
@@ -216,13 +216,13 @@
   },
   "/en/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "7161525f7dad6a7acc58faf679c5623a"
+    "date": "2026-12-23",
+    "hash": "a6c97bc87cc88326836e4bb622daf810"
   },
   "/en/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "af9a519246ca0f8699422322ccb484b3"
+    "date": "2026-12-23",
+    "hash": "174a8ea1e9c1b28ce59346ceb2711e1d"
   },
   "/en/visual-acuity-guide/": {
     "key": "learn",
@@ -281,13 +281,13 @@
   },
   "/es/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "6a4d5c84c05478d26f78f49f110f6a46"
+    "date": "2026-12-23",
+    "hash": "e6c5bfc57c473461b6d8044f8f1e2391"
   },
   "/es/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "f21042cd461e80ff668009815957572b"
+    "date": "2026-12-23",
+    "hash": "65ebfde82ec505137c6085ed15d433fd"
   },
   "/es/visual-acuity-guide/": {
     "key": "learn",
@@ -346,13 +346,13 @@
   },
   "/fr/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "93bed0cd7dbef20b2ca3f450818631ff"
+    "date": "2026-12-23",
+    "hash": "f5a1d5be5e81744c667310c2094b0774"
   },
   "/fr/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "0f40065b66a9e0263324f9777dd78f70"
+    "date": "2026-12-23",
+    "hash": "f770885f37b8269385390c3eab6e13cf"
   },
   "/fr/visual-acuity-guide/": {
     "key": "learn",
@@ -411,13 +411,13 @@
   },
   "/hi/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "768926a23f17230b23f582f33b2f2217"
+    "date": "2026-12-23",
+    "hash": "8c4cc752c83725c16a018a173b6c7f3b"
   },
   "/hi/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "2e18908cd6a1afe83b25594b323afed4"
+    "date": "2026-12-23",
+    "hash": "375e475237399059e6d5bef2dabcf616"
   },
   "/hi/visual-acuity-guide/": {
     "key": "learn",
@@ -476,13 +476,13 @@
   },
   "/it/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "3903f98d0eb82163ae757f820f30fa88"
+    "date": "2026-12-23",
+    "hash": "40f72543011058350238dc91eae672c4"
   },
   "/it/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "456673d5a528f4b21e696649ec680fba"
+    "date": "2026-12-23",
+    "hash": "ff71dbbd599074c249e738a09ef505f0"
   },
   "/it/visual-acuity-guide/": {
     "key": "learn",
@@ -541,13 +541,13 @@
   },
   "/ja/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "82b8089f72f4c7fc559a6c8f1edbc18d"
+    "date": "2026-12-23",
+    "hash": "dd76951bb84efbf32920967488eb7b09"
   },
   "/ja/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "59a9fff9b2f27b4891b9e89eaf28b3b9"
+    "date": "2026-12-23",
+    "hash": "f996ae03e5bceb216ea265295886921a"
   },
   "/ja/visual-acuity-guide/": {
     "key": "learn",
@@ -606,13 +606,13 @@
   },
   "/ko/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "ce0ab9d636f1f706ea3ce3790362e528"
+    "date": "2026-12-23",
+    "hash": "4d24785f8904fa47aa00c37d65a55998"
   },
   "/ko/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "09eb48bb4ede2b344d751fd269ac1b9a"
+    "date": "2026-12-23",
+    "hash": "54a8aa2a398de7383084297be157d853"
   },
   "/ko/visual-acuity-guide/": {
     "key": "learn",
@@ -671,13 +671,13 @@
   },
   "/pt-br/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "12d448496127028cdd694a41048ce56e"
+    "date": "2026-12-23",
+    "hash": "52a83d1b8a129ede73816ddd88094e33"
   },
   "/pt-br/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "5ea1151ffb20a9df7f3cb53e86ff0010"
+    "date": "2026-12-23",
+    "hash": "8f28eaf4948173dadb724d449c99b585"
   },
   "/pt-br/visual-acuity-guide/": {
     "key": "learn",
@@ -736,13 +736,13 @@
   },
   "/pt/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "16fec21d3f925dc4d6ec88643f453652"
+    "date": "2026-12-23",
+    "hash": "1da9458c3853487a0460c406c8524f0c"
   },
   "/pt/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "b63730f49e7ff960abf01d6d64e38317"
+    "date": "2026-12-23",
+    "hash": "6e724a733f6686329845e31a6e4abfaa"
   },
   "/pt/visual-acuity-guide/": {
     "key": "learn",
@@ -801,13 +801,13 @@
   },
   "/zh-hans/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "a2679b7cb334272059b23c3c0a29ed0e"
+    "date": "2026-12-23",
+    "hash": "5df332c5486a4254f694b4153dc66037"
   },
   "/zh-hans/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "7138d0e6388a095431670fcd78c08869"
+    "date": "2026-12-23",
+    "hash": "863c7b229ca82d78483e7da705592477"
   },
   "/zh-hans/visual-acuity-guide/": {
     "key": "learn",

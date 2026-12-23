@@ -44,6 +44,7 @@ const MODULE_FLOORS = Object.freeze({
   'reflexes.js': { lines: 100, branches: 95, functions: 100 },
   'result-sharing.js': { lines: 100, branches: 90, functions: 100 },
   'session.js': { lines: 99, branches: 92, functions: 100 },
+  'threshold-track.js': { lines: 100, branches: 84, functions: 100 },
   'storage-access.js': { lines: 100, branches: 85, functions: 100 },
   'storage.js': { lines: 93, branches: 88, functions: 100 },
 });
