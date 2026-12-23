@@ -409,15 +409,20 @@ test('a guide whose translation cannot load stays as served, at its own address 
   expect(spanishFiles.size).toBe(2);
 
   for (const file of spanishFiles) {
-    await page.route(`**${file}`, (route) => route.abort('failed'));
-    await page.goto(path);
-    await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'static', { timeout: 20_000 });
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
-    await expect(page.locator('main h1')).toHaveText(heading);
-    await page.locator('[data-locale-select]').selectOption('de');
-    await expect(page).toHaveURL(/\/de\/tetrachromacy-guide\/$/);
-    await page.unroute(`**${file}`);
+    // A fresh context: WebKit serves an already loaded module from its cache.
+    const context = await browser.newContext();
+    const blocked = await context.newPage();
+    await blocked.route(`**${file}`, (route) => route.abort('failed'));
+    await blocked.goto(new URL(path, page.url()).href);
+    await expect(blocked.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'static', {
+      timeout: 20_000,
+    });
+    await expect(blocked).toHaveURL(new RegExp(`${path}$`));
+    await expect(blocked.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(blocked.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    await expect(blocked.locator('main h1')).toHaveText(heading);
+    await blocked.locator('[data-locale-select]').selectOption('de');
+    await expect(blocked).toHaveURL(/\/de\/tetrachromacy-guide\/$/);
+    await context.close();
   }
 });
