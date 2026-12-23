@@ -18,7 +18,7 @@ import { isLearnPublished } from './learn-publication.js';
 import { disposeActiveMounts } from './lib/mount-registry.js';
 import { LOCALES, localeMetadata } from './locales.js';
 import { METRIC_EVENTS, METRIC_TESTS, trackMetric } from './metrics.js';
-import { currentLocation, currentRoute, navigate, startRouter } from './router.js';
+import { currentLocation, currentRoute, navigate, publicScopeSearch, startRouter } from './router.js';
 import { applyRouteMetadata, createRouteMetadata, ENGLISH_ONLY_ROUTES, LEARN_ROUTES } from './routes.js';
 import { renderGallery } from './site.js';
 import { HOME_METADATA } from './site-copy.js';
@@ -57,7 +57,7 @@ await initializeI18n({
     const unavailable =
       (LEARN_ROUTES.includes(route) && !isLearnPublished(nextLocale)) ||
       (ENGLISH_ONLY_ROUTES.includes(route) && nextLocale !== 'en');
-    navigate(unavailable ? '' : route, nextLocale);
+    navigate(unavailable ? '' : route, nextLocale, { search: publicScopeSearch(route) });
   },
 });
 

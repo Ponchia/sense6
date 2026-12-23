@@ -3,7 +3,8 @@ import '../styles/tetracromia-landing.css';
 import '../styles/tetracromia.css';
 import '../styles/tetracromia-compact-landing.css';
 import { formatNumber, m, t } from '../i18n.js';
-import { toRgbCss } from '../lib/color.js';
+import { DELTA_EOK_DISPLAY_SCALE, toRgbCss } from '../lib/color.js';
+import { stableViewportHeight } from '../lib/display-geometry.js';
 import { captureDisplayPassport, saveJournalRun } from '../lib/journal.js';
 import {
   createExamLifecycle,
@@ -22,7 +23,7 @@ import { tetracromiaHomeMarkup } from './views/tetracromia-home.js';
 const MOUNT_OWNER = Symbol('tetracromia');
 const RESPONSE_GATE_MS = 180;
 const RAPID_TOUCH_COMMIT_MS = 600;
-/** @typedef {{ width: number, height: number, dpr: number, gamut: string }} VisualEnvironment */
+/** @typedef {{ width: number, height: number, scale: number, dpr: number, gamut: string }} VisualEnvironment */
 
 let state = null;
 
@@ -633,8 +634,8 @@ function renderResults() {
       <div data-tetracromia-persistence></div>
 
       <div class="result-details">
-        ${observationMetric('01', 'Tile choices', t('{correct} of {presentations} correct', { correct: result.tile.correct, presentations: result.tile.presentations }), t('The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).', { level: formatNumber(result.tile.adaptiveLevelDegrees, { maximumFractionDigits: 1 }), delta: formatNumber(result.tile.deltaEok, { maximumFractionDigits: 3 }) }), t('Presented range {minimum}°–{maximum}° · {reversals} direction changes', { minimum: result.tile.presentedMinimum, maximum: result.tile.presentedMaximum, reversals: result.tile.reversals }))}
-        ${observationMetric('02', 'Dot-field choices', t('{correct} of {presentations} correct', { correct: result.field.correct, presentations: result.field.presentations }), t('The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).', { level: formatNumber(result.field.adaptiveLevelDegrees, { maximumFractionDigits: 1 }), delta: formatNumber(result.field.deltaEok, { maximumFractionDigits: 3 }) }), t('Presented range {minimum}°–{maximum}° · {reversals} direction changes', { minimum: result.field.presentedMinimum, maximum: result.field.presentedMaximum, reversals: result.field.reversals }))}
+        ${observationMetric('01', 'Tile choices', t('{correct} of {presentations} correct', { correct: result.tile.correct, presentations: result.tile.presentations }), t('The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).', { level: formatNumber(result.tile.adaptiveLevelDegrees, { maximumFractionDigits: 1 }), delta: formatNumber(result.tile.deltaEok / DELTA_EOK_DISPLAY_SCALE, { maximumFractionDigits: 4 }) }), t('Presented range {minimum}°–{maximum}° · {reversals} direction changes', { minimum: result.tile.presentedMinimum, maximum: result.tile.presentedMaximum, reversals: result.tile.reversals }))}
+        ${observationMetric('02', 'Dot-field choices', t('{correct} of {presentations} correct', { correct: result.field.correct, presentations: result.field.presentations }), t('The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).', { level: formatNumber(result.field.adaptiveLevelDegrees, { maximumFractionDigits: 1 }), delta: formatNumber(result.field.deltaEok / DELTA_EOK_DISPLAY_SCALE, { maximumFractionDigits: 4 }) }), t('Presented range {minimum}°–{maximum}° · {reversals} direction changes', { minimum: result.field.presentedMinimum, maximum: result.field.presentedMaximum, reversals: result.field.reversals }))}
         ${observationMetric('03', 'Hue ordering', t('{percent}% of pairs ordered', { percent: result.ordering.orderedPairsPercent }), t('Mean pair ordering across {runs} fixed-anchor arcs.', { runs: result.ordering.runs }), t('Run values: {values}%', { values: result.ordering.runPercentages.join('%, ') }))}
       </div>
 
@@ -775,7 +776,8 @@ function updateSetupEligibility() {
 function captureVisualEnvironment() {
   return {
     width: Math.round(window.visualViewport?.width ?? window.innerWidth),
-    height: Math.round(window.visualViewport?.height ?? window.innerHeight),
+    height: Math.round(stableViewportHeight()),
+    scale: window.visualViewport?.scale ?? 1,
     dpr: window.devicePixelRatio || 1,
     gamut: state.gamutChip.dataset.gamut ?? 'unknown',
   };
@@ -786,6 +788,7 @@ function visualEnvironmentChanged(baseline, current) {
   return (
     baseline.dpr !== current.dpr ||
     baseline.gamut !== current.gamut ||
+    Math.abs(baseline.scale - current.scale) > 0.01 ||
     Math.abs(baseline.width - current.width) > 1 ||
     Math.abs(baseline.height - current.height) > 1
   );

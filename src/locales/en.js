@@ -201,6 +201,10 @@ const rows = [
     'Place the blank side of a standard bank or identity card against the screen. Adjust the rectangle until its outer edges match. Sense6 reads no card details and uses no camera.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
   ],

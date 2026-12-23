@@ -956,3 +956,27 @@ async function expectUditoGeometry(page, label, { runner = false } = {}) {
     );
   }
 }
+
+test('the anchors wait for the reference sound, and a new reference clears them', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'Single-browser audio setup order');
+  await installQuickUdito(page);
+  await page.goto('/en/udito/');
+  await page.locator('[data-action="au-setup"]').click();
+  const reference = page.locator('[data-action="au-reference"]');
+  const anchors = page.locator('[data-action="au-anchors"]');
+  await expect(anchors).toBeDisabled();
+  await reference.click();
+  await expect(anchors).toBeDisabled();
+  await expect(page.locator('[data-au-reference-status]')).toContainText('Reference completed');
+  await expect(anchors).toBeEnabled();
+  await anchors.click();
+  await expect(reference).toBeDisabled();
+  await expect(page.locator('[data-au-anchor-status]')).toContainText('playback completed');
+  await expect(reference).toBeEnabled();
+  await page.locator('[data-au-anchors-confirmed]').check();
+  await reference.click();
+  await expect(page.locator('[data-au-anchor-status]')).toContainText('Confirm that all three are audible');
+  await expect(page.locator('[data-au-anchors-confirmed]')).not.toBeChecked();
+});

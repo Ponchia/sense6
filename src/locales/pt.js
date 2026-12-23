@@ -204,6 +204,10 @@ const rows = [
     'Coloque o lado em branco de um cartão bancário ou de identificação padrão contra o ecrã. Ajuste o retângulo até as margens exteriores coincidirem. O Sense6 não lê dados do cartão nem usa a câmara.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'Segure o cartão na vertical. Com uma régua, defina o retângulo com exatamente 54 mm de largura. Se o cartão não couber, use um ecrã maior.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'Use uma régua e defina o retângulo com exatamente 85,6 mm de largura. Se o cartão não couber, rode para horizontal ou use um ecrã maior.',
   ],

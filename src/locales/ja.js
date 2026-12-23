@@ -201,6 +201,10 @@ const rows = [
     '標準的な銀行カードまたは身分証明カードの、何も印刷されていない面を画面に当てます。外周が合うまで長方形を調整してください。Sense6 はカード情報を読み取らず、カメラも使いません。',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'カードを縦向きに持ってください。定規を使い、長方形の幅を正確に54 mmに合わせてください。カードが収まらない場合は、より大きな画面を使ってください。',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     '定規を使い、長方形の幅を正確に85.6 mmに合わせてください。カードが収まらない場合は横向きにするか、より大きな画面を使ってください。',
   ],

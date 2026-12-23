@@ -204,6 +204,10 @@ const rows = [
     '표준 은행 또는 신분증의 빈 면을 화면에 놓습니다. 외부 가장자리가 일치할 때까지 직사각형을 조정합니다. Sense6는 카드 세부 정보를 읽지 않으며 카메라를 사용하지 않습니다.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    '카드를 세로로 드세요. 자를 사용해 직사각형 너비를 정확히 54 mm로 맞추세요. 카드가 들어가지 않으면 더 큰 화면을 사용하세요.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     '자를 사용해 직사각형 너비를 정확히 85.6 mm로 맞추세요. 카드가 들어가지 않으면 가로 방향으로 돌리거나 더 큰 화면을 사용하세요.',
   ],

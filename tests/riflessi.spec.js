@@ -685,6 +685,28 @@ test('Space and Enter require the focused Riflessi response control', async ({ p
   await expect(page.getByRole('heading', { name: /Now the measured block/i })).toBeVisible();
 });
 
+test('the first Space press counts without moving focus by hand @pr-smoke', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Keyboard journey');
+  await installQuickRiflessi(page);
+  await page.goto('/en/riflessi/?scope=signal');
+  await prepareRiflessi(page, 'keyboard', 'signal');
+  await expect(page.locator('.rx-brief__copy .ui-eyebrow')).toContainText('01 of 01');
+  await page.getByRole('button', { name: /Start practice/i }).press('Enter');
+  const chamber = page.locator('[data-rx-chamber]');
+  await expect(page.locator('[data-rx-response="signal"]')).toBeFocused();
+  await expect(chamber).toHaveAttribute('data-rx-state', 'live');
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('heading', { name: /Now the measured block/i })).toBeVisible();
+});
+
+test('changing language keeps the short reaction task and nothing else', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Routing is viewport independent');
+  await page.goto('/en/riflessi/?scope=signal&note=private');
+  await page.locator('[data-locale-select]').selectOption('it');
+  await expect(page).toHaveURL(/\/it\/riflessi\/\?scope=signal$/);
+  await expect(page.locator('[data-rx-consent]')).toBeVisible();
+});
+
 test('Riflessi ignores secondary and non-primary pointer responses', async ({ page }) => {
   await installQuickRiflessi(page);
   await page.goto('/en/riflessi/');

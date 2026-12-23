@@ -207,6 +207,10 @@ const rows = [
     'Halten Sie die leere Seite einer üblichen Bank- oder Ausweiskarte an den Bildschirm. Passen Sie das Rechteck an, bis die Außenkanten übereinstimmen. Sense6 liest keine Kartendaten und verwendet keine Kamera.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'Halten Sie die Karte hochkant. Stellen Sie das Rechteck mit einem Lineal auf genau 54 mm Breite ein. Wenn die Karte nicht passt, verwenden Sie einen größeren Bildschirm.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'Verwenden Sie ein Lineal und stellen Sie das Rechteck auf genau 85,6 mm Breite ein. Wenn die Karte nicht passt, drehen Sie ins Querformat oder verwenden Sie einen größeren Bildschirm.',
   ],

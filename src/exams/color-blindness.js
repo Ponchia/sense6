@@ -12,6 +12,7 @@ import {
   rgbCss,
   summarizeAdaptiveRun,
 } from '../lib/daltonism.js';
+import { stableViewportHeight } from '../lib/display-geometry.js';
 import { captureDisplayPassport, saveJournalRun } from '../lib/journal.js';
 import {
   createExamLifecycle,
@@ -776,7 +777,7 @@ function currentTheme() {
 
 function currentOrientation() {
   const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-  const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+  const viewportHeight = stableViewportHeight();
   const aspect = viewportWidth > viewportHeight ? 'landscape' : 'portrait';
   const angle = screen.orientation?.angle;
   return Number.isFinite(angle) ? `${aspect}-${angle}` : aspect;
@@ -790,7 +791,7 @@ function captureMeasurementEnvironment(stimulusCssPixels) {
     dpr: window.devicePixelRatio || 1,
     orientation: currentOrientation(),
     viewportWidth: Math.round((viewport?.width ?? window.innerWidth) * 100) / 100,
-    viewportHeight: Math.round((viewport?.height ?? window.innerHeight) * 100) / 100,
+    viewportHeight: Math.round(stableViewportHeight() * 100) / 100,
     stimulusCssPixels,
   };
 }

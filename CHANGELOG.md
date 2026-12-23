@@ -121,6 +121,28 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Moving a phone's address bar no longer ends a Tetracromia, Daltonia or
+  Acutezza run. Setup checks now use the browser's small viewport height, which
+  stays the same while the bar slides. Rotation, zoom and window changes still
+  end or pause a run.
+- Riflessi accepts the first Space press in Segnale and Tenuta. The response
+  control now receives focus when each block starts or resumes, and the task
+  brief counts only the instruments in the selected scope.
+- Acutezza records the blind-spot distance between the centres of the dot and
+  the square. It previously measured to the dot's edge, which overestimated the
+  viewing distance by about 15 mm on a typical display. Results use the new
+  `acutezza-v3` method and stay separate from earlier ones in the journal.
+- Acutezza shows the calibration card upright on a phone held upright, so its
+  short edge can be matched. The card was wider than the screen before.
+- Tetracromia shows nominal OKLab differences on the CSS Color 4 scale. The
+  displayed number was 100 times larger.
+- Udito plays its reference and audibility anchors in order. Starting one during
+  the other could leave the setup stuck on "Playing".
+- The journal no longer calculates a difference when a result is only a limit,
+  such as "at least 18,000 Hz".
+- Changing language keeps the short reaction task selected.
+- Start buttons for all five labs are visible without scrolling on common laptop
+  screens, and phone setup screens are shorter.
 - Localized guides keep their address, language and content when a translation
   file cannot load. They used to switch to the English address, which Google
   recorded as a redirect for the Spanish tetrachromacy guide.

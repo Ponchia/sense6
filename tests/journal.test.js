@@ -542,7 +542,7 @@ test('the journal labels enriched setup evidence in every supported language', a
   }
 });
 
-test('measurement changes report bounded deltas and never relabel model intervals', () => {
+test('measurement changes withhold a difference between bounds and never relabel model intervals', () => {
   const older = entry({
     id: 'before',
     measurements: [
@@ -561,10 +561,10 @@ test('measurement changes report bounded deltas and never relabel model interval
   });
   const changes = measurementChanges(newer, older);
   assert.equal(changes.length, 2);
-  // A `bound` marks the delta as a floor/ceiling, not a point estimate.
+  // At least one side is only a limit, so no exact difference exists.
   assert.deepEqual(changes[0], {
     id: 'score',
-    delta: 3,
+    delta: null,
     unit: 'ms',
     bounded: true,
   });

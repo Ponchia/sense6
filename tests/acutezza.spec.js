@@ -1015,3 +1015,63 @@ test('pending Acutezza copies cannot publish feedback after same-mount restart @
   });
   await expect(page.locator('.ui-toast-stack')).toHaveCount(0);
 });
+
+test('Acutezza records the distance between the centres the visitor sees', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'The mobile project covers the ruler fallback');
+  test.setTimeout(60_000);
+  await installQuickAcutezza(page);
+  await page.goto('/en/acutezza/');
+  await page.getByRole('button', { name: /Prepare the vision lab/i }).click();
+  await page.getByLabel(/I am 18 or older/i).check();
+  await page.getByRole('button', { name: /Calibrate the screen/i }).click();
+  const cardWidth = (await page.locator('[data-ac-card-shape]').boundingBox()).width;
+  await page.getByRole('button', { name: /The edges match/i }).click();
+  const offsets = [];
+  for (let sweep = 0; sweep < 3; sweep += 1) {
+    await page.getByRole('button', { name: /Start sweep/i }).click();
+    // Read both centres and answer inside one frame, so neither can move between.
+    offsets.push(
+      await page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const centre = (selector) => {
+              const rect = document.querySelector(selector).getBoundingClientRect();
+              return rect.left + rect.width / 2;
+            };
+            const read = () => {
+              const field = document.querySelector('[data-ac-sweep-field]').getBoundingClientRect();
+              const offset = centre('[data-ac-fixation]') - centre('[data-ac-sweep-dot]');
+              const respond = document.querySelector('[data-action="ac-record-sweep"]');
+              if (respond.disabled || offset < field.width * 0.35 || offset > field.width * 0.6)
+                return requestAnimationFrame(read);
+              respond.click();
+              resolve(offset);
+            };
+            requestAnimationFrame(read);
+          }),
+      ),
+    );
+  }
+  const median = offsets.sort((a, b) => a - b)[1];
+  const expectedCm = median / (cardWidth / 85.6) / Math.tan((13.5 * Math.PI) / 180) / 10;
+  const heading = page.getByRole('heading', { name: /cm from the screen/i });
+  await expect(heading).toBeVisible();
+  expect(Math.abs(Number.parseInt(await heading.textContent(), 10) - expectedCm)).toBeLessThanOrEqual(0.75);
+});
+
+test('an upright phone can match a real card by its short edge', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Phone-only card orientation');
+  await installQuickAcutezza(page);
+  await page.goto('/en/acutezza/');
+  await page.getByRole('button', { name: /Prepare the vision lab/i }).click();
+  await page.getByLabel(/I am 18 or older/i).check();
+  await page.getByRole('button', { name: /Calibrate the screen/i }).click();
+  const slider = page.locator('[data-ac-card-size]');
+  // A current phone shows about 6 CSS px per millimetre, so 54 mm needs 324 px.
+  expect(Number(await slider.getAttribute('max'))).toBeGreaterThanOrEqual(324);
+  await slider.fill('324');
+  const card = await page.locator('[data-ac-card-shape]').boundingBox();
+  expect(card.width).toBeCloseTo(324, 0);
+  expect(card.height / card.width).toBeCloseTo(85.6 / 53.98, 2);
+  await expect(page.getByText(/exactly 54 mm wide/)).toBeVisible();
+});

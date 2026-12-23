@@ -57,7 +57,7 @@ export const EXAM_PROTOCOLS = Object.freeze({
     replayPolicy: 'independent track; never pool or retain only the best',
   }),
   acutezza: protocol({
-    methodVersion: 'acutezza-v2',
+    methodVersion: 'acutezza-v3',
     profileId: 'standard',
     configDigest: '4practice-18score-2control-per-condition-eye',
     stimulusVersion: 'landolt-calibrated-v2',

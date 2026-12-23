@@ -56,6 +56,9 @@ const RUNNER_PHASES = new Set([
   TRIAL_PHASES.committedFeedback,
 ]);
 
+const ANCHOR_INSTRUCTION =
+  'Confirm that all three are audible at the same comfortable volume. This is a self-report gate, not calibration.';
+
 let state = null;
 
 export function mount(context) {
@@ -169,8 +172,8 @@ function renderSetup() {
               : `<div class="ui-alert ui-alert--danger" role="alert"><strong class="ui-alert__title">Web Audio is unavailable.</strong><p class="ui-alert__body">Udito cannot present controlled intervals in this browser. Try a current browser with audio enabled.</p></div>`
           }
           <div class="au-reference">
-            <button class="ui-button ui-button--ghost" type="button" data-action="au-anchors" ${supported ? '' : 'disabled'}>Play 200 Hz, 500 Hz, and 2 kHz audibility anchors</button>
-            <p data-au-anchor-status role="status">Confirm that all three are audible at the same comfortable volume. This is a self-report gate, not calibration.</p>
+            <button class="ui-button ui-button--ghost" type="button" data-action="au-anchors" disabled>Play 200 Hz, 500 Hz, and 2 kHz audibility anchors</button>
+            <p data-au-anchor-status role="status">${ANCHOR_INSTRUCTION}</p>
             <label><input type="checkbox" data-au-anchors-confirmed disabled> I heard all three anchors comfortably without changing volume.</label>
           </div>
           <fieldset class="au-scope-picker" data-au-scope-picker>
@@ -203,6 +206,7 @@ async function playReference() {
   const operation = beginPlaybackOperation(mountState);
   invalidateReference();
   button.disabled = true;
+  setAnchorsAvailable(false);
   button.textContent = t('Playing maximum-level reference…');
   status.textContent = t(
     'Keep this quiet and comfortable. Later signals use the same or a lower digital level.',
@@ -217,6 +221,7 @@ async function playReference() {
       'Reference completed on the audio clock · {sampleRate} Hz context · now leave volume unchanged.',
       { sampleRate: formatNumber(audio.sampleRate) },
     );
+    setAnchorsAvailable(true);
     updateSetupGate();
   } catch {
     if (!isCurrentPlayback(mountState, operation)) return;
@@ -240,9 +245,18 @@ function invalidateReference(message = '') {
     anchors.checked = false;
     anchors.disabled = true;
   }
+  setAnchorsAvailable(false);
+  const anchorStatus = state.app.querySelector('[data-au-anchor-status]');
+  if (anchorStatus) anchorStatus.textContent = t(ANCHOR_INSTRUCTION);
   updateSetupGate();
   const status = state.app.querySelector('[data-au-reference-status]');
   if (message && status) status.textContent = t(message);
+}
+
+/** The anchors only mean something at the volume the completed reference set. */
+function setAnchorsAvailable(available) {
+  const anchors = state.app.querySelector('[data-action="au-anchors"]');
+  if (anchors) anchors.disabled = !available;
 }
 
 async function playAudibilityAnchors() {
@@ -252,11 +266,14 @@ async function playAudibilityAnchors() {
   const status = mountState?.app.querySelector('[data-au-anchor-status]');
   const confirmation = mountState?.app.querySelector('[data-au-anchors-confirmed]');
   if (!mountState || !audio || !button || !status || !confirmation) return;
+  if (!mountState.referencePlayed) return;
+  const reference = mountState.app.querySelector('[data-action="au-reference"]');
   const operation = beginPlaybackOperation(mountState);
   mountState.anchorsPlayed = false;
   confirmation.checked = false;
   confirmation.disabled = true;
   button.disabled = true;
+  if (reference) reference.disabled = true;
   status.textContent = 'Playing low, mid, and pitch-task anchors at the fixed digital level…';
   try {
     const completed = await audio.playAudibilityAnchors();
@@ -270,7 +287,10 @@ async function playAudibilityAnchors() {
     if (!isCurrentPlayback(mountState, operation)) return;
     status.textContent = 'Anchor playback did not complete. Check the audio route and try again.';
   } finally {
-    if (isCurrentMount(state, mountState) && mountState.app.contains(button)) button.disabled = false;
+    if (isCurrentMount(state, mountState) && mountState.app.contains(button)) {
+      button.disabled = !mountState.referencePlayed;
+      if (reference) reference.disabled = false;
+    }
     if (isCurrentPlayback(mountState, operation)) updateSetupGate();
   }
 }

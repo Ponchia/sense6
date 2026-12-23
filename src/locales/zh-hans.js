@@ -198,6 +198,10 @@ const rows = [
     '将标准银行卡或身份证件未印字的一面贴近屏幕。调整矩形，直至外缘吻合。Sense6 不读取卡片信息，也不使用摄像头。',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    '请竖着拿卡片。使用直尺，将矩形宽度精确调至54 mm。如果卡片放不下，请使用更大的屏幕。',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     '使用直尺，将矩形宽度精确调至85.6 mm。如果卡片放不下，请旋转为横屏或使用更大的屏幕。',
   ],

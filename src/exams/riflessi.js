@@ -227,7 +227,7 @@ function renderInstrumentBrief(instrument) {
     <section class="rx-brief ui-container ui-container--wide">
       <div class="rx-brief__index" aria-hidden="true">${info.number}</div>
       <div class="rx-brief__copy">
-        <p class="ui-eyebrow">${t('Instrument')} ${info.number} ${t('of')} 03 / ${t(info.eyebrow)}</p>
+        <p class="ui-eyebrow">${t('Instrument')} ${info.number} ${t('of')} ${String(scopeInstrumentCount(state.session.scope)).padStart(2, '0')} / ${t(info.eyebrow)}</p>
         <h1 tabindex="-1" data-rx-screen-title>${t(info.title)}</h1>
         <p class="rx-lede">${t(info.body)}</p>
         <p class="rx-brief__note"><span aria-hidden="true">◇</span>${t(info.note)}</p>
@@ -346,7 +346,13 @@ function renderRunner() {
     </section>
   `;
   updateRunnerProgress();
-  resetScreen();
+  // Space is scoped to the response control. Focus it, or the first keypress the
+  // brief asks for is silently ignored. Arrow keys already work from the heading.
+  resetScreen(
+    state.session.inputMode === 'keyboard' && !choice
+      ? '[data-rx-response="signal"]'
+      : '[data-rx-screen-title]',
+  );
 }
 
 function prepareQueuedTrial() {
@@ -912,8 +918,8 @@ function confirmActiveExit(message) {
   return !hasActiveSession() || window.confirm(t(message));
 }
 
-function resetScreen() {
-  state.lifecycle.present(state.app, { focus: '[data-rx-screen-title]' });
+function resetScreen(focus = '[data-rx-screen-title]') {
+  state.lifecycle.present(state.app, { focus });
 }
 
 function eventTimestamp(event) {

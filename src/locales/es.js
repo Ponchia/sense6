@@ -210,6 +210,10 @@ const rows = [
     'Coloca el lado en blanco de una tarjeta bancaria o de identidad estándar contra la pantalla. Ajusta el rectángulo hasta que coincidan los bordes exteriores. Sense6 no lee datos de la tarjeta ni usa la cámara.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'Coloca la tarjeta en vertical. Con una regla, ajusta el rectángulo a exactamente 54 mm de ancho. Si la tarjeta no cabe, usa una pantalla mayor.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'Usa una regla y ajusta el rectángulo a exactamente 85,6 mm de ancho. Si la tarjeta no cabe, gira a horizontal o usa una pantalla mayor.',
   ],

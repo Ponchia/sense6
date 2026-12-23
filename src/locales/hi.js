@@ -201,6 +201,10 @@ const rows = [
     'स्क्रीन के सामने एक मानक बैंक या पहचान पत्र के खाली हिस्से को रखें। आयत को तब तक समायोजित करें जब तक कि उसके बाहरी किनारे मेल न खा लें। Sense6 कोई कार्ड विवरण नहीं पढ़ता है और कोई कैमरा का उपयोग नहीं करता है।',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'कार्ड को सीधा खड़ा रखें। स्केल से मापकर आयत की चौड़ाई ठीक 54 मिमी रखें। यदि कार्ड समा न सके, तो बड़ी स्क्रीन इस्तेमाल करें।',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'स्केल से मापकर आयत की चौड़ाई ठीक 85.6 मिमी रखें। यदि कार्ड समा न सके, तो डिवाइस को लैंडस्केप में घुमाएँ या बड़ी स्क्रीन इस्तेमाल करें।',
   ],

@@ -204,6 +204,10 @@ const rows = [
     'ضع الجانب الفارغ من بطاقة البنك أو بطاقة الهوية القياسية على الشاشة. اضبط المستطيل حتى تتطابق حوافه الخارجية. لا يقرأ Sense6 أي تفاصيل البطاقة ولا يستخدم أي كاميرا.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'أمسك البطاقة عموديًا. باستخدام مسطرة، اضبط عرض المستطيل على 54 mm بالضبط. إذا لم تتسع الشاشة للبطاقة، استخدم شاشة أكبر.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'استخدم مسطرة واضبط عرض المستطيل على 85.6 mm بالضبط. إذا لم تتسع الشاشة للبطاقة، أدر الجهاز أفقيًا أو استخدم شاشة أكبر.',
   ],
