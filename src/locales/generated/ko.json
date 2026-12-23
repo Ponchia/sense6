@@ -1,26 +1,6 @@
 [
   ["Screen Colour Lab", "화면 색상 실험실"],
   ["Tetracromia — Screen Colour Lab", "Tetracromia — 화면 색상 실험실"],
-  ["Three short colour observations", "세 가지 짧은 색상 관찰"],
-  [
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score.",
-    "Tetracromia는 서로 분리된 세 가지 짧은 관찰을 제공하는 오락용 화면 색상 실험실이며 종합 점수는 없습니다."
-  ],
-  ["Fixed 29-block dose", "고정 29블록 구성"],
-  ["3 separate observations", "3가지 독립 관찰"],
-  ["Screen Colour Lab — Tetracromia | Sense6", "화면 색상 실험실 — Tetracromia | Sense6"],
-  ["Calibrated sharpness & nominal contrast", "보정된 선명도 및 명목 대비"],
-  [
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim.",
-    "눈마다 두 조건으로 각도 세부와 명목 저대비의 영향을 설명하며 임상적 주장을 하지 않습니다."
-  ],
-  ["2 per-eye conditions", "눈마다 2가지 조건"],
-  ["Adaptive levels", "적응형 단계"],
-  ["Response speed, choice task & consistency", "반응 속도, 선택 과제 및 일관성"],
-  [
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations.",
-    "세 가지 도구는 단순 반응, 선택 과제, 실행 중 안정성을 서로 다른 관찰로 유지합니다."
-  ],
   ["Notice colour in", "색상을"],
   ["three different ways", "세 가지 방식으로 관찰"],
   ["Three observations from one short screen-colour run.", "한 번의 짧은 화면 색상 실행에서 얻은 세 가지 관찰입니다."],
@@ -455,5 +435,37 @@
   [
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
     "같은 크기의 두 원이 {rings}, 같은 길이의 두 막대가 {corridor} 다르게 보였어요. 여러분은 이 그림에 얼마나 속나요?"
-  ]
+  ],
+  [
+    "Your answers so far are kept. You will see a fresh picture when you continue.",
+    "지금까지의 답은 그대로 남아 있습니다. 계속하면 새 그림이 나옵니다."
+  ],
+  [
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again.",
+    "화면이 시작할 때와 다릅니다. 방향이나 크기를 원래대로 되돌려 계속하거나 처음부터 다시 시작하세요."
+  ],
+  ["See the results so far", "지금까지의 결과 보기"],
+  ["Start again", "처음부터 다시 시작"],
+  ["Part {part} of {total} is done.", "{total}개 중 {part}번째 부분을 마쳤습니다."],
+  ["Next: {name}. {prompt}", "다음: {name}. {prompt}"],
+  ["End here and see the results so far?", "여기서 끝내고 지금까지의 결과를 볼까요?"],
+  [
+    "You finished {part} of {total} parts. The rest is not included.",
+    "{total}개 부분 중 {part}개를 마쳤습니다. 나머지는 포함되지 않습니다."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.",
+    "Sense6 색 테스트: 화면의 색을 색상 차이 약 {tile}°까지 구별했습니다. 이 화면에서의 결과이며 진단이 아닙니다."
+  ],
+  ["Can you see two colours in every square?", "모든 사각형에서 두 가지 색이 보이나요?"],
+  ["Which middle circle looks larger?", "가운데 원 중 어느 쪽이 더 커 보이나요?"],
+  ["Share as a picture", "그림으로 공유"],
+  ["Save as a picture", "그림으로 저장"],
+  ["Picture saved", "그림을 저장했습니다"],
+  ["The picture could not be made. Copy the summary instead.", "그림을 만들 수 없습니다. 대신 요약을 복사하세요."],
+  ["How small a colour difference can you see?", "얼마나 작은 색 차이까지 볼 수 있나요?"],
+  ["Can you find the gap as the colours fade?", "색이 옅어져도 틈을 찾을 수 있나요?"],
+  ["How fast and how steady are your reactions?", "반응이 얼마나 빠르고 일정한가요?"],
+  ["How high a pitch can you hear?", "얼마나 높은 소리까지 들을 수 있나요?"],
+  ["How small a detail can you see?", "얼마나 작은 세부까지 볼 수 있나요?"]
 ]

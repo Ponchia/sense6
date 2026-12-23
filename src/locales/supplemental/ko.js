@@ -84,6 +84,8 @@ export const journal = Object.freeze({
   scopeLegacy: '이전 형식(범위 기록 없음)',
   scopeUnknown: '알 수 없는 범위',
   scopes: Object.freeze({
+    tiles: '타일만',
+    'tiles-fields': '타일과 점',
     'quick-observation': '짧은 관찰',
     'exploratory-adaptive': '적응형 탐색',
     signal: '신호 반응',

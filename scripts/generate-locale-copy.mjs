@@ -7,6 +7,7 @@ import { landingRows } from '../src/locales/landing-copy.js';
 import { measurementRows } from '../src/locales/measurement-copy.js';
 import { mobileUxRows } from '../src/locales/mobile-ux-copy.js';
 import { registryRows } from '../src/locales/registry-copy.js';
+import { sessionRows } from '../src/locales/session-copy.js';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUTPUT = join(ROOT, 'src/locales/generated');
@@ -20,6 +21,7 @@ for (const locale of LOCALE_CODES) {
     ...landingRows(locale),
     ...measurementRows(locale),
     ...illusionRows(locale),
+    ...sessionRows(locale),
   ];
   const content = `[\n${rows.map(formatRow).join(',\n')}\n]\n`;
   const output = join(OUTPUT, `${locale}.json`);

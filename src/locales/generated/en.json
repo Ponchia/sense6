@@ -1,26 +1,6 @@
 [
   ["Screen Colour Lab", "Screen Colour Lab"],
   ["Tetracromia — Screen Colour Lab", "Tetracromia — Screen Colour Lab"],
-  ["Three short colour observations", "Three short colour observations"],
-  [
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score.",
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score."
-  ],
-  ["Fixed 29-block dose", "Fixed 29-block dose"],
-  ["3 separate observations", "3 separate observations"],
-  ["Screen Colour Lab — Tetracromia | Sense6", "Screen Colour Lab — Tetracromia | Sense6"],
-  ["Calibrated sharpness & nominal contrast", "Calibrated sharpness & nominal contrast"],
-  [
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim.",
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim."
-  ],
-  ["2 per-eye conditions", "2 per-eye conditions"],
-  ["Adaptive levels", "Adaptive levels"],
-  ["Response speed, choice task & consistency", "Response speed, choice task & consistency"],
-  [
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations.",
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations."
-  ],
   ["Notice colour in", "Notice colour in"],
   ["three different ways", "three different ways"],
   [
@@ -521,5 +501,40 @@
   [
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?"
-  ]
+  ],
+  [
+    "Your answers so far are kept. You will see a fresh picture when you continue.",
+    "Your answers so far are kept. You will see a fresh picture when you continue."
+  ],
+  [
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again.",
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again."
+  ],
+  ["See the results so far", "See the results so far"],
+  ["Start again", "Start again"],
+  ["Part {part} of {total} is done.", "Part {part} of {total} is done."],
+  ["Next: {name}. {prompt}", "Next: {name}. {prompt}"],
+  ["End here and see the results so far?", "End here and see the results so far?"],
+  [
+    "You finished {part} of {total} parts. The rest is not included.",
+    "You finished {part} of {total} parts. The rest is not included."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.",
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis."
+  ],
+  ["Can you see two colours in every square?", "Can you see two colours in every square?"],
+  ["Which middle circle looks larger?", "Which middle circle looks larger?"],
+  ["Share as a picture", "Share as a picture"],
+  ["Save as a picture", "Save as a picture"],
+  ["Picture saved", "Picture saved"],
+  [
+    "The picture could not be made. Copy the summary instead.",
+    "The picture could not be made. Copy the summary instead."
+  ],
+  ["How small a colour difference can you see?", "How small a colour difference can you see?"],
+  ["Can you find the gap as the colours fade?", "Can you find the gap as the colours fade?"],
+  ["How fast and how steady are your reactions?", "How fast and how steady are your reactions?"],
+  ["How high a pitch can you hear?", "How high a pitch can you hear?"],
+  ["How small a detail can you see?", "How small a detail can you see?"]
 ]

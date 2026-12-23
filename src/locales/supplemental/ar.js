@@ -83,6 +83,8 @@ export const journal = Object.freeze({
   scopeLegacy: 'نطاق قديم غير مسجّل',
   scopeUnknown: 'نطاق غير معروف',
   scopes: Object.freeze({
+    tiles: 'المربعات فقط',
+    'tiles-fields': 'المربعات والنقاط',
     'quick-observation': 'ملاحظة سريعة',
     'exploratory-adaptive': 'استكشاف تكيفي',
     signal: 'الإشارة',

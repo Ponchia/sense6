@@ -2,6 +2,7 @@ import { toast } from '@ponchia/ui/behaviors';
 import '../styles/tetracromia-landing.css';
 import '../styles/tetracromia.css';
 import '../styles/tetracromia-compact-landing.css';
+import '../styles/run-break.css';
 import { m, t } from '../i18n.js';
 import { toRgbCss } from '../lib/color.js';
 import { stableViewportHeight } from '../lib/display-geometry.js';
@@ -13,13 +14,16 @@ import {
   watchForcedColors,
 } from '../lib/lifecycle.js';
 import { seededRandom } from '../lib/random.js';
+import { pictureActionLabel } from '../lib/result-picture.js';
 import { resultActionLabel, shareOrCopyResult } from '../lib/result-sharing.js';
 import { ColorLabSession, PHASES } from '../lib/session.js';
 import { METRIC_EVENTS, METRIC_TESTS, trackMetric } from '../metrics.js';
 import { protocolPassport } from './protocols.js';
 import { relatedGuideResultLink } from './related-guide.js';
+import { shareResultPicture } from './share-picture.js';
+import { partDoneMarkup, pausedRunMarkup } from './views/run-break.js';
 import { tetracromiaHomeMarkup } from './views/tetracromia-home.js';
-import { formatDegrees, tetracromiaResultsMarkup } from './views/tetracromia-results.js';
+import { drawHuePairs, tetracromiaResultsMarkup, tetracromiaSummary } from './views/tetracromia-results.js';
 
 const MOUNT_OWNER = Symbol('tetracromia');
 const RESPONSE_GATE_MS = 180;
@@ -40,6 +44,8 @@ export function mount(context) {
     locale: context.locale,
     session: null,
     labActive: false,
+    /** @type {'paused' | 'part' | null} */
+    runBreak: null,
     trialStartedAt: 0,
     selectedSequenceIndex: null,
     sequenceDrag: null,
@@ -89,10 +95,11 @@ function renderHome() {
   state.app.innerHTML = tetracromiaHomeMarkup(PHASES, t, m, toRgbCss, state.locale);
 }
 
-function renderSetup({ invalidationMessage = '' } = {}) {
+function renderSetup() {
   cancelTrialEffects();
   state.session = null;
   state.labActive = false;
+  state.runBreak = null;
   state.lifecycle.setActive(false);
   document.body.classList.add('lab-mode');
   document.title = t('Prepare your screen — Tetracromia | Sense6');
@@ -109,11 +116,6 @@ function renderSetup({ invalidationMessage = '' } = {}) {
             Display settings and ambient light can change what appears visible. This one-minute
             check makes the 29-block run easier to repeat under similar conditions.
           </p>
-          ${
-            invalidationMessage
-              ? `<div class="ui-alert ui-alert--warning tetracromia-invalidation" role="alert" tabindex="-1" data-tetracromia-invalidation>${t(invalidationMessage)}</div>`
-              : ''
-          }
           <div class="ui-alert ui-alert--info forced-colors-warning tetracromia-forced-colors-warning">
             <div class="ui-alert__body">
               <strong class="ui-alert__title">Color override detected</strong>
@@ -153,9 +155,6 @@ function renderSetup({ invalidationMessage = '' } = {}) {
     </section>
   `;
   updateSetupEligibility();
-  if (invalidationMessage) {
-    state.lifecycle.present(state.app, { focus: '[data-tetracromia-invalidation]' });
-  }
 }
 
 function startLab() {
@@ -168,6 +167,7 @@ function startLab() {
   state.session = new ColorLabSession(seed);
   state.measurementEnvironment = captureVisualEnvironment();
   state.labActive = true;
+  state.runBreak = null;
   state.lifecycle.setActive(true, t('Leave the lab? Your progress will be lost.'));
   trackMetric(METRIC_EVENTS.testStarted, METRIC_TESTS.tetracromia);
   state.selectedSequenceIndex = null;
@@ -189,7 +189,7 @@ function renderLab({ semanticTransition = false, restoreChoice = null } = {}) {
   state.app.innerHTML = `
     <section class="lab-view">
       <div class="lab-topbar ui-container ui-container--wide">
-        <button class="back-link" type="button" data-action="home"><span aria-hidden="true">×</span> End session</button>
+        <button class="back-link" type="button" data-action="${state.session.completedParts ? 'finish-early' : 'home'}"><span aria-hidden="true">×</span> End session</button>
         <ol class="phase-list" aria-label="Lab progress">
           ${PHASES.map((item, index) => {
             const status =
@@ -359,6 +359,9 @@ function cancelTrialEffects() {
   state.dragReleaseTimer = 0;
 }
 
+/** A second tap meant for the last answer must not press what replaced it. */
+const GATED_BUTTONS = '[data-choice], [data-action="submit-sequence"], [data-run-break="part"] button';
+
 function armResponseGate(restoreFocusSelector) {
   cancelResponseGate();
   const mountedState = state;
@@ -369,7 +372,7 @@ function armResponseGate(restoreFocusSelector) {
       if (state !== mountedState || state.responseGateToken !== token || !state.session) return;
       state.responseUnlockTimer = 0;
       state.responseReady = true;
-      document.querySelectorAll('[data-choice], [data-action="submit-sequence"]').forEach((button) => {
+      document.querySelectorAll(GATED_BUTTONS).forEach((button) => {
         button.disabled = false;
       });
       guardVisualEnvironment();
@@ -409,17 +412,74 @@ function positionLabTransition() {
 }
 
 /**
- * Stop the run when the display it was calibrated against changes. This never
- * repaints anything: a resized or rescaled viewport invalidates the measured
- * stimulus, so the only honest response is to end the run before saving.
+ * Pause when the display the run started on changes. The stimulus on screen is
+ * discarded, never repainted, and the run continues only on the same display.
  */
 function guardVisualEnvironment() {
-  if (!state?.labActive || !state.measurementEnvironment) return;
-  if (visualEnvironmentChanged(state.measurementEnvironment, captureVisualEnvironment())) {
-    invalidateVisualRun(
-      'The display size changed. This run stopped before saving; restart after the layout is stable.',
-    );
+  if (!state?.labActive || state.runBreak || !state.measurementEnvironment) return;
+  if (!displayUnchanged()) pauseRun('display');
+}
+
+function displayUnchanged() {
+  return (
+    !forcedColorsActive() &&
+    !visualEnvironmentChanged(state.measurementEnvironment, captureVisualEnvironment())
+  );
+}
+
+/** Hide the stimulus and keep every answer. @param {import('./views/run-break.js').PauseReason} reason */
+function pauseRun(reason) {
+  if (!state?.labActive || state.runBreak === 'part') return;
+  cancelTrialEffects();
+  state.sequenceDrag = null;
+  state.runBreak = 'paused';
+  state.app.innerHTML = pausedRunMarkup({
+    translate: t,
+    reason,
+    resumeAction: 'resume',
+    restartAction: 'setup',
+    finishAction: state.session.completedParts ? 'finish' : '',
+  });
+  state.lifecycle.present(state.app, { focus: '[data-run-break-title]' });
+  announce('Paused');
+}
+
+function showPartDone() {
+  cancelTrialEffects();
+  const phase = state.session.phase;
+  state.runBreak = 'part';
+  state.app.innerHTML = partDoneMarkup({
+    translate: t,
+    part: state.session.completedParts,
+    total: PHASES.length,
+    next: t(phase.name),
+    prompt: t(phasePrompt(phase.id)),
+    resumeAction: 'resume',
+    finishAction: 'finish',
+  });
+  state.lifecycle.present(state.app, { focus: '[data-run-break-title]' });
+  armResponseGate();
+}
+
+function resumeRun() {
+  if (!state.session || !state.runBreak) return;
+  if (!displayUnchanged()) {
+    state.runBreak = 'paused';
+    pauseRun('display');
+    return;
   }
+  // Someone may have studied the interrupted stimulus, so it is never reused.
+  if (state.runBreak === 'paused') state.session.replaceInterruptedTrial();
+  state.runBreak = null;
+  state.selectedSequenceIndex = null;
+  state.trialStartedAt = performance.now();
+  renderLab({ semanticTransition: true });
+  announce(phasePrompt(state.session.phase.id));
+}
+
+function finishEarly() {
+  if (!window.confirm(t('End here and see the results so far?'))) return;
+  renderResults();
 }
 
 function renderSequence(trial) {
@@ -531,21 +591,15 @@ function answerChoice(choice, { restoreFocus = false } = {}) {
 
   const phaseChanged = state.session.phase.id !== phaseBefore;
   if (phaseChanged) {
-    announce(
-      `${t('Instrument')} ${state.session.phase.number}. ${t(state.session.phase.name)}. ${t(phasePrompt(state.session.phase.id))}`,
-    );
-  } else {
-    // The following trial is rendered immediately; this short confirmation is
-    // already translated in every supported experiment locale.
-    announce('Response recorded.');
+    showPartDone();
+    return;
   }
-
+  // The following trial is rendered immediately; this short confirmation is
+  // already translated in every supported experiment locale.
+  announce('Response recorded.');
   state.selectedSequenceIndex = null;
   state.trialStartedAt = performance.now();
-  renderLab({
-    semanticTransition: phaseChanged,
-    restoreChoice: !phaseChanged && restoreFocus ? choice : null,
-  });
+  renderLab({ restoreChoice: restoreFocus ? choice : null });
 }
 
 function selectSequence(index) {
@@ -605,7 +659,9 @@ function submitSequence() {
 }
 
 function renderResults() {
+  if (!state.session?.completedParts) return;
   cancelTrialEffects();
+  state.runBreak = null;
   state.labActive = false;
   state.lifecycle.setActive(false);
   trackMetric(METRIC_EVENTS.testCompleted, METRIC_TESTS.tetracromia);
@@ -638,7 +694,7 @@ function renderResults() {
     ?.insertAdjacentHTML(
       'afterbegin',
       journalSaved
-        ? `<button class="ui-button ui-button--lg" type="button" data-action="setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="copy-results">${resultActionLabel(t, 'Copy summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="journal">${t('Open private journal')}</button>`
+        ? `<button class="ui-button ui-button--lg" type="button" data-action="setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="copy-results">${resultActionLabel(t, 'Copy summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="picture">${pictureActionLabel(t)}</button><button class="ui-button ui-button--ghost" type="button" data-action="journal">${t('Open private journal')}</button>`
         : `<button class="ui-button ui-button--lg" type="button" data-action="copy-results">${resultActionLabel(t, 'Copy summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="setup">${t('Repeat independently')}</button>`,
     );
 
@@ -665,20 +721,22 @@ function saveJournalResult(result) {
     examId: 'tetracromia',
     locale: state.locale,
     quality: 'caution',
-    protocol: protocolPassport('tetracromia'),
+    protocol: protocolPassport('tetracromia', state.session.profileId),
     setup: captureDisplayPassport(),
     qualityEvidence: {
       tilePresentations: result.tile.presentations,
-      fieldPresentations: result.field.presentations,
-      orderingRuns: result.ordering.runs,
+      fieldPresentations: result.field?.presentations ?? 0,
+      orderingRuns: result.ordering?.runs ?? 0,
       tileCorrect: result.tile.correct,
-      fieldCorrect: result.field.correct,
-      interrupted: false,
+      fieldCorrect: result.field?.correct ?? 0,
+      interrupted: result.interruptions > 0,
     },
     measurements: [
       hueMeasurement('tile-adaptive-level', result.tile),
-      hueMeasurement('field-adaptive-level', result.field),
-      { id: 'ordered-pairs', value: result.ordering.orderedPairsPercent, unit: '%' },
+      ...(result.field ? [hueMeasurement('field-adaptive-level', result.field)] : []),
+      ...(result.ordering
+        ? [{ id: 'ordered-pairs', value: result.ordering.orderedPairsPercent, unit: '%' }]
+        : []),
     ],
     notes: ['short-exploratory-protocol', 'not-a-stable-threshold'],
   });
@@ -690,14 +748,7 @@ async function copyResults() {
   if (!session) return;
   const ownsResult = () => isCurrentMount(state, mountState) && mountState.session === session;
   const result = session.results();
-  const summary = t(
-    'Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.',
-    {
-      tile: formatDegrees(result.tile.hueStepDegrees),
-      field: formatDegrees(result.field.hueStepDegrees),
-      percent: result.ordering.orderedPairsPercent,
-    },
-  );
+  const summary = tetracromiaSummary(result);
 
   try {
     const outcome = await shareOrCopyResult({
@@ -711,6 +762,21 @@ async function copyResults() {
   } catch {
     if (ownsResult()) toast(t('Could not access the clipboard'), { tone: 'danger' });
   }
+}
+
+function sharePicture() {
+  const mountState = state;
+  const session = mountState?.session;
+  if (!session) return;
+  const degrees = session.results().tile.hueStepDegrees;
+  shareResultPicture({
+    draw: (context, area) => drawHuePairs(context, area, degrees),
+    question: t('Can you see two colours in every square?'),
+    route: 'tetracromia',
+    locale: mountState.locale,
+    title: t('Tetracromia — colour discrimination | Sense6'),
+    ownsResult: () => isCurrentMount(state, mountState) && mountState.session === session,
+  });
 }
 
 function announce(message) {
@@ -755,14 +821,6 @@ function visualEnvironmentChanged(baseline, current) {
     Math.abs(baseline.width - current.width) > 1 ||
     Math.abs(baseline.height - current.height) > 1
   );
-}
-
-/** @param {string} message */
-function invalidateVisualRun(message) {
-  if (!state.labActive) return;
-  state.measurementEnvironment = null;
-  renderSetup({ invalidationMessage: message });
-  announce(message);
 }
 
 function isRepeatedTouchCommit(event) {
@@ -818,6 +876,10 @@ function handleLabClick(event) {
   if (action.dataset.action === 'move-sequence') moveSequence(Number(action.dataset.direction));
   if (action.dataset.action === 'submit-sequence' && !isRepeatedTouchCommit(event)) submitSequence();
   if (action.dataset.action === 'copy-results') copyResults();
+  if (action.dataset.action === 'picture') sharePicture();
+  if (action.dataset.action === 'resume') resumeRun();
+  if (action.dataset.action === 'finish') renderResults();
+  if (action.dataset.action === 'finish-early') finishEarly();
   if (action.dataset.action === 'journal') state.goJournal();
 }
 
@@ -840,15 +902,12 @@ function handleSequenceKeydown(event) {
 }
 
 function handleVisibilityChange() {
-  if (document.visibilityState !== 'hidden') return;
-  invalidateVisualRun(
-    'The page was hidden. This run stopped before saving; restart when you can keep it visible.',
-  );
+  if (document.visibilityState === 'hidden' && !state.runBreak) pauseRun('left');
 }
 
 function handleForcedColorsChange() {
   if (state.labActive && forcedColorsActive()) {
-    invalidateVisualRun('Color override detected. This run stopped and was not saved.');
+    if (!state.runBreak) pauseRun('display');
     return;
   }
   updateSetupEligibility();

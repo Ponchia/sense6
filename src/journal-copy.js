@@ -34,6 +34,8 @@ const COPY = Object.freeze({
     scopeLegacy: 'Legacy scope (not recorded)',
     scopeUnknown: 'Unrecognized scope',
     scopes: Object.freeze({
+      tiles: 'Tiles only',
+      'tiles-fields': 'Tiles and dots',
       'quick-observation': 'Quick observation',
       'exploratory-adaptive': 'Adaptive exploration',
       signal: 'Signal',
@@ -108,6 +110,8 @@ const COPY = Object.freeze({
     scopeLegacy: 'Modalità precedente non registrata',
     scopeUnknown: 'Modalità non riconosciuta',
     scopes: Object.freeze({
+      tiles: 'Solo tessere',
+      'tiles-fields': 'Tessere e punti',
       'quick-observation': 'Osservazione rapida',
       'exploratory-adaptive': 'Esplorazione adattiva',
       signal: 'Segnale',
@@ -181,6 +185,8 @@ const COPY = Object.freeze({
     scopeLegacy: 'Früherer Ablauf (nicht erfasst)',
     scopeUnknown: 'Unbekannter Ablauf',
     scopes: Object.freeze({
+      tiles: 'Nur Kacheln',
+      'tiles-fields': 'Kacheln und Punkte',
       'quick-observation': 'Kurze Beobachtung',
       'exploratory-adaptive': 'Adaptive Erkundung',
       signal: 'Signal',
@@ -256,6 +262,8 @@ const COPY = Object.freeze({
     scopeLegacy: 'Ancien parcours non enregistré',
     scopeUnknown: 'Parcours non reconnu',
     scopes: Object.freeze({
+      tiles: 'Tuiles seulement',
+      'tiles-fields': 'Tuiles et points',
       'quick-observation': 'Observation rapide',
       'exploratory-adaptive': 'Exploration adaptative',
       signal: 'Signal',
@@ -331,6 +339,8 @@ const COPY = Object.freeze({
     scopeLegacy: 'Modalidad anterior no registrada',
     scopeUnknown: 'Modalidad no reconocida',
     scopes: Object.freeze({
+      tiles: 'Solo mosaicos',
+      'tiles-fields': 'Mosaicos y puntos',
       'quick-observation': 'Observación breve',
       'exploratory-adaptive': 'Exploración adaptativa',
       signal: 'Señal',
@@ -406,6 +416,8 @@ const COPY = Object.freeze({
     scopeLegacy: 'Modalidade anterior não registada',
     scopeUnknown: 'Modalidade não reconhecida',
     scopes: Object.freeze({
+      tiles: 'Só mosaicos',
+      'tiles-fields': 'Mosaicos e pontos',
       'quick-observation': 'Observação breve',
       'exploratory-adaptive': 'Exploração adaptativa',
       signal: 'Sinal',

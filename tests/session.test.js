@@ -359,6 +359,8 @@ test('a complete deterministic session produces exact observations', () => {
   }
 
   assert.deepEqual(lab.results(), {
+    completedParts: 3,
+    interruptions: 0,
     tile: {
       hueStepDegrees: 1.9,
       lowerDegrees: 1.5,
@@ -430,4 +432,44 @@ test('the ordering ramp starts at a jittered anchor hue, not at the anchor itsel
     ],
   );
   assert.ok(Math.abs(lab.currentTrial.colors[0].h - 8) <= 4, 'the start stays within the jitter window');
+});
+
+test('an interrupted trial is replaced without moving the track or the hue balance', () => {
+  const lab = new ColorLabSession('pause');
+  lab.answerChoice(lab.currentTrial.answer, 100);
+  const before = lab.currentTrial;
+  const family = lab.currentFamilyHue;
+  lab.replaceInterruptedTrial();
+  assert.notEqual(lab.currentTrial.nonce, before.nonce);
+  assert.equal(lab.currentTrial.level, before.level);
+  assert.equal(lab.trialIndex, 1);
+  assert.equal(lab.interruptions, 1);
+  assert.ok(lab.hueDecks.threshold.includes(family), 'the unseen family is still to come');
+
+  while (lab.phase.id !== 'sequence') lab.answerChoice(lab.currentTrial.answer, 100);
+  const { nonce } = lab.currentTrial;
+  lab.replaceInterruptedTrial();
+  assert.equal(lab.currentTrial.kind, 'sequence');
+  assert.notEqual(lab.currentTrial.nonce, nonce);
+});
+
+test('stopping early reports only finished parts', () => {
+  const lab = new ColorLabSession('early');
+  assert.throws(() => lab.results(), /No part/);
+  while (lab.phase.id === 'threshold') lab.answerChoice(lab.currentTrial.answer, 100);
+  lab.answerChoice(lab.currentTrial.answer, 9_000);
+  const tilesOnly = lab.results();
+  assert.equal(tilesOnly.completedParts, 1);
+  assert.equal(tilesOnly.field, null);
+  assert.equal(tilesOnly.ordering, null);
+  assert.equal(tilesOnly.elapsedMs, 14 * 100, 'the unfinished part adds no time');
+  assert.equal(lab.profileId, 'tiles');
+
+  while (lab.phase.id === 'field') lab.answerChoice(lab.currentTrial.answer, 100);
+  assert.equal(lab.profileId, 'tiles-fields');
+  assert.equal(lab.results().ordering, null);
+  assert.equal(lab.results().field?.presentations, 12);
+
+  while (lab.completedParts < 3) lab.submitSequence(100);
+  assert.equal(lab.profileId, 'quick-observation');
 });

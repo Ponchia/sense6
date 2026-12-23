@@ -51,7 +51,6 @@ const rows = [
   ['Colour-vision experiment', 'रंग-दृष्टि प्रयोग'],
   ['Response timing', 'प्रतिक्रिया समय'],
   ['No composite score', 'कोई समग्र स्कोर नहीं'],
-  ['Headphone confidence, audibility & pitch', 'हेडफ़ोन-जैसी प्रस्तुति पर भरोसा, सुनाई देने की सीमा और पिच'],
   ['Listening experiment', 'सुनने का प्रयोग'],
   ['No hearing label', 'श्रवण का कोई नैदानिक लेबल नहीं'],
   ['Calibrated sharpness experiment', 'कैलिब्रेटेड स्पष्टता प्रयोग'],
@@ -1045,14 +1044,6 @@ const rows = [
   ['Usable run', 'उपयोग योग्य सत्र'],
   ['{name} response runner', '{name} प्रतिक्रिया संचालक'],
   ['Open private journal', 'निजी जर्नल खोलें'],
-  [
-    'Color override detected. This run stopped and was not saved.',
-    'रंग ओवरराइड मिला। यह सत्र रोक दिया गया और सहेजा नहीं गया।',
-  ],
-  [
-    'Display conditions changed. This measured run stopped and was not saved.',
-    'डिस्प्ले की स्थितियाँ बदल गईं। यह मापन सत्र रोक दिया गया और सहेजा नहीं गया।',
-  ],
   ['Practice one of two. Find the clear gap in the C.', 'दो अभ्यासों में पहला। C में स्पष्ट गैप खोजें।'],
   ['That tile is already at the edge.', 'वह टाइल पहले से किनारे पर है।'],
   [

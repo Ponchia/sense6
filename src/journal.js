@@ -279,7 +279,7 @@ function baselinePickerMarkup(entry, earlier, previous, copy, runLabels) {
 
 function scopeLabel(entry, copy) {
   const profiles = {
-    tetracromia: ['quick-observation'],
+    tetracromia: ['tiles', 'tiles-fields', 'quick-observation'],
     'color-blindness': ['exploratory-adaptive'],
     riflessi: ['signal', 'signal-choice', 'complete'],
     udito: ['focused', 'standard'],

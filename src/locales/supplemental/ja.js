@@ -83,6 +83,8 @@ export const journal = Object.freeze({
   scopeLegacy: '旧形式（実施範囲の記録なし）',
   scopeUnknown: '不明な実施範囲',
   scopes: Object.freeze({
+    tiles: 'タイルのみ',
+    'tiles-fields': 'タイルと点',
     'quick-observation': '短時間の観察',
     'exploratory-adaptive': '適応型の探索',
     signal: '合図への反応',

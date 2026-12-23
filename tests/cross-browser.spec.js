@@ -18,7 +18,7 @@ import { journalEntry, journalToken, selectJournalBaseline } from './helpers/jou
  *
  *   EVERY BROWSER - anything whose failure mode is engine-specific: the
  *   static-HTML-to-hydration handover (which broke in production twice in eight
- *   days), a complete instrument journey, and viewport invalidation.
+ *   days), a complete instrument journey, and pausing on a viewport change.
  *
  *   CHROMIUM ONLY - assertions about computed layout values, or that depend on
  *   overriding a DOM property in a way WebKit and Firefox implement
@@ -279,8 +279,8 @@ test('a complete Screen Colour Lab journey reaches separate observations @pr-smo
   await enterColorLabSetup(page);
   await page.locator('#screen-ready').check();
   await page.locator('[data-action="start"]').click();
-  await answerTrials(page, 14);
-  await answerTrials(page, 12);
+  await answerPart(page, 14);
+  await answerPart(page, 12);
   await submitSequenceRuns(page, 3);
 
   await expect(
@@ -313,8 +313,8 @@ test('completed results survive a throwing localStorage getter', async ({ page }
   await enterColorLabSetup(page);
   await page.locator('#screen-ready').check();
   await page.locator('[data-action="start"]').click();
-  await answerTrials(page, 14);
-  await answerTrials(page, 12);
+  await answerPart(page, 14);
+  await answerPart(page, 12);
   await submitSequenceRuns(page, 3);
 
   await expect(
@@ -336,14 +336,15 @@ test('a directly loaded lab accepts the first setup click after hydration @pr-sm
   await expect(page.locator('[data-action="start"]')).toBeDisabled();
 });
 
-test('a display resize invalidates an active Screen Colour Lab journey @pr-smoke', async ({ page }) => {
+test('a display resize pauses an active Screen Colour Lab journey @pr-smoke', async ({ page }) => {
   await gotoHydrated(page, '/en/tetracromia/');
   await enterColorLabSetup(page);
   await page.locator('#screen-ready').check();
   await page.locator('[data-action="start"]').click();
   await expect(page.locator('[data-choice="0"]')).toBeEnabled();
   await page.setViewportSize({ width: 900, height: 700 });
-  await expect(page.locator('[data-tetracromia-invalidation]')).toContainText(/The display size changed/i);
+  await expect(page.locator('[data-run-break="paused"]')).toContainText(/screen is not as it was/i);
+  await page.locator('[data-action="setup"]').click();
   await expect(page.locator('[data-action="start"]')).toBeDisabled();
 });
 
@@ -383,6 +384,15 @@ async function answerTrials(page, count) {
     await choice.click();
     await expect(trialNumber).not.toHaveText(previousTrial);
   }
+}
+
+/** Answer a whole part, then continue from the screen that ends it. */
+async function answerPart(page, count) {
+  await answerTrials(page, count - 1);
+  const choice = page.locator('[data-choice="0"]').first();
+  await expect(choice).toBeEnabled();
+  await choice.click();
+  await page.locator('[data-run-break="part"] [data-action="resume"]').click();
 }
 
 async function submitSequenceRuns(page, count) {

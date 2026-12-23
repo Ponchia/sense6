@@ -37,6 +37,11 @@ shorter phone gallery, and Illusioni, a size-illusion lab. Compare the daily
 started and completed counts from before and after the release before adding
 another experiment. In December, Tetracromia had 166 starts and 39 completions.
 
+The following release pauses both colour labs instead of discarding the run, and
+lets a Tetracromia run finish after any part. A shorter run also counts as a
+completion, so part of any increase is expected from the change itself. The
+counters cannot separate the two.
+
 The next development slice is deliberately bounded:
 
 1. **Release reliability:** keep accessibility announcements localized,
@@ -157,7 +162,7 @@ experiment. The implementation now:
 
 Each selectable scope has an accelerated browser journey. Production schedules
 remain separate unit-test invariants. A full Screen Colour Lab result and its
-display-invalidation path run in the focused Chromium, Firefox, and WebKit
+display-change pause run in the focused Chromium, Firefox, and WebKit
 suite.
 
 ## 3. Keep the experimental boundary explicit

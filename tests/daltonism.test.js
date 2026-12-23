@@ -14,6 +14,7 @@ import {
   makeTargetPair,
   ORIENTATIONS,
   recordAdaptiveAnswer,
+  replaceInterruptedTarget,
   srgbDistance,
   summarizeAdaptiveRun,
 } from '../src/lib/daltonism.js';
@@ -383,4 +384,20 @@ test('missing two task controls makes a run inconclusive without a diagnostic la
   assert.equal(result.controlOk, false);
   assert.match(result.title, /inconclusive/i);
   assert.doesNotMatch(result.title, /deficiency|normal|typical/i);
+});
+
+test('an interrupted target keeps its colour step and place, with a new gap direction', () => {
+  const run = createAdaptiveRun(() => 0.3);
+  const before = currentAdaptiveTrial(run);
+  replaceInterruptedTarget(run, () => 0.99);
+  const after = currentAdaptiveTrial(run);
+  assert.equal(after.orientation, 'left');
+  assert.deepEqual({ ...after, orientation: null }, { ...before, orientation: null });
+  assert.equal(run.index, 0);
+  assert.equal(run.responses.length, 0);
+  assert.equal(run.interruptions, 1);
+
+  run.index = run.schedule.length;
+  replaceInterruptedTarget(run);
+  assert.equal(run.interruptions, 1, 'a finished run has nothing to replace');
 });

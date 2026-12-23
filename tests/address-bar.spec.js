@@ -28,7 +28,7 @@ test('a phone address bar does not end a Screen Colour Lab run @pr-smoke', async
   await moveAddressBar(page, -56);
   await page.locator('[data-choice="0"]').click();
   await expect(page.locator('.trial-count')).toContainText('05');
-  await expect(page.locator('[data-tetracromia-invalidation]')).toHaveCount(0);
+  await expect(page.locator('[data-run-break]')).toHaveCount(0);
 });
 
 test('a phone address bar does not end a Daltonia run', async ({ page }) => {
@@ -44,7 +44,7 @@ test('a phone address bar does not end a Daltonia run', async ({ page }) => {
   await moveAddressBar(page, -56);
   await page.locator('[data-orientation="unseen"]').click();
   await expect(page.locator('[data-measurement-active]')).toBeVisible();
-  await expect(page.locator('[data-invalidated-by]')).toHaveCount(0);
+  await expect(page.locator('[data-run-break]')).toHaveCount(0);
 });
 
 for (const route of ['tetracromia', 'color-blindness', 'riflessi', 'udito', 'acutezza', 'illusioni']) {
