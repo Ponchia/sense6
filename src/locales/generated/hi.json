@@ -56,8 +56,8 @@
   ["Explore how you", "जानें कि आप कैसे"],
   ["see, hear and react.", "देखते, सुनते और प्रतिक्रिया देते हैं।"],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "रंग, सुनने, दृश्य विवरण और प्रतिक्रिया समय के पाँच मुफ़्त प्रयोग करें। उपकरण और सेटअप हर नतीजे को प्रभावित करते हैं।"
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "रंग, सुनने, दृश्य विवरण, दृष्टि भ्रम और प्रतिक्रिया समय के छह मुफ़्त प्रयोग करें। उपकरण और सेटअप हर नतीजे को प्रभावित करते हैं।"
   ],
   [
     "Colour discrimination experiment — Tetracromia | Sense6",
@@ -395,5 +395,122 @@
   [
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
     "Sense6 रंग-अंतराल टेस्ट: यह टेस्ट बेनतीजा रहा ({correct}/{total} आसान जाँच)। यह निदान नहीं है।"
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — आकार भ्रम प्रयोगशाला"],
+  ["How much do pictures fool you?", "चित्र आपको कितना धोखा देते हैं?"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "दो बराबर आकृतियाँ अलग आकार की दिख सकती हैं। जानें कि आप पर यह असर कितना है, फिर तरकीब हटाकर देखें।"
+  ],
+  ["Visual illusions", "दृष्टि भ्रम"],
+  ["Circles among circles", "गोलों के बीच गोले"],
+  ["Bars in a corridor", "गलियारे में पट्टियाँ"],
+  ["See the trick removed", "तरकीब हटाकर देखें"],
+  ["Optical illusion test — size illusions | Sense6", "दृष्टि भ्रम परीक्षण — आकार का भ्रम | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "यह चिकित्सा या बुद्धि परीक्षण नहीं है। धोखा खाना देखने की सामान्य प्रक्रिया का हिस्सा है।"
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni दो चित्र दिखाता है जिनमें बराबर आकृतियाँ अलग दिखती हैं। हर चित्र में एक आकृति का आकार बदलता है और आपके चुनाव बताते हैं कि दोनों आपको कब बराबर लगती हैं।"
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "नतीजा इस स्क्रीन पर हर चित्र के लिए एक प्रतिशत है। यह दूसरे लोगों से तुलना या रैंकिंग नहीं है।"
+  ],
+  ["Visual illusions / about 3 minutes", "दृष्टि भ्रम / लगभग 3 मिनट"],
+  ["Same size.", "एक ही आकार।"],
+  ["Or is it?", "सच में?"],
+  ["Try the illusions", "भ्रम आज़माएँ"],
+  ["How the test finds your number.", "परीक्षण आपकी संख्या कैसे निकालता है।"],
+  ["Look for one second", "एक सेकंड देखें"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "चित्र एक सेकंड दिखकर गायब हो जाता है। वह ओर चुनें जहाँ आकृति बड़ी लगी।"
+  ],
+  ["The size keeps changing", "आकार बदलता रहता है"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "अगला आकार आपके जवाबों पर निर्भर है, इसलिए परीक्षण उस बिंदु की ओर बढ़ता है जहाँ दोनों आकृतियाँ आपको बराबर लगती हैं।"
+  ],
+  ["Plain pictures check the task", "सादे चित्र काम की जाँच करते हैं"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "छह चित्रों में कोई तरकीब नहीं है और एक आकृति साफ़ बड़ी है। बहुत ज़्यादा गलत होने पर भ्रम का नतीजा नहीं मिलता।"
+  ],
+  ["What informed Illusioni.", "Illusioni का आधार।"],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "ये अध्ययन चित्रों और विधि का आधार हैं। ये इस संस्करण को प्रमाणित नहीं करते।"
+  ],
+  ["Before you start", "शुरू करने से पहले"],
+  ["Answer with what you see.", "जो दिखे वही जवाब दें।"],
+  [
+    "Choose the shape that looks larger, even when you suspect a trick.",
+    "तरकीब का शक हो तब भी वही आकृति चुनें जो बड़ी लगे।"
+  ],
+  [
+    "Hold or view the screen as usual and look at the middle of the picture.",
+    "स्क्रीन को सामान्य तरीके से देखें और चित्र के बीच में नज़र रखें।"
+  ],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "हर चित्र एक सेकंड दिखता है। पक्का न हो तो वह ओर चुनें जो बड़ी लगे।"
+  ],
+  ["Which centre circle looked larger?", "बीच का कौन-सा गोला बड़ा लगा?"],
+  ["Which bar looked taller?", "कौन-सी पट्टी ज़्यादा ऊँची लगी?"],
+  ["Left", "बायाँ"],
+  ["Right", "दायाँ"],
+  ["Yes, that one was larger.", "हाँ, वही बड़ी थी।"],
+  [
+    "The other one was larger. Look at the next picture and try again.",
+    "दूसरी बड़ी थी। अगला चित्र देखें और फिर कोशिश करें।"
+  ],
+  ["Paused", "रुका हुआ"],
+  [
+    "You left the page. The last picture will be shown again.",
+    "आप पेज से हट गए थे। आख़िरी चित्र फिर दिखाया जाएगा।"
+  ],
+  ["Continue", "जारी रखें"],
+  ["This run was inconclusive.", "यह रन निर्णायक नहीं रहा।"],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "बहुत से सादे चित्र गलत हुए, इसलिए भ्रम के आँकड़े भरोसेमंद नहीं होंगे। जब ध्यान दे सकें तब फिर कोशिश करें।"
+  ],
+  ["These drawings barely fooled you.", "इन चित्रों ने आपको मुश्किल से ही धोखा दिया।"],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "आसपास की आकृतियों के बावजूद दोनों अपने असली आकार के करीब लगीं।"
+  ],
+  ["You saw a {level} size difference that was not there.", "आपने {level} का आकार अंतर देखा जो था ही नहीं।"],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "यह दोनों असरों में ज़्यादा मज़बूत है। धोखा खाना आम है: नज़र किसी आकृति को उसके आसपास के साथ आँकती है।"
+  ],
+  [
+    "The other circle had to be {level} larger before both looked equal.",
+    "दोनों बराबर लगें, इसके लिए दूसरे गोले को {level} बड़ा होना पड़ा।"
+  ],
+  [
+    "The nearer bar had to be {level} taller before both looked equal.",
+    "दोनों बराबर लगें, इसके लिए पास वाली पट्टी को {level} ऊँचा होना पड़ा।"
+  ],
+  ["90% model range {lower} to {upper}", "90% मॉडल सीमा: {lower} से {upper}"],
+  ["These two centre circles are exactly the same size.", "बीच के ये दोनों गोले बिल्कुल एक ही आकार के हैं।"],
+  ["These two bars are exactly the same height.", "ये दोनों पट्टियाँ बिल्कुल एक ही ऊँचाई की हैं।"],
+  ["Remove the surroundings", "आसपास की चीज़ें हटाएँ"],
+  ["Show the surroundings", "आसपास की चीज़ें दिखाएँ"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "हर संख्या इस स्क्रीन पर इन्हीं चित्रों के छोटे रन से आती है। दूसरे चित्र दूसरी संख्याएँ देते हैं, इसलिए इसकी तुलना कहीं और के आँकड़ों से न करें।"
+  ],
+  [
+    "Plain pictures answered correctly: {correct} of {total}.",
+    "सादे चित्रों के सही जवाब: {total} में से {correct}।"
+  ],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "दो बराबर गोले मुझे {rings} अलग लगे और दो बराबर पट्टियाँ {corridor}। ये चित्र आपको कितना धोखा देते हैं?"
   ]
 ]

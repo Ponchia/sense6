@@ -47,7 +47,7 @@ test('a phone address bar does not end a Daltonia run', async ({ page }) => {
   await expect(page.locator('[data-invalidated-by]')).toHaveCount(0);
 });
 
-for (const route of ['tetracromia', 'color-blindness', 'riflessi', 'udito', 'acutezza']) {
+for (const route of ['tetracromia', 'color-blindness', 'riflessi', 'udito', 'acutezza', 'illusioni']) {
   test(`${route} shows its start button without scrolling on a laptop`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Layout is measured once');
     for (const viewport of [

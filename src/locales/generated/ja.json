@@ -56,8 +56,8 @@
   ["Explore how you", "見る・聞く・反応する。"],
   ["see, hear and react.", "その仕組みを探ろう。"],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "色、聞こえ方、視覚の細部、反応時間を探る5つの無料実験。機器と設定がすべての結果に影響します。"
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "色、聞こえ方、視覚の細部、錯視、反応時間を探る6つの無料実験。機器と設定がすべての結果に影響します。"
   ],
   ["Colour discrimination experiment — Tetracromia | Sense6", "色の見分け方を探る実験 — Tetracromia | Sense6"],
   ["Colour vision experiment — Daltonia | Sense6", "色の見え方を探る実験 — Daltonia | Sense6"],
@@ -353,5 +353,104 @@
   [
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
     "Sense6色の切れ目テスト：今回は判定できませんでした（簡単な確認問題 {correct}/{total}）。診断ではありません。"
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — 大きさの錯視ラボ"],
+  ["How much do pictures fool you?", "図形にどれくらいだまされますか？"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "同じ大きさの図形が違って見えることがあります。その効果の強さを調べ、最後に仕掛けを外して確かめましょう。"
+  ],
+  ["Visual illusions", "錯視"],
+  ["Circles among circles", "円に囲まれた円"],
+  ["Bars in a corridor", "廊下の中の棒"],
+  ["See the trick removed", "仕掛けを外して確認"],
+  ["Optical illusion test — size illusions | Sense6", "錯視テスト — 大きさの錯視 | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "医療検査でも知能検査でもありません。だまされるのは、ものを見る働きのごく普通の一部です。"
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioniは、同じ大きさの図形を違って見せる2種類の絵を使います。片方の図形の大きさが毎回変わり、あなたの選択から、2つが同じに見える点がわかります。"
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "結果は、この画面でのそれぞれの絵に対するパーセント値です。他の人との順位ではありません。"
+  ],
+  ["Visual illusions / about 3 minutes", "錯視 / 約3分"],
+  ["Same size.", "同じ大きさ。"],
+  ["Or is it?", "本当に？"],
+  ["Try the illusions", "錯視を試す"],
+  ["How the test finds your number.", "数値の求め方"],
+  ["Look for one second", "1秒間見る"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "絵が1秒間表示されて消えます。図形が大きく見えた側を選んでください。"
+  ],
+  ["The size keeps changing", "大きさは毎回変わる"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "次の大きさは回答に応じて決まり、2つの図形が同じに見える点へ近づいていきます。"
+  ],
+  ["Plain pictures check the task", "仕掛けのない絵で確認"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "6枚の絵には仕掛けがなく、片方がはっきり大きくなっています。間違いが多い場合、錯視の結果は表示されません。"
+  ],
+  ["What informed Illusioni.", "Illusioniの参考研究"],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "これらの研究を図と方法の参考にしています。この版の妥当性を示すものではありません。"
+  ],
+  ["Before you start", "始める前に"],
+  ["Answer with what you see.", "見えたとおりに答えてください。"],
+  ["Choose the shape that looks larger, even when you suspect a trick.", "仕掛けがあると思っても、大きく見えるほうを選んでください。"],
+  ["Hold or view the screen as usual and look at the middle of the picture.", "いつもどおりに画面を見て、絵の中央に視線を向けてください。"],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "絵は1枚につき1秒間表示されます。迷ったら、大きく感じるほうを選んでください。"
+  ],
+  ["Which centre circle looked larger?", "中央の円はどちらが大きく見えましたか？"],
+  ["Which bar looked taller?", "どちらの棒が高く見えましたか？"],
+  ["Left", "左"],
+  ["Right", "右"],
+  ["Yes, that one was larger.", "はい、そちらが大きい図形でした。"],
+  ["The other one was larger. Look at the next picture and try again.", "大きいのはもう一方でした。次の絵を見て、もう一度試してください。"],
+  ["Paused", "一時停止中"],
+  ["You left the page. The last picture will be shown again.", "ページを離れました。最後の絵をもう一度表示します。"],
+  ["Continue", "続ける"],
+  ["This run was inconclusive.", "今回は判定できませんでした。"],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "仕掛けのない絵での間違いが多く、錯視の数値は信頼できません。集中できるときにもう一度お試しください。"
+  ],
+  ["These drawings barely fooled you.", "この絵にはほとんどだまされませんでした。"],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "周囲に図があっても、2つの図形はほぼ実際の大きさに見えていました。"
+  ],
+  ["You saw a {level} size difference that was not there.", "実際にはない{level}の大きさの差が見えていました。"],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "2つの効果のうち強いほうの値です。だまされるのはよくあることです。視覚は図形を周囲と合わせて判断します。"
+  ],
+  [
+    "The other circle had to be {level} larger before both looked equal.",
+    "もう一方の円が{level}大きいときに、2つが同じ大きさに見えました。"
+  ],
+  ["The nearer bar had to be {level} taller before both looked equal.", "手前の棒が{level}高いときに、2本が同じ高さに見えました。"],
+  ["90% model range {lower} to {upper}", "90%モデル範囲：{lower}～{upper}"],
+  ["These two centre circles are exactly the same size.", "中央の2つの円は、まったく同じ大きさです。"],
+  ["These two bars are exactly the same height.", "この2本の棒は、まったく同じ高さです。"],
+  ["Remove the surroundings", "周囲を消す"],
+  ["Show the surroundings", "周囲を表示"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "数値は、この画面でこれらの絵を使った短い測定によるものです。絵が変われば数値も変わるため、他の場所の数値とは比べないでください。"
+  ],
+  ["Plain pictures answered correctly: {correct} of {total}.", "仕掛けのない絵の正解：{total}枚中{correct}枚。"],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "同じ大きさの円が{rings}、同じ高さの棒が{corridor}違って見えました。あなたはどれくらいだまされますか？"
   ]
 ]

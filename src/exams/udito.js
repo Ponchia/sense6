@@ -858,9 +858,6 @@ function wireEvents(signal) {
         case 'au-setup-closing':
           renderSetup();
           break;
-        case 'au-method':
-          state.app.querySelector('#au-method')?.scrollIntoView({ behavior: 'smooth' });
-          break;
         case 'au-reference':
           playReference();
           break;

@@ -476,6 +476,8 @@ const METRICS = Object.freeze({
   'range-hz': 'Upper run boundary',
   'pitch-500': 'Pitch step near 500 Hz',
   'pitch-2000': 'Pitch step near 2 kHz',
+  'rings-strength': 'Circles among circles',
+  'corridor-strength': 'Bars in a corridor',
 });
 
 const SETUP_KEYS = Object.freeze([

@@ -8,19 +8,20 @@
  * build when a hash moves while its entry here stands still.
  */
 export const CONTENT_DATES = Object.freeze({
-  site: '2026-11-21',
-  // The English gallery changed; the language gateway and other galleries did not.
+  site: '2026-12-23',
   galleryEn: '2026-12-23',
-  about: '2026-10-12',
+  about: '2026-12-23',
   learn: '2026-10-11',
+  // The link to all experiments changed on the translated guide indexes; no guide was reviewed again.
+  learnIndexLocalized: '2026-12-23',
   // Shared guide navigation changed; existing research/translation reviews did not.
   learnNavigation: '2026-12-11',
   classroomLinksEn: '2026-12-12',
   tetrachromacyTitleEn: '2026-12-12',
   timingExplorer: '2026-11-21',
-  learnIndexEn: '2026-12-11',
+  learnIndexEn: '2026-12-23',
   researchIndex: '2026-12-23',
-  resultsRepeatability: '2026-12-11',
+  resultsRepeatability: '2026-12-23',
   colourContextExplorer: '2026-12-19',
   displayColourGuide: '2026-12-19',
   education: '2026-11-21',
@@ -30,6 +31,7 @@ export const CONTENT_DATES = Object.freeze({
     riflessi: '2026-12-23',
     udito: '2026-12-23',
     acutezza: '2026-12-23',
+    illusioni: '2026-12-23',
   }),
 });
 

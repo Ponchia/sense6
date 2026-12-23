@@ -56,8 +56,8 @@
   ["Explore how you", "보고, 듣고, 반응하는"],
   ["see, hear and react.", "방식을 탐색하세요."],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "색, 청각, 시각적 세부, 반응 시간을 다루는 다섯 가지 무료 실험을 해 보세요. 기기와 설정은 모든 결과에 영향을 줍니다."
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "색, 청각, 시각적 세부, 착시, 반응 시간을 다루는 여섯 가지 무료 실험을 해 보세요. 기기와 설정은 모든 결과에 영향을 줍니다."
   ],
   ["Colour discrimination experiment — Tetracromia | Sense6", "색 구별 실험 — Tetracromia | Sense6"],
   ["Colour vision experiment — Daltonia | Sense6", "색각 실험 — Daltonia | Sense6"],
@@ -356,5 +356,104 @@
   [
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
     "Sense6 색 틈 테스트: 이번 실행은 결론을 내릴 수 없습니다(쉬운 확인 문제 {correct}/{total}). 진단이 아닙니다."
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — 크기 착시 실험실"],
+  ["How much do pictures fool you?", "그림에 얼마나 속을까요?"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "크기가 같은 두 도형이 다르게 보일 수 있습니다. 나에게 효과가 얼마나 강한지 알아보고, 마지막에 속임수를 없애 확인해 보세요."
+  ],
+  ["Visual illusions", "착시"],
+  ["Circles among circles", "원에 둘러싸인 원"],
+  ["Bars in a corridor", "복도 속 막대"],
+  ["See the trick removed", "속임수를 없애고 확인"],
+  ["Optical illusion test — size illusions | Sense6", "착시 테스트 — 크기 착시 | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "의학 검사나 지능 검사가 아닙니다. 착시에 속는 것은 시각의 정상적인 작용입니다."
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni는 크기가 같은 도형을 다르게 보이게 하는 두 가지 그림을 보여 줍니다. 한 도형의 크기가 그림마다 바뀌며, 선택을 통해 두 도형이 같아 보이는 지점을 찾습니다."
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "결과는 이 화면에서 각 그림에 대해 나온 백분율입니다. 다른 사람과 비교한 순위가 아닙니다."
+  ],
+  ["Visual illusions / about 3 minutes", "착시 / 약 3분"],
+  ["Same size.", "같은 크기."],
+  ["Or is it?", "정말일까요?"],
+  ["Try the illusions", "착시 체험하기"],
+  ["How the test finds your number.", "수치를 찾는 방법"],
+  ["Look for one second", "1초 동안 보기"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "그림이 1초 동안 나타났다가 사라집니다. 도형이 더 커 보인 쪽을 고르세요."
+  ],
+  ["The size keeps changing", "크기가 계속 바뀜"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "다음 크기는 답변에 따라 정해지며, 두 도형이 같아 보이는 지점으로 점점 다가갑니다."
+  ],
+  ["Plain pictures check the task", "속임수 없는 그림으로 확인"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "그림 6장에는 속임수가 없고 한 도형이 분명히 더 큽니다. 너무 많이 틀리면 착시 결과가 나오지 않습니다."
+  ],
+  ["What informed Illusioni.", "Illusioni의 참고 연구"],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "이 연구들은 그림과 방법의 바탕이 되었습니다. 이 버전을 검증하는 것은 아닙니다."
+  ],
+  ["Before you start", "시작하기 전에"],
+  ["Answer with what you see.", "보이는 대로 답하세요."],
+  ["Choose the shape that looks larger, even when you suspect a trick.", "속임수라고 의심되더라도 더 커 보이는 도형을 고르세요."],
+  ["Hold or view the screen as usual and look at the middle of the picture.", "평소처럼 화면을 보면서 그림 가운데를 바라보세요."],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "그림은 1초씩 표시됩니다. 확실하지 않으면 더 커 보이는 쪽을 고르세요."
+  ],
+  ["Which centre circle looked larger?", "어느 쪽 가운데 원이 더 커 보였나요?"],
+  ["Which bar looked taller?", "어느 막대가 더 길어 보였나요?"],
+  ["Left", "왼쪽"],
+  ["Right", "오른쪽"],
+  ["Yes, that one was larger.", "네, 그쪽이 더 컸습니다."],
+  ["The other one was larger. Look at the next picture and try again.", "다른 쪽이 더 컸습니다. 다음 그림을 보고 다시 해 보세요."],
+  ["Paused", "일시 중지됨"],
+  ["You left the page. The last picture will be shown again.", "페이지를 벗어났습니다. 마지막 그림을 다시 보여 드립니다."],
+  ["Continue", "계속"],
+  ["This run was inconclusive.", "이번 실행으로는 판단할 수 없습니다."],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "속임수 없는 그림을 너무 많이 틀려 착시 수치를 신뢰할 수 없습니다. 집중할 수 있을 때 다시 해 보세요."
+  ],
+  ["These drawings barely fooled you.", "이 그림들에는 거의 속지 않았습니다."],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "주변 요소가 있어도 두 도형이 실제 크기에 가깝게 보였습니다."
+  ],
+  ["You saw a {level} size difference that was not there.", "실제로는 없는 {level}의 크기 차이를 보았습니다."],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "두 효과 중 더 강한 쪽입니다. 속는 것은 흔한 일입니다. 시각은 도형을 주변과 함께 판단합니다."
+  ],
+  ["The other circle had to be {level} larger before both looked equal.", "다른 원이 {level} 더 커야 두 원이 같아 보였습니다."],
+  [
+    "The nearer bar had to be {level} taller before both looked equal.",
+    "가까운 막대가 {level} 더 길어야 두 막대가 같아 보였습니다."
+  ],
+  ["90% model range {lower} to {upper}", "90% 모형 범위: {lower}~{upper}"],
+  ["These two centre circles are exactly the same size.", "가운데 두 원은 크기가 정확히 같습니다."],
+  ["These two bars are exactly the same height.", "이 두 막대는 길이가 정확히 같습니다."],
+  ["Remove the surroundings", "주변 없애기"],
+  ["Show the surroundings", "주변 보이기"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "각 수치는 이 화면에서 이 그림들로 짧게 측정한 값입니다. 그림이 다르면 수치도 달라지므로 다른 곳의 수치와 비교하지 마세요."
+  ],
+  ["Plain pictures answered correctly: {correct} of {total}.", "속임수 없는 그림 정답: {total}개 중 {correct}개."],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "같은 크기의 두 원이 {rings}, 같은 길이의 두 막대가 {corridor} 다르게 보였어요. 여러분은 이 그림에 얼마나 속나요?"
   ]
 ]

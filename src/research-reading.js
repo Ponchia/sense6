@@ -60,7 +60,7 @@ export const RESEARCH_SECTIONS = Object.freeze([
       'These readings explain how researchers choose stimuli and study search. They do not add new tests to Sense6.',
     links: [
       { href: '/en/learn/', label: 'All current guides' },
-      { href: '/en/', label: 'The five current labs' },
+      { href: '/en/', label: 'All current labs' },
     ],
   },
 ]);

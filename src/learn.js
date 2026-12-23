@@ -44,7 +44,11 @@ export function learnMetadata(route, locale = 'en') {
       locale === 'en' && route === 'tetrachromacy-guide' ? CONTENT_DATES.tetrachromacyTitleEn : '',
       // A navigation improvement is a public page change, not a new review.
       locale === 'en' && route !== 'learn' ? CONTENT_DATES.learnNavigation : '',
-      locale === 'en' && route === 'learn' ? CONTENT_DATES.learnIndexEn : '',
+      route === 'learn'
+        ? locale === 'en'
+          ? CONTENT_DATES.learnIndexEn
+          : CONTENT_DATES.learnIndexLocalized
+        : '',
     ]
       .sort()
       .at(-1),
@@ -87,7 +91,7 @@ function overviewPage(content, locale) {
     description:
       'Explore perception with research guides, interactive explanations and a practical guide to repeated results. Try experiments and understand their limits.',
     intro:
-      'Explore how your device and surroundings shape what you see, hear and measure. Read a guide, try an interactive explanation, and follow the research behind the five Sense6 experiments.',
+      'Explore how your device and surroundings shape what you see, hear and measure. Read a guide, try an interactive explanation, and follow the research behind the Sense6 experiments.',
   };
 }
 
@@ -144,7 +148,7 @@ function overviewMarkup(content, ui, locale) {
       ${classroomResource}<aside class="learn-boundary" aria-label="${esc(ui['Interpretation limits'])}"><p>${esc(page.boundary)}</p></aside>
       <section class="learn-next" aria-label="${esc(ui['Explore experiments'])}">
         <div><h2>${esc(ui['Try an experiment'])}</h2><p>${esc(ui['Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.'])}</p></div>
-        <a class="ui-button" data-sense6-route="" href="/${locale}/">${esc(ui['Explore all five experiments \u2192'])}</a>
+        <a class="ui-button" data-sense6-route="" href="/${locale}/">${esc(ui['Explore all six experiments \u2192'])}</a>
       </section>
     </div>
   `;

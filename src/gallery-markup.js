@@ -243,6 +243,10 @@ function previewVisual(id) {
     `;
   }
 
+  if (id === 'illusioni') {
+    return `<div class="mini-illusion" aria-hidden="true"><i></i><i></i></div>`;
+  }
+
   if (id === 'acutezza') {
     return `<div class="mini-acuity" aria-hidden="true"><i></i><span></span><b>13.5°</b></div>`;
   }

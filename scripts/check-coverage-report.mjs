@@ -35,6 +35,7 @@ const MODULE_FLOORS = Object.freeze({
   'display-geometry.js': { lines: 100, branches: 100, functions: 100 },
   'hearing-audio.js': { lines: 100, branches: 96, functions: 100 },
   'hearing.js': { lines: 100, branches: 94, functions: 100 },
+  'illusion.js': { lines: 100, branches: 82, functions: 100 },
   'journal.js': { lines: 97, branches: 80, functions: 97 },
   'lifecycle.js': { lines: 100, branches: 87, functions: 100 },
   'mount-registry.js': { lines: 100, branches: 100, functions: 100 },

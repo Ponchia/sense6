@@ -1,6 +1,6 @@
 {
   "locale": "pt",
-  "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
+  "sourceHash": "67488ca4e3972861b8d1c51c37d6ebdc9666f14d1e6e37345126e50fa9b23a84",
   "reviewedDate": "2026-10-11",
   "review": {
     "reviewer": "AI-assisted translation and source-consistency review (no native-language human or clinical certification)",
@@ -405,7 +405,7 @@
     "By": "Por",
     "Display contribution": "Parcela do ecrã",
     "Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.": "Cada experiência explica a configuração e guarda os resultados no seu navegador. Escolha uma versão curta para perceber como funciona a tarefa; volte a um guia quando quiser compreender o resultado.",
-    "Explore all five experiments →": "Explorar as cinco experiências →",
+    "Explore all six experiments →": "Explorar as seis experiências →",
     "Explore experiments": "Explorar experiências",
     "Fictional response": "Reação fictícia",
     "Hypothetical display delay": "Atraso hipotético do ecrã",

@@ -56,8 +56,8 @@
   ["Explore how you", "探索你的感知："],
   ["see, hear and react.", "看、听与反应。"],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "尝试五项免费的色彩、听觉、视觉细节与反应时间实验。设备和设置会影响每一项结果。"
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "尝试六项免费的色彩、听觉、视觉细节、错觉与反应时间实验。设备和设置会影响每一项结果。"
   ],
   ["Colour discrimination experiment — Tetracromia | Sense6", "色彩辨别实验 — Tetracromia | Sense6"],
   ["Colour vision experiment — Daltonia | Sense6", "色觉实验 — Daltonia | Sense6"],
@@ -332,5 +332,98 @@
   [
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
     "Sense6彩色缺口测试：本次测试无法得出结论（简单检查{correct}/{total}）。不是诊断。"
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — 大小错觉实验室"],
+  ["How much do pictures fool you?", "图形能骗过您多少？"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "两个相同的图形看起来可能大小不同。测一测这种效果对您有多强，再去掉机关看看。"
+  ],
+  ["Visual illusions", "视错觉"],
+  ["Circles among circles", "圆环中的圆"],
+  ["Bars in a corridor", "走廊中的竖条"],
+  ["See the trick removed", "去掉机关看真相"],
+  ["Optical illusion test — size illusions | Sense6", "视错觉测试 — 大小错觉 | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "这不是医学或智力测试。被错觉骗到是正常视觉的一部分。"
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni展示两种让相同图形看起来不同的图画。其中一个图形的大小会逐图变化，您的选择会显示两者在何时看起来相等。"
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "结果是每种图画在此屏幕上的百分比，不是与他人比较的排名。"
+  ],
+  ["Visual illusions / about 3 minutes", "视错觉 / 约3分钟"],
+  ["Same size.", "大小相同。"],
+  ["Or is it?", "真的吗？"],
+  ["Try the illusions", "体验错觉"],
+  ["How the test finds your number.", "测试如何得出您的数值"],
+  ["Look for one second", "看一秒钟"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "图画出现一秒后消失。请选择图形看起来更大的一侧。"
+  ],
+  ["The size keeps changing", "大小不断变化"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "下一个大小取决于您的回答，测试会逐步接近两个图形看起来相等的那一点。"
+  ],
+  ["Plain pictures check the task", "普通图画用于核对"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "有六张图没有机关，其中一个图形明显更大。如果答错太多，将不给出错觉结果。"
+  ],
+  ["What informed Illusioni.", "Illusioni的研究依据"],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "这些研究为图画和方法提供了依据，但并未验证本版本。"
+  ],
+  ["Before you start", "开始之前"],
+  ["Answer with what you see.", "按您看到的回答。"],
+  ["Choose the shape that looks larger, even when you suspect a trick.", "即使怀疑有机关，也请选择看起来更大的图形。"],
+  ["Hold or view the screen as usual and look at the middle of the picture.", "像平时一样看屏幕，并注视图画中央。"],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "每张图显示一秒。如果不确定，请选择感觉更大的一侧。"
+  ],
+  ["Which centre circle looked larger?", "哪一侧的中心圆看起来更大？"],
+  ["Which bar looked taller?", "哪根竖条看起来更高？"],
+  ["Left", "左侧"],
+  ["Right", "右侧"],
+  ["Yes, that one was larger.", "对，那一个更大。"],
+  ["The other one was larger. Look at the next picture and try again.", "另一个更大。请看下一张图再试一次。"],
+  ["Paused", "已暂停"],
+  ["You left the page. The last picture will be shown again.", "您离开了页面。最后一张图将重新显示。"],
+  ["Continue", "继续"],
+  ["This run was inconclusive.", "本次测试没有得出结论。"],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "普通图画答错过多，错觉数值不可靠。请在能集中注意力时再试一次。"
+  ],
+  ["These drawings barely fooled you.", "这些图画几乎没有骗到您。"],
+  ["Both shapes looked close to their real size, even with the surroundings.", "即使有周围的图形，两者看起来也接近真实大小。"],
+  ["You saw a {level} size difference that was not there.", "您看到了并不存在的{level}大小差异。"],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "这是两种效果中较强的一个。被骗到很常见：视觉会把图形与周围环境一起判断。"
+  ],
+  ["The other circle had to be {level} larger before both looked equal.", "另一个圆要大{level}，两者看起来才相等。"],
+  ["The nearer bar had to be {level} taller before both looked equal.", "较近的竖条要高{level}，两者看起来才相等。"],
+  ["90% model range {lower} to {upper}", "90%模型范围：{lower}至{upper}"],
+  ["These two centre circles are exactly the same size.", "这两个中心圆大小完全相同。"],
+  ["These two bars are exactly the same height.", "这两根竖条高度完全相同。"],
+  ["Remove the surroundings", "去掉周围图形"],
+  ["Show the surroundings", "显示周围图形"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "每个数值都来自在此屏幕上用这些图画进行的简短测试。换用其他图画会得到不同数值，因此请勿与别处的数据比较。"
+  ],
+  ["Plain pictures answered correctly: {correct} of {total}.", "普通图画答对：{total}张中的{correct}张。"],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "两个相同的圆在我看来相差{rings}，两根相同的竖条相差{corridor}。这些图画能骗过你多少？"
   ]
 ]

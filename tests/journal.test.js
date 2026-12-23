@@ -320,6 +320,31 @@ test('setup passports classify comparisons without inventing comparability', () 
   });
 });
 
+test('a changed posture or unsteady timing adds a caution to a Riflessi comparison', () => {
+  const setup = {
+    display: '100x100@1',
+    inputMode: 'keyboard',
+    frameCadence: 16.67,
+    physicalSetup: 'seated-stable',
+    timingHealth: 'Timing appeared steady',
+  };
+  const older = entry({ id: 'before', examId: 'riflessi', setup });
+  assert.deepEqual(compareJournalEntries(entry({ id: 'same', examId: 'riflessi', setup }), older), {
+    status: 'comparable',
+    reasons: [],
+  });
+  for (const [field, value] of [
+    ['physicalSetup', 'handheld-or-standing'],
+    ['timingHealth', 'Timing interruptions observed'],
+  ]) {
+    const newer = entry({ id: field, examId: 'riflessi', setup: { ...setup, [field]: value } });
+    assert.deepEqual(compareJournalEntries(newer, older), {
+      status: 'caution',
+      reasons: [`changed:${field}`],
+    });
+  }
+});
+
 test('protocol identity prevents incompatible runs from appearing comparable', () => {
   const older = entry({ id: 'protocol-before' });
   for (const field of [

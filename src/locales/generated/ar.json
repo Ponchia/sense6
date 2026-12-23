@@ -56,8 +56,8 @@
   ["Explore how you", "اكتشف كيف"],
   ["see, hear and react.", "ترى وتسمع وتستجيب."],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "جرّب خمس تجارب مجانية في الألوان والسمع والتفاصيل المرئية وزمن الاستجابة. يؤثر الجهاز والإعداد في كل نتيجة."
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "جرّب ست تجارب مجانية في الألوان والسمع والتفاصيل المرئية والخداع البصري وزمن الاستجابة. يؤثر الجهاز والإعداد في كل نتيجة."
   ],
   ["Colour discrimination experiment — Tetracromia | Sense6", "تجربة تمييز الألوان — Tetracromia | Sense6"],
   ["Colour vision experiment — Daltonia | Sense6", "تجربة رؤية الألوان — Daltonia | Sense6"],
@@ -395,5 +395,122 @@
   [
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
     "اختبار Sense6 لفتحة اللون: كانت هذه الجولة غير حاسمة ({correct}/{total} من الفحوص السهلة). ليس تشخيصًا."
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — مختبر خداع الحجم"],
+  ["How much do pictures fool you?", "إلى أي حد تخدعك الصور؟"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "قد يبدو شكلان متساويان مختلفين في الحجم. اكتشف مدى قوة هذا التأثير لديك، ثم أزِل الخدعة."
+  ],
+  ["Visual illusions", "خداع بصري"],
+  ["Circles among circles", "دوائر بين دوائر"],
+  ["Bars in a corridor", "أعمدة في ممر"],
+  ["See the trick removed", "الخدعة بعد كشفها"],
+  ["Optical illusion test — size illusions | Sense6", "اختبار الخداع البصري — خداع الحجم | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "هذا ليس اختبارًا طبيًا ولا اختبار ذكاء. الانخداع جزء طبيعي من الرؤية."
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "يعرض Illusioni رسمين يجعلان الأشكال المتساوية تبدو غير متساوية. يتغيّر حجم أحد الشكلين من صورة إلى أخرى، وتكشف اختياراتك متى يبدوان لك متساويين."
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "النتيجة نسبة مئوية لكل رسم على هذه الشاشة، وليست ترتيبًا مقارنةً بالآخرين."
+  ],
+  ["Visual illusions / about 3 minutes", "خداع بصري / نحو 3 دقائق"],
+  ["Same size.", "الحجم نفسه."],
+  ["Or is it?", "أم لا؟"],
+  ["Try the illusions", "جرّب الخدع"],
+  ["How the test finds your number.", "كيف يجد الاختبار قيمتك."],
+  ["Look for one second", "انظر لثانية واحدة"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "تظهر صورة لثانية واحدة ثم تختفي. اختر الجهة التي بدا فيها الشكل أكبر."
+  ],
+  ["The size keeps changing", "الحجم يتغيّر باستمرار"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "يعتمد الحجم التالي على إجاباتك، فيقترب الاختبار من النقطة التي يبدو فيها الشكلان متساويين لك."
+  ],
+  ["Plain pictures check the task", "صور بسيطة للتحقق من المهمة"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "ست صور بلا خدعة وفيها شكل أكبر بوضوح. إذا أخطأت في عدد كبير منها فلن تظهر نتيجة للخداع."
+  ],
+  ["What informed Illusioni.", "ما استند إليه Illusioni."],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "استُند إلى هذه الدراسات في الرسوم والطريقة، لكنها لا تثبت صلاحية هذه النسخة."
+  ],
+  ["Before you start", "قبل أن تبدأ"],
+  ["Answer with what you see.", "أجب بحسب ما تراه."],
+  [
+    "Choose the shape that looks larger, even when you suspect a trick.",
+    "اختر الشكل الذي يبدو أكبر، حتى إن شككت في وجود خدعة."
+  ],
+  [
+    "Hold or view the screen as usual and look at the middle of the picture.",
+    "أمسك الشاشة أو انظر إليها كالمعتاد وركّز على وسط الصورة."
+  ],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "تُعرض كل صورة لثانية واحدة. إذا لم تكن متأكدًا فاختر الجهة التي تبدو أكبر."
+  ],
+  ["Which centre circle looked larger?", "أي دائرة وسطى بدت أكبر؟"],
+  ["Which bar looked taller?", "أي عمود بدا أطول؟"],
+  ["Left", "اليسار"],
+  ["Right", "اليمين"],
+  ["Yes, that one was larger.", "نعم، كان ذلك هو الأكبر."],
+  [
+    "The other one was larger. Look at the next picture and try again.",
+    "كان الآخر هو الأكبر. انظر إلى الصورة التالية وحاول مجددًا."
+  ],
+  ["Paused", "متوقف مؤقتًا"],
+  [
+    "You left the page. The last picture will be shown again.",
+    "لقد غادرت الصفحة. ستُعرض الصورة الأخيرة مرة أخرى."
+  ],
+  ["Continue", "متابعة"],
+  ["This run was inconclusive.", "لم تكن هذه الجولة حاسمة."],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "أخطأت في عدد كبير من الصور البسيطة، لذلك لن تكون أرقام الخداع موثوقة. حاول مجددًا عندما تستطيع التركيز."
+  ],
+  ["These drawings barely fooled you.", "بالكاد خدعتك هذه الرسوم."],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "بدا الشكلان قريبين من حجمهما الحقيقي حتى مع ما يحيط بهما."
+  ],
+  [
+    "You saw a {level} size difference that was not there.",
+    "رأيت فرقًا في الحجم قدره {level} لم يكن موجودًا."
+  ],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "هذا هو الأقوى من بين التأثيرين. الانخداع شائع: فالبصر يحكم على الشكل مع ما يحيط به."
+  ],
+  [
+    "The other circle had to be {level} larger before both looked equal.",
+    "كان يجب أن تكون الدائرة الأخرى أكبر بنسبة {level} حتى تبدو الدائرتان متساويتين."
+  ],
+  [
+    "The nearer bar had to be {level} taller before both looked equal.",
+    "كان يجب أن يكون العمود الأقرب أطول بنسبة {level} حتى يبدو العمودان متساويين."
+  ],
+  ["90% model range {lower} to {upper}", "نطاق النموذج 90%: من {lower} إلى {upper}"],
+  ["These two centre circles are exactly the same size.", "هاتان الدائرتان في الوسط متساويتان تمامًا."],
+  ["These two bars are exactly the same height.", "هذان العمودان متساويان تمامًا في الارتفاع."],
+  ["Remove the surroundings", "أزِل ما يحيط بهما"],
+  ["Show the surroundings", "أظهر ما يحيط بهما"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "كل رقم ناتج عن جولة قصيرة بهذه الرسوم على هذه الشاشة. الرسوم الأخرى تعطي أرقامًا أخرى، فلا تقارنه بأرقام من مصادر أخرى."
+  ],
+  ["Plain pictures answered correctly: {correct} of {total}.", "الصور البسيطة الصحيحة: {correct} من {total}."],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "بدت لي دائرتان متساويتان مختلفتين بنسبة {rings} وعمودان متساويان بنسبة {corridor}. إلى أي حد تخدعك هذه الرسوم؟"
   ]
 ]

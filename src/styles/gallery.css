@@ -532,6 +532,29 @@
   inset-inline-end: 0;
 }
 
+.mini-illusion {
+  align-items: center;
+  display: flex;
+  gap: 5.5rem;
+}
+
+.mini-illusion i {
+  background: var(--card-accent);
+  block-size: 2.4rem;
+  border-radius: 50%;
+  inline-size: 2.4rem;
+}
+
+.mini-illusion i:first-child {
+  outline: 0.6rem dotted color-mix(in srgb, var(--text) 45%, transparent);
+  outline-offset: 0.35rem;
+}
+
+.mini-illusion i:last-child {
+  outline: 1.9rem dotted color-mix(in srgb, var(--text) 45%, transparent);
+  outline-offset: 0.7rem;
+}
+
 .exam-card__body {
   display: flex;
   flex-direction: column;

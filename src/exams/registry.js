@@ -135,6 +135,29 @@ export const EXAMS = Object.freeze([
     },
     load: () => import('./acutezza.js'),
   }),
+  exam({
+    id: 'illusioni',
+    name: 'Illusioni',
+    discoveryName: 'Illusioni — Size Illusion Lab',
+    tagline: 'How much do pictures fool you?',
+    blurb:
+      'Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.',
+    accent: '#ff7a45',
+    durationMinutes: 3,
+    glyph: 'I',
+    category: 'Visual illusions',
+    facts: ['Circles among circles', 'Bars in a corridor', 'See the trick removed'],
+    pageTitle: 'Optical illusion test — size illusions | Sense6',
+    limit: 'This is not a medical or intelligence test. Being fooled is a normal part of seeing.',
+    discovery: {
+      paragraphs: [
+        'Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.',
+        'The result is a percentage for each drawing on this screen. It is not a ranking against other people.',
+      ],
+      related: ['tetracromia', 'riflessi'],
+    },
+    load: () => import('./illusioni.js'),
+  }),
 ]);
 
 /** @type {ReadonlyMap<string, RegisteredExam>} */

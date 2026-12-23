@@ -59,8 +59,8 @@
   ["Explore how you", "Explore how you"],
   ["see, hear and react.", "see, hear and react."],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result."
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result."
   ],
   [
     "Colour discrimination experiment — Tetracromia | Sense6",
@@ -398,5 +398,128 @@
   [
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis."
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — Size Illusion Lab"],
+  ["How much do pictures fool you?", "How much do pictures fool you?"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed."
+  ],
+  ["Visual illusions", "Visual illusions"],
+  ["Circles among circles", "Circles among circles"],
+  ["Bars in a corridor", "Bars in a corridor"],
+  ["See the trick removed", "See the trick removed"],
+  ["Optical illusion test — size illusions | Sense6", "Optical illusion test — size illusions | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing."
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you."
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people."
+  ],
+  ["Visual illusions / about 3 minutes", "Visual illusions / about 3 minutes"],
+  ["Same size.", "Same size."],
+  ["Or is it?", "Or is it?"],
+  ["Try the illusions", "Try the illusions"],
+  ["How the test finds your number.", "How the test finds your number."],
+  ["Look for one second", "Look for one second"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger."
+  ],
+  ["The size keeps changing", "The size keeps changing"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you."
+  ],
+  ["Plain pictures check the task", "Plain pictures check the task"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result."
+  ],
+  ["What informed Illusioni.", "What informed Illusioni."],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "These studies inform the drawings and the method. They do not validate this version."
+  ],
+  ["Before you start", "Before you start"],
+  ["Answer with what you see.", "Answer with what you see."],
+  [
+    "Choose the shape that looks larger, even when you suspect a trick.",
+    "Choose the shape that looks larger, even when you suspect a trick."
+  ],
+  [
+    "Hold or view the screen as usual and look at the middle of the picture.",
+    "Hold or view the screen as usual and look at the middle of the picture."
+  ],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger."
+  ],
+  ["Which centre circle looked larger?", "Which centre circle looked larger?"],
+  ["Which bar looked taller?", "Which bar looked taller?"],
+  ["Left", "Left"],
+  ["Right", "Right"],
+  ["Yes, that one was larger.", "Yes, that one was larger."],
+  [
+    "The other one was larger. Look at the next picture and try again.",
+    "The other one was larger. Look at the next picture and try again."
+  ],
+  ["Paused", "Paused"],
+  [
+    "You left the page. The last picture will be shown again.",
+    "You left the page. The last picture will be shown again."
+  ],
+  ["Continue", "Continue"],
+  ["This run was inconclusive.", "This run was inconclusive."],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate."
+  ],
+  ["These drawings barely fooled you.", "These drawings barely fooled you."],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "Both shapes looked close to their real size, even with the surroundings."
+  ],
+  [
+    "You saw a {level} size difference that was not there.",
+    "You saw a {level} size difference that was not there."
+  ],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings."
+  ],
+  [
+    "The other circle had to be {level} larger before both looked equal.",
+    "The other circle had to be {level} larger before both looked equal."
+  ],
+  [
+    "The nearer bar had to be {level} taller before both looked equal.",
+    "The nearer bar had to be {level} taller before both looked equal."
+  ],
+  ["90% model range {lower} to {upper}", "90% model range {lower} to {upper}"],
+  [
+    "These two centre circles are exactly the same size.",
+    "These two centre circles are exactly the same size."
+  ],
+  ["These two bars are exactly the same height.", "These two bars are exactly the same height."],
+  ["Remove the surroundings", "Remove the surroundings"],
+  ["Show the surroundings", "Show the surroundings"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere."
+  ],
+  [
+    "Plain pictures answered correctly: {correct} of {total}.",
+    "Plain pictures answered correctly: {correct} of {total}."
+  ],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?"
   ]
 ]

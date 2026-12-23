@@ -45,7 +45,7 @@ export function uditoIntroMarkup(previous, message, locale = 'en') {
           <p class="au-lede">Udito checks headphone-like presentation, maps an upper audibility boundary, and estimates pitch discrimination at two frequencies. Every result belongs to this device, volume, room, and run.</p>
           <div class="ui-cluster au-hero__actions">
             <button class="ui-button ui-button--lg" type="button" data-action="au-setup">Prepare the sound lab <span aria-hidden="true">→</span></button>
-            <button class="ui-link ui-link--cta" type="button" data-action="au-method">${message('action.seeMethod')}</button>
+            <a class="ui-link ui-link--cta" href="#au-method">${message('action.seeMethod')}</a>
           </div>
           <p class="hero__limit"><span aria-hidden="true">◇</span> No dB HL, hearing age, diagnosis, or population score.</p>
           ${previous ? `<p class="previous-score">Last run on this browser: <strong>${previous.setupQuality}</strong></p>` : ''}

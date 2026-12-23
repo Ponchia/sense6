@@ -1,6 +1,6 @@
 {
   "locale": "de",
-  "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
+  "sourceHash": "67488ca4e3972861b8d1c51c37d6ebdc9666f14d1e6e37345126e50fa9b23a84",
   "reviewedDate": "2026-12-11",
   "review": {
     "reviewer": "AI-assisted translation and source-consistency review (no native-language human or clinical certification)",
@@ -405,7 +405,7 @@
     "By": "Von",
     "Display contribution": "Anteil der Anzeige",
     "Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.": "Jedes Experiment erklärt seinen Aufbau und speichert die Ergebnisse in deinem Browser. Wähle einen kurzen Umfang, um die Aufgabe kennenzulernen. Wenn du das Ergebnis verstehen möchtest, kehre zu einem Leitfaden zurück.",
-    "Explore all five experiments →": "Alle fünf Experimente erkunden →",
+    "Explore all six experiments →": "Alle sechs Experimente erkunden →",
     "Explore experiments": "Experimente erkunden",
     "Fictional response": "Fiktive Reaktion",
     "Hypothetical display delay": "Angenommene Anzeigeverzögerung",

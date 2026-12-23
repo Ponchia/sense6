@@ -11,6 +11,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Illusioni, a three-minute lab that measures how strongly two size illusions
+  change what you see, then removes the trick. It reports a percentage and model
+  range for each drawing, keeps results in the private journal, and is available
+  in all 12 languages. Migration `0004` adds its name to the daily counters and
+  must be applied before this release.
 - An English display-colour guide connecting encoded values, reported gamut,
   physical display behaviour and repeat conditions to the existing colour
   explorer and labs. It includes a printable checklist and primary sources.
@@ -62,7 +67,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
-- On phones, the gallery lists each test in one short row, so all five can be
+- On phones, the gallery lists each test in one short row, so all of them can be
   compared without scrolling past full-height cards. The English gallery links to
   the "Do these greys match?" demonstration.
 - Every result page links to the private journal after a saved run.

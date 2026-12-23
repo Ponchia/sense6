@@ -88,6 +88,7 @@ function contentDateKey(path) {
   if (route === 'research') return 'researchIndex';
   if (route === 'results-and-repeatability') return 'resultsRepeatability';
   if (route === 'display-colour-guide') return 'displayColourGuide';
+  if (route === 'learn') return 'learnIndexLocalized';
   if (LEARN_ROUTES.includes(route)) return 'learn';
   return EXAM_IDS.includes(route) ? `exams.${route}` : null;
 }

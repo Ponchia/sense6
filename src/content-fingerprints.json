@@ -1,18 +1,18 @@
 {
   "/": {
     "key": "site",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "343cf2c2d7652a72c4e61f0789b205f3"
   },
   "/ar/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "957138a920ef7896196f23c028dd4e3e"
+    "date": "2026-12-23",
+    "hash": "946c215a0407f015ea966747082d198a"
   },
   "/ar/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "672cf5a653e7f8278171d372467d7c63"
+    "date": "2026-12-23",
+    "hash": "bc04a69b56c823ebb5fa32aec8156749"
   },
   "/ar/acutezza/": {
     "key": "exams.acutezza",
@@ -34,10 +34,15 @@
     "date": "2026-10-11",
     "hash": "f40640e8bd452c0ba3ec0dd4d24c51d4"
   },
+  "/ar/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "a9ee5d57a61d94a9acb522794026c109"
+  },
   "/ar/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "8c6c0d5b942c17f09c19f7210da49bbe"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "b5217bd4a007cfb630eec3d418bc59d1"
   },
   "/ar/reaction-time-guide/": {
     "key": "learn",
@@ -71,13 +76,13 @@
   },
   "/de/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "3d83967b86774bbc38c5b53e4c34652d"
+    "date": "2026-12-23",
+    "hash": "bdfa1056e10a7a29b4d35e57a53a25a0"
   },
   "/de/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "856ccc03c8f89ce228507d7313e229b7"
+    "date": "2026-12-23",
+    "hash": "1d89eaf875f46593cc305f218d924c4b"
   },
   "/de/acutezza/": {
     "key": "exams.acutezza",
@@ -99,10 +104,15 @@
     "date": "2026-12-11",
     "hash": "c3d9362de8d45ec1bb35cc6b703360e4"
   },
+  "/de/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "3c34f2f5ea3d60e1c9180ccbacae613a"
+  },
   "/de/learn/": {
-    "key": "learn",
-    "date": "2026-12-11",
-    "hash": "da9ebf4e1133f2fb360a5a06f26f14ad"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "90300695d7f10a1a13fc5b53d2af019c"
   },
   "/de/reaction-time-guide/": {
     "key": "learn",
@@ -142,12 +152,12 @@
   "/en/": {
     "key": "galleryEn",
     "date": "2026-12-23",
-    "hash": "ae2f2f1aa4907075395cecc0c7011dec"
+    "hash": "807b8a21818e4ac9967d3ca121cb148d"
   },
   "/en/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "4864f5e63a9ad63c931a8d6870cd183e"
+    "date": "2026-12-23",
+    "hash": "f46857992910917795bda2aaa7757caa"
   },
   "/en/acutezza/": {
     "key": "exams.acutezza",
@@ -184,10 +194,15 @@
     "date": "2026-12-11",
     "hash": "c6a9fdfd79741adb9aae8bef7ff7926e"
   },
+  "/en/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "353e2dc6e1413dcd10aa94e50a4a3ac8"
+  },
   "/en/learn/": {
     "key": "learnIndexEn",
-    "date": "2026-12-11",
-    "hash": "ecedd7d2239a5220082013078e9b4701"
+    "date": "2026-12-23",
+    "hash": "96ce60f4abf0fe4bf441753b2f5fb68d"
   },
   "/en/reaction-time-guide/": {
     "key": "learn",
@@ -197,12 +212,12 @@
   "/en/research/": {
     "key": "researchIndex",
     "date": "2026-12-23",
-    "hash": "e23ded5099b6c4a8106db242d3d572e4"
+    "hash": "22983bea834a9bf13e2f1910eab7d543"
   },
   "/en/results-and-repeatability/": {
     "key": "resultsRepeatability",
-    "date": "2026-12-11",
-    "hash": "4bf9c98b2df395c0a1efca6c5cab9eb4"
+    "date": "2026-12-23",
+    "hash": "bd4dceda0ef12acb12a7c56ad9bec512"
   },
   "/en/riflessi/": {
     "key": "exams.riflessi",
@@ -231,13 +246,13 @@
   },
   "/es/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "a802df7e4819359f4660aef7a453813a"
+    "date": "2026-12-23",
+    "hash": "a9a4c5f19f4acc9f149b44b184cb4962"
   },
   "/es/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "c5f6a23cd78529926170f0148d9811bb"
+    "date": "2026-12-23",
+    "hash": "e1acaf8417bd8963933735efa9d156ec"
   },
   "/es/acutezza/": {
     "key": "exams.acutezza",
@@ -259,10 +274,15 @@
     "date": "2026-10-11",
     "hash": "3a6b4a8e61965c1fb2fd9869efcd4f95"
   },
+  "/es/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "e20f4f0a0f26aaf1c35713af79a1ac09"
+  },
   "/es/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "ab5be59d4fc943781c618c9d7b61f73d"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "28d8e27a68fceb242743c2fd11481070"
   },
   "/es/reaction-time-guide/": {
     "key": "learn",
@@ -296,13 +316,13 @@
   },
   "/fr/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "8d65f987721e86505ecd2ec4fa48599a"
+    "date": "2026-12-23",
+    "hash": "20afc2e4a4bbbd8f9542a82fda47d6e4"
   },
   "/fr/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "c24bbe116b501b57210ebb715e6cf35e"
+    "date": "2026-12-23",
+    "hash": "56dc98f248a9e7530977448d90d7057d"
   },
   "/fr/acutezza/": {
     "key": "exams.acutezza",
@@ -324,10 +344,15 @@
     "date": "2026-10-11",
     "hash": "7b41ffbd7842601a72056c875db3d001"
   },
+  "/fr/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "e402c6eabbca8235642ae335247180d1"
+  },
   "/fr/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "70d10c0478888f3b04f5667a6543672c"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "07bb9ab1e736c93c20c106c06f17fa3a"
   },
   "/fr/reaction-time-guide/": {
     "key": "learn",
@@ -361,13 +386,13 @@
   },
   "/hi/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "9258850977838f019092b1f13d00749f"
+    "date": "2026-12-23",
+    "hash": "45e0f3f6869c54ba84878117f179d4ad"
   },
   "/hi/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "54c47a3458c409e66c720265d34fdc72"
+    "date": "2026-12-23",
+    "hash": "986c0d9bb3a4bfa005c9aa6b4b056e29"
   },
   "/hi/acutezza/": {
     "key": "exams.acutezza",
@@ -389,10 +414,15 @@
     "date": "2026-10-11",
     "hash": "d7d96dc5bf0217f3f9734e53a8a71b5a"
   },
+  "/hi/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "4448f698b0bbb72fa590446431669618"
+  },
   "/hi/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "2b73e15047b94a37e76c74bd809bbd63"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "0ace1ab82a0c0e20d11def041496b16b"
   },
   "/hi/reaction-time-guide/": {
     "key": "learn",
@@ -426,13 +456,13 @@
   },
   "/it/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "8f81d355038a353a0e8fbc49c3c2a276"
+    "date": "2026-12-23",
+    "hash": "c2e6336acf2089d829af976dd56663ac"
   },
   "/it/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "5d444717bcae4c74ecafc83cb7a5e4a0"
+    "date": "2026-12-23",
+    "hash": "92553510c88ae5deabab11007595588c"
   },
   "/it/acutezza/": {
     "key": "exams.acutezza",
@@ -454,10 +484,15 @@
     "date": "2026-10-11",
     "hash": "66247777d80366eb1ca1c99badeee215"
   },
+  "/it/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "90310c9d602a14ea0b8501924657cf74"
+  },
   "/it/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "85e2f53b4ffa6fe97841bf11f4140e56"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "31e98881eb117c2cfa1955d1686f750b"
   },
   "/it/reaction-time-guide/": {
     "key": "learn",
@@ -491,13 +526,13 @@
   },
   "/ja/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "829fa5f670ac6f539ec5564b53bea288"
+    "date": "2026-12-23",
+    "hash": "02d00fdb324473e637e587628c0552ba"
   },
   "/ja/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "7d7ea74a370e1709181e6890a7d03314"
+    "date": "2026-12-23",
+    "hash": "5b89768130e2d0f17a7647a9a0d185fd"
   },
   "/ja/acutezza/": {
     "key": "exams.acutezza",
@@ -519,10 +554,15 @@
     "date": "2026-12-11",
     "hash": "9c36d1c14ed261f22ad01672d82d4372"
   },
+  "/ja/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "8e1f1e550022bc438e99b16c5e9674ec"
+  },
   "/ja/learn/": {
-    "key": "learn",
-    "date": "2026-12-11",
-    "hash": "822624a8111d28ef6f4c667985df0e0d"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "1520a1164354a72b5a089a7bb5a0b47a"
   },
   "/ja/reaction-time-guide/": {
     "key": "learn",
@@ -556,13 +596,13 @@
   },
   "/ko/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "ba553064eecf8d53b24425cf0bdf10d7"
+    "date": "2026-12-23",
+    "hash": "86b10cff6c4786bcad73ff3804d83757"
   },
   "/ko/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "5843b81895cd6c8558a16d4cfb6b22ba"
+    "date": "2026-12-23",
+    "hash": "ad031d0cdd737af057321dbb224fe488"
   },
   "/ko/acutezza/": {
     "key": "exams.acutezza",
@@ -584,10 +624,15 @@
     "date": "2026-10-11",
     "hash": "8d6ea1b4ac2af7672c86bfb6275f2096"
   },
+  "/ko/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "9c8f763566f5b67a54db1bb5c09ba313"
+  },
   "/ko/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "8ff13c635a6cc14528a2d30376c363b7"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "23609853f2af26fe4f0b7f1656de6d3c"
   },
   "/ko/reaction-time-guide/": {
     "key": "learn",
@@ -621,13 +666,13 @@
   },
   "/pt-br/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "c3a2d107dcebb6d537896dfd4752e916"
+    "date": "2026-12-23",
+    "hash": "1dcb42035ac1ab905468a4dbfe5afe85"
   },
   "/pt-br/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "d896176e9d85472e02cfcc762dd8981d"
+    "date": "2026-12-23",
+    "hash": "6582ed35c8af520261d01d4920e34dd6"
   },
   "/pt-br/acutezza/": {
     "key": "exams.acutezza",
@@ -649,10 +694,15 @@
     "date": "2026-10-11",
     "hash": "60a0c0838161a742543e6901302f6682"
   },
+  "/pt-br/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "019d1a2998f7a8c3c9995bbc310c6efc"
+  },
   "/pt-br/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "bda28e1fd552e5be7e2f0793f86cb705"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "e1146d162c6b1b5b1f237a60328ed210"
   },
   "/pt-br/reaction-time-guide/": {
     "key": "learn",
@@ -686,13 +736,13 @@
   },
   "/pt/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "a3786c10a86d1e3d1f998bbeea610cd5"
+    "date": "2026-12-23",
+    "hash": "c81e58f9233b8e25ac228f0f5d2c0f0a"
   },
   "/pt/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "1d5ba8526822951cd24c418e17f96c90"
+    "date": "2026-12-23",
+    "hash": "e8c927456cadd9f76d9efa5d8b2cd9c5"
   },
   "/pt/acutezza/": {
     "key": "exams.acutezza",
@@ -714,10 +764,15 @@
     "date": "2026-10-11",
     "hash": "7821290482631b4d943a1cd233e295ef"
   },
+  "/pt/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "74e41ee7b1ee6fed4ab119d8bbe55aeb"
+  },
   "/pt/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "24b611af5e0c7009fe2de7bc50bb18ce"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "0b4d7ccf7f9303ec97a20ee559f4fe77"
   },
   "/pt/reaction-time-guide/": {
     "key": "learn",
@@ -751,13 +806,13 @@
   },
   "/zh-hans/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "465e6632e4c57187bbe0bcea655c69f3"
+    "date": "2026-12-23",
+    "hash": "f7e2b75ca55c7d053380a190fa94f367"
   },
   "/zh-hans/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "181b731a79777f4fff6d6e3513456b1f"
+    "date": "2026-12-23",
+    "hash": "3d69817c86efddaa7d4dd43a76e7d632"
   },
   "/zh-hans/acutezza/": {
     "key": "exams.acutezza",
@@ -779,10 +834,15 @@
     "date": "2026-12-11",
     "hash": "1bf4cf94987a75e2871c08a54e0da657"
   },
+  "/zh-hans/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "4d72fac763ca114975d091f2a3c51a2c"
+  },
   "/zh-hans/learn/": {
-    "key": "learn",
-    "date": "2026-12-11",
-    "hash": "6b1b1a9dbcb7db65a3b021c919122b6a"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "0f7389c7769d5aaa075a907a850c7c62"
   },
   "/zh-hans/reaction-time-guide/": {
     "key": "learn",

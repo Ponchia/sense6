@@ -1,6 +1,6 @@
 {
   "locale": "es",
-  "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
+  "sourceHash": "67488ca4e3972861b8d1c51c37d6ebdc9666f14d1e6e37345126e50fa9b23a84",
   "reviewedDate": "2026-10-11",
   "review": {
     "reviewer": "OpenAI GPT-6 — AI-assisted editorial and terminology review (not a native human review)",
@@ -405,7 +405,7 @@
     "By": "Por",
     "Display contribution": "Contribución de la pantalla",
     "Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.": "Cada experimento explica cómo prepararse y guarda los resultados en el navegador. Elige la versión breve para probar la tarea y vuelve a la guía si quieres entender mejor el resultado.",
-    "Explore all five experiments →": "Explora los cinco experimentos →",
+    "Explore all six experiments →": "Explora los seis experimentos →",
     "Explore experiments": "Explorar los experimentos",
     "Fictional response": "Respuesta hipotética",
     "Hypothetical display delay": "Retardo hipotético de pantalla",

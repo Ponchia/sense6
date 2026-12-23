@@ -284,6 +284,7 @@ function scopeLabel(entry, copy) {
     riflessi: ['signal', 'signal-choice', 'complete'],
     udito: ['focused', 'standard'],
     acutezza: ['focused', 'standard'],
+    illusioni: ['complete'],
   };
   if (entry.protocol.profileId === 'legacy-exploratory') return copy.scopeLegacy;
   return profiles[entry.examId]?.includes(entry.protocol.profileId)

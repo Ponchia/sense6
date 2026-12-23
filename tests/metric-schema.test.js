@@ -62,6 +62,20 @@ test('the forward metric migrations retain rows, the primary-key index, and all 
       database.prepare("SELECT count(*) AS total FROM daily_metrics WHERE test = 'acutezza'").get().total,
       4,
     );
+
+    const before = plainRows(
+      database.prepare('SELECT * FROM daily_metrics ORDER BY day, test, metric').all(),
+    );
+    assert.throws(() => insert.run('2026-12-23', 'illusioni', 'test_viewed', 1), /constraint/i);
+    applyMigration(database, '0004_add_illusioni_metrics.sql');
+    assert.deepEqual(
+      plainRows(database.prepare('SELECT * FROM daily_metrics ORDER BY day, test, metric').all()),
+      before,
+      'existing daily counts must survive the new experiment name',
+    );
+    database
+      .prepare('INSERT INTO daily_metrics (day, test, metric, count) VALUES (?, ?, ?, ?)')
+      .run('2026-12-23', 'illusioni', 'test_viewed', 1);
   } finally {
     database.close();
   }

@@ -210,6 +210,26 @@ export const EXAM_SOURCES = Object.freeze({
       'https://www.merckmanuals.com/home/eye-disorders/symptoms-of-eye-disorders/eye-pain',
     ),
   ]),
+  illusioni: sources([
+    source(
+      'mazuz-btpi',
+      'method',
+      'Mazuz, Kessler, and Ganel (2023): an online battery of size illusions',
+      'https://doi.org/10.1167/jov.23.10.2',
+    ),
+    source(
+      'bressan-kramer-ebbinghaus',
+      'boundary',
+      'Bressan and Kramer (2021): untimed visual illusions are confounded',
+      'https://doi.org/10.1177/0956797621994268',
+    ),
+    source(
+      'king-smith-quest',
+      'method',
+      'King-Smith et al. (1994): efficient threshold estimation',
+      'https://doi.org/10.1016/0042-6989(94)90039-6',
+    ),
+  ]),
 });
 
 /** @param {ExamId} examId */

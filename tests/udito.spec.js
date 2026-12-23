@@ -282,7 +282,7 @@ test('Udito shows a settled upper boundary as a lower bound with its run evidenc
         feedbackMs: 2,
         audio: { toneMs: 8, gapMs: 4, rampMs: 1, referenceMs: 18 },
         headphones: { practiceTrials: 1, scoredTrials: 1, passCorrect: 1 },
-        range: { startHz: 18000, trials: 2, controlAt: [0] },
+        range: { startHz: 18000, trials: 16, controlAt: [0] },
       },
     },
   );
@@ -299,15 +299,14 @@ test('Udito shows a settled upper boundary as a lower bound with its run evidenc
   await page.locator('[data-action="au-next-stage"]').click();
   await expect(page.locator('.au-brief__copy .ui-eyebrow')).toContainText('02 of 02');
   await page.locator('[data-action="au-begin-stage"]').click();
-  await answerCurrentSoundTrial(page);
-  await answerCurrentSoundTrial(page);
-  await answerCurrentSoundTrial(page);
+  // Sixteen measured sounds and one control.
+  for (let sound = 0; sound < 17; sound += 1) await answerCurrentSoundTrial(page);
   await page.locator('[data-volume-consistent="true"]').click();
 
   const boundary = page.getByRole('article', { name: /Upper run boundary/i });
   await expect(boundary.locator('> strong')).toHaveText(/^≥ 1\d,\d00 Hz$/);
   await expect(boundary.locator('> small')).toContainText(
-    /90% model range [\d,]+–18,000 Hz · 2 of 2 correct/,
+    /90% model range [\d,]+–18,000 Hz · 16 of 16 correct/,
   );
   await expect(boundary).toContainText(/own limit may be higher/i);
   await expect(page.locator('.au-results__stamp')).toContainText('Upper run boundary');
@@ -774,7 +773,7 @@ for (const responsiveCase of [
     await expectUditoGeometry(page, `${label} results`);
     await expect(page.locator('.au-metric')).toHaveCount(responsiveCase.scope === 'focused' ? 2 : 4);
     await expect(page.locator('.au-metric > strong')).toHaveCount(responsiveCase.scope === 'focused' ? 2 : 4);
-    await expect(page.locator('.au-metric > small')).toContainText(['trials']);
+    await expect(page.locator('.au-metric > small')).toContainText(['correct']);
     const metricEvidence = await page.locator('.au-metric').evaluateAll((cards) =>
       cards.map((card) => ({
         copy: card.querySelector(':scope > p')?.textContent?.trim() ?? '',

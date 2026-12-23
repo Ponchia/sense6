@@ -60,6 +60,7 @@ const DISCOVERY_NAMES = Object.freeze({
   riflessi: 'Riflessi — Reaction Time Lab',
   udito: 'Udito — Hearing Range & Pitch Lab',
   acutezza: 'Acutezza — Visual Sharpness Lab',
+  illusioni: 'Illusioni — Size Illusion Lab',
 });
 const expectedPaths = [
   '/',

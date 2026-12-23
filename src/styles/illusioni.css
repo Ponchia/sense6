@@ -1,0 +1,207 @@
+/* Illusioni — size illusions */
+
+.il-hero {
+  align-items: center;
+  display: grid;
+  gap: var(--s6-space-layout);
+  grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+  padding-block: clamp(1rem, 4svh, 4rem);
+}
+
+.il-hero__copy h1 {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 6.4vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  margin: 1rem 0 1.25rem;
+  text-wrap: balance;
+}
+
+.il-hero__copy h1 em {
+  color: var(--accent-text);
+  display: block;
+  font-style: normal;
+}
+
+.il-lede {
+  color: var(--text-soft);
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  line-height: 1.5;
+  max-inline-size: 34rem;
+}
+
+.il-hero__actions {
+  margin-block: 1.4rem 1.2rem;
+}
+
+/* The drawings use the theme's text colour, so contrast holds in both themes. */
+.il-picture {
+  block-size: auto;
+  display: block;
+  inline-size: 100%;
+}
+
+.il-shape {
+  fill: var(--accent);
+}
+
+.il-context {
+  fill: color-mix(in srgb, var(--text) 52%, var(--panel));
+}
+
+.il-wall {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 52%, var(--panel));
+  stroke-width: 2.5;
+}
+
+.il-run__eyebrow {
+  margin: 0;
+}
+
+.il-stage {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  max-inline-size: 46rem;
+  padding-block: clamp(0.5rem, 2svh, 2rem);
+  text-align: center;
+}
+
+.il-stage__picture {
+  align-items: center;
+  aspect-ratio: 2;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  inline-size: min(100%, 88svh);
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.il-fixation {
+  background: var(--text);
+  block-size: 0.5rem;
+  border-radius: 50%;
+  inline-size: 0.5rem;
+}
+
+.il-question {
+  font-family: var(--sans);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.25;
+  margin: 0;
+  outline: none;
+}
+
+.il-feedback {
+  margin: 0;
+  min-block-size: 1.5em;
+}
+
+/* "Left" always sits on the left, also in right-to-left languages. */
+.il-answers {
+  direction: ltr;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+  inline-size: 100%;
+}
+
+.il-answers .ui-button {
+  justify-content: center;
+  min-block-size: 4rem;
+}
+
+.il-results__head h1 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-block: 0.75rem 1rem;
+  max-inline-size: 22ch;
+  text-wrap: balance;
+}
+
+.il-results__head > p:last-child {
+  color: var(--text-soft);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  max-inline-size: 44rem;
+}
+
+.il-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 2rem;
+}
+
+.il-card {
+  align-content: start;
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+
+.il-card h2,
+.il-card p,
+.il-card figure {
+  margin: 0;
+}
+
+.il-card h2 {
+  font-size: 1.25rem;
+}
+
+.il-card .il-card__value {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.il-card__range {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+}
+
+.il-card figcaption {
+  font-weight: 600;
+  margin-block-start: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .il-hero,
+  .il-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .il-hero__picture {
+    display: none;
+  }
+}
+
+/* A phone held sideways has room beside the picture, not under it. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .il-stage {
+    align-items: center;
+    column-gap: 1.25rem;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    max-inline-size: none;
+    row-gap: 0.25rem;
+  }
+
+  .il-stage__picture {
+    grid-row: 1 / span 3;
+    inline-size: min(100%, 100svh);
+  }
+
+  .il-run .lab-topbar {
+    min-block-size: 0;
+    padding-block: 0.35rem;
+  }
+}

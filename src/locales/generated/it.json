@@ -65,8 +65,8 @@
   ["Explore how you", "Esplora come"],
   ["see, hear and react.", "vedi, senti e reagisci."],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "Prova cinque esperimenti gratuiti su colori, udito, dettagli visivi e tempi di reazione. Il dispositivo e la configurazione influenzano ogni risultato."
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "Prova sei esperimenti gratuiti su colori, udito, dettagli visivi, illusioni e tempi di reazione. Il dispositivo e la configurazione influenzano ogni risultato."
   ],
   [
     "Colour discrimination experiment — Tetracromia | Sense6",
@@ -422,5 +422,128 @@
   [
     "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
     "Test Sense6 dell’apertura colorata: questa prova non è conclusiva ({correct}/{total} controlli facili). Non è una diagnosi."
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — Laboratorio delle illusioni di grandezza"],
+  ["How much do pictures fool you?", "Quanto ti ingannano le immagini?"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "Due forme uguali possono sembrare di grandezza diversa. Scopri quanto è forte l’effetto per te, poi togli il trucco."
+  ],
+  ["Visual illusions", "Illusioni visive"],
+  ["Circles among circles", "Cerchi tra cerchi"],
+  ["Bars in a corridor", "Barre in un corridoio"],
+  ["See the trick removed", "Il trucco svelato"],
+  ["Optical illusion test — size illusions | Sense6", "Test delle illusioni ottiche — grandezza | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "Non è un test medico né di intelligenza. Farsi ingannare è una parte normale del vedere."
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni mostra due disegni che fanno sembrare diverse forme uguali. Una forma cambia grandezza da un’immagine all’altra e le tue scelte rivelano quando le due ti sembrano uguali."
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "Il risultato è una percentuale per ciascun disegno su questo schermo. Non è una classifica rispetto ad altre persone."
+  ],
+  ["Visual illusions / about 3 minutes", "Illusioni visive / circa 3 minuti"],
+  ["Same size.", "Stessa grandezza."],
+  ["Or is it?", "O forse no?"],
+  ["Try the illusions", "Prova le illusioni"],
+  ["How the test finds your number.", "Come il test trova il tuo valore."],
+  ["Look for one second", "Guarda per un secondo"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "Un’immagine appare per un secondo e scompare. Scegli il lato in cui la forma sembrava più grande."
+  ],
+  ["The size keeps changing", "La grandezza cambia ogni volta"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "La grandezza successiva dipende dalle tue risposte, così il test si avvicina al punto in cui le due forme ti sembrano uguali."
+  ],
+  ["Plain pictures check the task", "Le immagini semplici controllano il compito"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "Sei immagini non hanno trucchi e una forma è chiaramente più grande. Se ne sbagli troppe, non ricevi un risultato sulle illusioni."
+  ],
+  ["What informed Illusioni.", "Su cosa si basa Illusioni."],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "Questi studi hanno ispirato i disegni e il metodo. Non convalidano questa versione."
+  ],
+  ["Before you start", "Prima di iniziare"],
+  ["Answer with what you see.", "Rispondi con ciò che vedi."],
+  [
+    "Choose the shape that looks larger, even when you suspect a trick.",
+    "Scegli la forma che sembra più grande, anche se sospetti un trucco."
+  ],
+  [
+    "Hold or view the screen as usual and look at the middle of the picture.",
+    "Tieni o guarda lo schermo come al solito e fissa il centro dell’immagine."
+  ],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "Ogni immagine resta visibile per un secondo. Se hai dubbi, scegli il lato che ti sembra più grande."
+  ],
+  ["Which centre circle looked larger?", "Quale cerchio centrale sembrava più grande?"],
+  ["Which bar looked taller?", "Quale barra sembrava più alta?"],
+  ["Left", "Sinistra"],
+  ["Right", "Destra"],
+  ["Yes, that one was larger.", "Sì, quella era più grande."],
+  [
+    "The other one was larger. Look at the next picture and try again.",
+    "L’altra era più grande. Guarda la prossima immagine e riprova."
+  ],
+  ["Paused", "In pausa"],
+  [
+    "You left the page. The last picture will be shown again.",
+    "Hai lasciato la pagina. L’ultima immagine verrà mostrata di nuovo."
+  ],
+  ["Continue", "Continua"],
+  ["This run was inconclusive.", "Questa prova non è conclusiva."],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "Hai sbagliato troppe immagini semplici, quindi i valori sulle illusioni non sarebbero affidabili. Riprova quando puoi concentrarti."
+  ],
+  ["These drawings barely fooled you.", "Questi disegni ti hanno ingannato pochissimo."],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "Le due forme ti sono sembrate vicine alla loro grandezza reale, anche con gli elementi intorno."
+  ],
+  [
+    "You saw a {level} size difference that was not there.",
+    "Hai visto una differenza di grandezza del {level} che non c’era."
+  ],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "È il più forte dei due effetti. Farsi ingannare è comune: la vista giudica una forma insieme a ciò che la circonda."
+  ],
+  [
+    "The other circle had to be {level} larger before both looked equal.",
+    "L’altro cerchio doveva essere più grande del {level} perché i due sembrassero uguali."
+  ],
+  [
+    "The nearer bar had to be {level} taller before both looked equal.",
+    "La barra più vicina doveva essere più alta del {level} perché le due sembrassero uguali."
+  ],
+  ["90% model range {lower} to {upper}", "Intervallo del modello al 90%: da {lower} a {upper}"],
+  [
+    "These two centre circles are exactly the same size.",
+    "Questi due cerchi centrali hanno esattamente la stessa grandezza."
+  ],
+  ["These two bars are exactly the same height.", "Queste due barre hanno esattamente la stessa altezza."],
+  ["Remove the surroundings", "Togli gli elementi intorno"],
+  ["Show the surroundings", "Mostra gli elementi intorno"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "Ogni valore viene da una prova breve con questi disegni su questo schermo. Altri disegni danno altri valori, quindi non confrontarlo con dati presi altrove."
+  ],
+  [
+    "Plain pictures answered correctly: {correct} of {total}.",
+    "Immagini semplici corrette: {correct} su {total}."
+  ],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "Due cerchi uguali mi sono sembrati diversi del {rings} e due barre uguali del {corridor}. Quanto ti ingannano questi disegni?"
   ]
 ]

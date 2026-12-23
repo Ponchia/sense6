@@ -64,4 +64,12 @@ export const ENGLISH_EXPLAINER_COPY = Object.freeze({
       'Physical screen calibration reduces one source of scale error, but it does not calibrate display luminance, optical correction, room lighting, viewing distance throughout the run, or a clinical protocol. Compare only under the same setup and seek an eye-care professional for diagnosis, prescription, or concerns about vision.',
     ]),
   }),
+  illusioni: Object.freeze({
+    eyebrow: 'Optical illusions, measured',
+    heading: 'How strong is an optical illusion for you?',
+    paragraphs: Object.freeze([
+      'Most illusion pages show a picture and tell you what to see. Illusioni measures it. A circle among small circles looks larger than an equal circle among large ones, which is known as the Ebbinghaus or Titchener illusion. A bar at the far end of a corridor looks taller than an equal bar nearby, as in the Ponzo illusion. The test changes one shape until both look equal to you.',
+      'The result is the size difference you saw that was not there, with a range that shows how certain a short run can be. It depends on these drawings and this screen, so it is not a score, a diagnosis or a comparison with other people.',
+    ]),
+  }),
 });

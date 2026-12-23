@@ -67,6 +67,17 @@ export const EXAM_PROTOCOLS = Object.freeze({
     interruptionPolicy: 'pause and require distance/setup recheck',
     replayPolicy: 'fresh trial; repeat runs remain independent',
   }),
+  illusioni: protocol({
+    methodVersion: 'illusioni-v1',
+    profileId: 'complete',
+    configDigest: '2illusion-22trial-3check',
+    stimulusVersion: 'rings-corridor-svg-v1',
+    estimator: 'Bayesian point of subjective equality with 90% model interval',
+    stoppingRule: 'fixed 22 pictures and 3 checks per illusion',
+    responsePolicy: 'one left/right response after a 1,000 ms picture',
+    interruptionPolicy: 'pause and show the current picture again',
+    replayPolicy: 'independent run; never pool or retain only the strongest',
+  }),
 });
 
 /** @type {Readonly<Partial<Record<ExamId, ProtocolProfileOverrides>>>} */

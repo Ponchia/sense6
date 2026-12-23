@@ -1,6 +1,6 @@
 {
   "locale": "hi",
-  "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
+  "sourceHash": "67488ca4e3972861b8d1c51c37d6ebdc9666f14d1e6e37345126e50fa9b23a84",
   "reviewedDate": "2026-10-11",
   "review": {
     "reviewer": "AI-assisted translation and source-consistency review (no native-language human or clinical certification)",
@@ -405,7 +405,7 @@
     "By": "लेखक:",
     "Display contribution": "डिस्प्ले से जुड़ने वाला समय",
     "Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.": "हर प्रयोग में सेटअप समझाया जाता है और नतीजे आपके ब्राउज़र में सहेजे जाते हैं। कार्य का तरीका जानने के लिए छोटा विकल्प चुनें; जब नतीजे का अर्थ समझना चाहें, तो गाइड पर लौटें।",
-    "Explore all five experiments →": "पाँचों प्रयोग देखें →",
+    "Explore all six experiments →": "छहों प्रयोग देखें →",
     "Explore experiments": "प्रयोग देखें",
     "Fictional response": "काल्पनिक प्रतिक्रिया",
     "Hypothetical display delay": "डिस्प्ले का काल्पनिक विलंब",

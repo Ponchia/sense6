@@ -41,8 +41,10 @@ The [protocol source](../src/exams/protocols.js) owns these values:
 
 | Experiment | Method / stimulus version | Production schedule |
 | --- | --- | --- |
-| Screen Colour Lab | `screen-colour-lab-v2` / `oklch-screen-stimuli-v2` | 14 tile choices, 12 dot-field choices, 3 hue-ordering runs |
+| Screen Colour Lab | `screen-colour-lab-v3` / `oklch-screen-stimuli-v2` | 14 tile choices, 12 dot-field choices, 3 hue-ordering runs |
 | Riflessi | `riflessi-v2` / `visual-response-v2` | Signal: 8 practice, 20 measured signals and 2 catches; choice: 8 practice and 32 measured; sustained response: 180 seconds |
+| Udito | `udito-v3` / `web-audio-tones-v2` | 2 practice and 6 headphone trials; 16 range trials and 2 controls; 18 pitch trials at each of 2 frequencies |
+| Illusioni | `illusioni-v1` / `rings-corridor-svg-v1` | 2 practice pictures; 22 measured pictures and 3 plain checks per illusion |
 
 <!-- markdownlint-enable MD013 -->
 
@@ -88,6 +90,17 @@ as a limit, never as a point. [Simulated observers](../tests/threshold-track.tes
 with known limits check that the estimate recovers them. The interval assumes
 the model's response curve. It is not test-retest reliability and does not cover
 the screen, the headphones or the room.
+
+Illusioni has no correct answers to converge on. Its
+[equality track](../src/lib/illusion.js) estimates the size ratio at which two
+shapes look the same, averaging over four possible response slopes. The
+quantity and the one-second exposure follow
+[Mazuz, Kessler and Ganel (2023)](https://doi.org/10.1167/jov.23.10.2), who
+reported test-retest correlations of 0.85 and 0.80 for their versions of the
+circle and corridor illusions with 144 trials each. Sense6 uses its own drawings
+and 22 trials, so those figures do not transfer. Six plain pictures check that
+the task was followed; fewer than five correct gives an inconclusive run.
+[Simulated observers](../tests/illusion.test.js) check the estimate.
 
 Hue steps stop at 1.5° because an 8-bit sRGB screen rounds some closer hues to
 the same colour. Ordering reports the percentage of correctly ordered pairs

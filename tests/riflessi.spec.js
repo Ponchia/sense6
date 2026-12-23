@@ -798,7 +798,8 @@ test('runner progress, headings, focus, and paused state are accessible @pr-smok
   await page.getByRole('button', { name: /Start practice/i }).click();
 
   const runnerTitle = page.getByRole('heading', { level: 1, name: /Segnale response runner/i });
-  await expect(runnerTitle).toBeFocused();
+  await expect(runnerTitle).toBeAttached();
+  await expect(page.locator('[data-rx-response="signal"]')).toBeFocused();
   await expect(page.locator('[data-rx-status]')).not.toHaveAttribute('aria-live');
   await expect(page.locator('[data-rx-feedback]')).toHaveAttribute('aria-live', 'polite');
   await expect(page.getByRole('progressbar', { name: /Instrument progress/i })).toHaveAttribute(

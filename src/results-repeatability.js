@@ -34,7 +34,7 @@ export function resultsRepeatabilityMarkup() {
       <p class="research-resource__lede">A different number is an observation to explain. Start with what was measured, what stayed the same, and what the result leaves uncertain.</p>
       <p class="research-resource__byline">By <a href="${CREATOR_PROFILE_URL}" rel="me noreferrer">Zeno</a> · Published <time datetime="2026-12-11">11 December 2026</time> · Available in English</p>
       <p class="research-resource__answer"><strong>A numerical change alone cannot establish meaningful improvement.</strong> Practice, ordinary variation, interruptions and the device can all contribute. Compatible journal entries let you inspect a difference; they do not prove that the difference reflects a lasting change in perception.</p>
-      <nav class="research-resource__contents" aria-label="On this page"><a href="#repeatability-questions">Three different questions</a><a href="#repeatability-comparison">What the journal checks</a><a href="#repeatability-examples">Fictional examples</a><a href="#repeatability-variation">Why results move</a><a href="#repeatability-intervals">Intervals and bounds</a><a href="#repeatability-checklist">Fair-repeat checklist</a><a href="#repeatability-labs">Keep the five labs separate</a><a href="#repeatability-sources">Sources</a></nav>
+      <nav class="research-resource__contents" aria-label="On this page"><a href="#repeatability-questions">Three different questions</a><a href="#repeatability-comparison">What the journal checks</a><a href="#repeatability-examples">Fictional examples</a><a href="#repeatability-variation">Why results move</a><a href="#repeatability-intervals">Intervals and bounds</a><a href="#repeatability-checklist">Fair-repeat checklist</a><a href="#repeatability-labs">Keep the labs separate</a><a href="#repeatability-sources">Sources</a></nav>
     </header>
     <section class="research-resource__section" aria-labelledby="repeatability-questions">
       <h2 id="repeatability-questions">Three different questions</h2>
@@ -102,13 +102,14 @@ export function resultsRepeatabilityMarkup() {
       </ol>
     </section>
     <section class="research-resource__section" aria-labelledby="repeatability-labs">
-      <h2 id="repeatability-labs">Keep the five labs separate</h2>
+      <h2 id="repeatability-labs">Keep the labs separate</h2>
       <div class="repeatability-guide__labs">
         <section><h3><a data-sense6-route="tetracromia" href="/en/tetracromia/">Screen Colour Lab</a></h3><p>Keep its three short observations separate. The screen and gamut matter; an arrangement or discrimination result cannot establish tetrachromacy. <a data-sense6-route="tetrachromacy-guide" href="/en/tetrachromacy-guide/">Read the colour guide.</a></p></section>
         <section><h3><a data-sense6-route="color-blindness" href="/en/color-blindness/">Daltonia</a></h3><p>Its directions describe the rendered display stimulus. Screen settings, theme and geometry matter. It does not diagnose a colour-vision deficiency. <a data-sense6-route="color-blindness-guide" href="/en/color-blindness-guide/">Read the colour-vision guide.</a></p></section>
         <section><h3><a data-sense6-route="riflessi" href="/en/riflessi/">Riflessi</a></h3><p>Simple response, choice and sustained response are different tasks. Keep the scope, input mode and display consistent; a faster number is not a general attention score. <a data-sense6-route="reaction-time-guide" href="/en/reaction-time-guide/">Read the reaction-time guide.</a></p></section>
         <section><h3><a data-sense6-route="udito" href="/en/udito/">Udito</a></h3><p>Headphone presentation, audibility range and pitch remain separate observations. Equipment checks do not verify sound level or hearing health, and volume remains a comparison caution. <a data-sense6-route="hearing-range-guide" href="/en/hearing-range-guide/">Read the hearing-range guide.</a> ${citation('wycisk-headphones', 'Equipment-screening limits')}</p></section>
         <section><h3><a data-sense6-route="acutezza" href="/en/acutezza/">Acutezza</a></h3><p>Eye coverage, correction, distance, calibration and contrast condition matter. Angular detail and nominal low-contrast cost do not make a clinical acuity examination. <a data-sense6-route="visual-acuity-guide" href="/en/visual-acuity-guide/">Read the visual-acuity guide.</a></p></section>
+        <section><h3><a data-sense6-route="illusioni" href="/en/illusioni/">Illusioni</a></h3><p>The drawing, how long it is shown and where you look all change an illusion. A repeat uses the same two drawings and a one-second view, but a new order of sizes. Read each percentage with its model range.</p></section>
       </div>
     </section>
     <section class="research-resource__section" aria-labelledby="repeatability-sources">

@@ -22,34 +22,43 @@
 #   en-tetracromia-desktop-chromium-linux.png  # new hero layout, PR #58
 #
 
-en-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the expanded English resource grid stacks in the existing mobile reading flow with direct research, repeatability, colour context and display-colour links
-en-learn-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: distinguish the English hub update from article review dates and add the fourth resource card for display colour
-en-learn-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the honest hub update label and four-resource grid wrap in the existing 320px Learn flow
+en-mobile-chromium-linux.png  # 23 Dec six labs: Illusioni joins the gallery, phones list each test in one short row, and the greys demonstration is linked beside the introduction
+en-learn-desktop-chromium-linux.png  # 23 Dec six labs: the closing link and introduction no longer say five experiments
+en-learn-mobile-chromium-linux.png  # 23 Dec six labs: the closing link and introduction no longer say five experiments
 en-color-blindness-guide-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the added display-colour resource link wraps within the existing colour-vision reading flow at 320px
 
 en-journal-desktop-chromium-linux.png  # first-time journal starter moves beside introduction, ahead of export details
 en-journal-mobile-chromium-linux.png   # starter becomes immediately available before long privacy/export disclosure
 en-riflessi-mobile-chromium-linux.png  # At 320x568 the new English classroom link adds a 37px row below the research guide. The lab intro and preparation button stay in place.
-en-udito-mobile-chromium-linux.png  # 11 Dec Udito wording correction: quiet-reference guidance replaces the percentage meter at 320px while normal preparation and listening safeguards remain
-en-tetracromia-mobile-chromium-linux.png  # 320x568 short-height Screen Colour intro now shows its safe setup action without changing any measured colour tasks
-en-acutezza-mobile-chromium-linux.png  # 320x568 short-height vision-lab intro now exposes preparation without changing optotypes, calibration or consent
-ar-about-mobile-chromium-linux.png  # Arabic About adds the localized author and support paragraph, which increases the full-page height at 320px while keeping layout and experiment safety unchanged
-hi-about-mobile-chromium-linux.png  # Hindi About adds one localized maintainer and support paragraph at 320px, retaining readable wrapping and the existing navigation
-en-about-desktop-chromium-linux.png  # About maintainer attribution now links to the personal homepage, with a contextual GitHub profile link and optional Ko-fi support; scientific and privacy claims are unchanged
-en-about-mobile-chromium-linux.png  # The same additional About maintainer paragraph wraps naturally on narrow screens without adding a donation widget or changing experiments
-ar-about-desktop-chromium-linux.png  # Arabic About now includes localized maintainer links to the personal site, GitHub, and optional Ko-fi, without altering experimental content
-hi-about-desktop-chromium-linux.png  # Hindi About now provides the three contextually linked maintainer destinations; no experiments, measurement logic, or privacy statements change
-ja-about-desktop-chromium-linux.png  # Japanese About adds localized context for author homepage, public GitHub profile, and optional Ko-fi support beneath the existing maintainer section
-ja-about-mobile-chromium-linux.png  # Japanese About wraps its new maintainer and support paragraph on narrow devices without changing visual experiments or the footer
+en-udito-mobile-chromium-linux.png  # 23 Dec hearing estimate: the threshold source changes and the start button moves into the first laptop screen
+en-tetracromia-mobile-chromium-linux.png  # 23 Dec colour estimate: new method sentence and source; the start button moves into the first laptop screen
+en-acutezza-mobile-chromium-linux.png  # 23 Dec clarity: removes the retired Meridiani score from the introduction; the start button moves into the first laptop screen
+ar-about-mobile-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
+hi-about-mobile-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
+en-about-desktop-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
+en-about-mobile-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
+ar-about-desktop-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
+hi-about-desktop-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
+ja-about-desktop-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
+ja-about-mobile-chromium-linux.png  # 23 Dec six labs: About adds what Illusioni explores and what it cannot tell you
 
 en-privacy-desktop-chromium-linux.png  # PR 208 replaces the Cloudflare notice with the restricted audience and objection disclosures
 en-privacy-mobile-chromium-linux.png  # PR 208 reflows the new descriptions of page counts, retention and objection on the narrow privacy page
 root-desktop-chromium-linux.png  # language gateway heading now names seeing, hearing and reacting to match the localized galleries
 root-mobile-chromium-linux.png  # revised language gateway heading wraps at 320px while preserving every language choice
-en-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: retain the three guide cards and add four concise learning resources to the existing homepage resource grid beside timing and classroom pathways
+en-desktop-chromium-linux.png  # 23 Dec six labs: Illusioni joins the gallery, phones list each test in one short row, and the greys demonstration is linked beside the introduction
 
 en-browser-timing-explorer-desktop-chromium-linux.png  # 21 Nov first-visitor improvement: both fictional-comparison and optional real-task routes move beside the introductory question; concise model answer follows, without changing measurement logic
 en-browser-timing-explorer-mobile-chromium-linux.png  # 21 Nov 320px first-screen improvement: the main comparison link and optional real-task path appear before long explanatory text, with no overflow or hidden safeguards
-en-udito-desktop-chromium-linux.png  # 11 Dec Udito wording correction: replace the percentage meter and ceiling with quiet comfortable reference and unchanged device-setting guidance
+en-udito-desktop-chromium-linux.png  # 23 Dec hearing estimate: the threshold source changes and the start button moves into the first laptop screen
 en-colour-context-explorer-desktop-chromium-linux.png  # 11 Dec display/discovery refinement: add an explanatory return link from encoded colour values to the new display-colour guide
 en-colour-context-explorer-mobile-chromium-linux.png  # 11 Dec display/discovery refinement: the new display-colour explanation link wraps in the explorer reading section at 320px
+en-research-desktop-chromium-linux.png  # 23 Dec method update: the threshold sources and the link to all labs match the new estimators
+en-results-and-repeatability-desktop-chromium-linux.png  # 23 Dec six labs: adds how to compare repeated Illusioni runs
+en-tetracromia-desktop-chromium-linux.png  # 23 Dec colour estimate: new method sentence and source; the start button moves into the first laptop screen
+en-acutezza-desktop-chromium-linux.png  # 23 Dec clarity: removes the retired Meridiani score from the introduction; the start button moves into the first laptop screen
+en-color-blindness-desktop-chromium-linux.png  # 23 Dec accuracy: says a small brightness difference can remain between target and field
+en-research-mobile-chromium-linux.png  # 23 Dec method update: the threshold sources and the link to all labs match the new estimators
+en-results-and-repeatability-mobile-chromium-linux.png  # 23 Dec six labs: adds how to compare repeated Illusioni runs
+en-color-blindness-mobile-chromium-linux.png  # 23 Dec accuracy: says a small brightness difference can remain between target and field
+en-riflessi-desktop-chromium-linux.png  # 23 Dec first screen: tighter introduction keeps the start button visible on laptops

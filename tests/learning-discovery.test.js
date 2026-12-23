@@ -14,8 +14,10 @@ test('English-only resource navigation does not refresh translated guide dates',
     await prepareLearnLocale(locale);
     for (const route of LEARN_ROUTES) {
       const expected =
-        route === 'learn' ? learnCatalog(locale).reviewedDate : learnPage(route, locale).dateModified;
+        route === 'learn' ? CONTENT_DATES.learnIndexLocalized : learnPage(route, locale).dateModified;
       assert.equal(learnMetadata(route, locale).dateModified, expected, `${locale}/${route}`);
+      // The changed index link must not read as a new translation review.
+      assert.ok(learnCatalog(locale).reviewedDate < CONTENT_DATES.learnIndexLocalized);
     }
   }
   for (const route of LEARN_ROUTES.filter((value) => value !== 'learn')) {

@@ -7,6 +7,9 @@ import { learnCatalog, prepareLearnLocale } from '../src/learn-catalog.js';
 import { isLearnPublished, LEARN_PUBLISHED_LOCALES, learnNavigationLabel } from '../src/learn-publication.js';
 import { LEARN_ROUTES } from '../src/routes.js';
 
+// Illusioni explains itself by removing its own trick, so it has no article yet.
+const GUIDED = EXAMS.filter(({ id }) => id !== 'illusioni');
+
 test('each published locale links every experiment to its actual reviewed guide title', async () => {
   const routes = new Set();
   assert.deepEqual(Object.keys(localizedTitles), LEARN_PUBLISHED_LOCALES);
@@ -14,8 +17,9 @@ test('each published locale links every experiment to its actual reviewed guide 
     assert.equal(isLearnPublished(locale), true);
     await prepareLearnLocale(locale);
     const catalog = learnCatalog(locale);
-    assert.deepEqual(Object.keys(localizedTitles[locale]).sort(), EXAMS.map((exam) => exam.id).sort());
-    for (const exam of EXAMS) {
+    assert.deepEqual(Object.keys(localizedTitles[locale]).sort(), GUIDED.map((exam) => exam.id).sort());
+    assert.equal(relatedGuideMarkup('illusioni', locale), '');
+    for (const exam of GUIDED) {
       const guide = relatedGuideFor(exam.id, locale);
       assert.ok(guide, `${locale}/${exam.id} must have a published guide`);
       assert.ok(LEARN_ROUTES.includes(guide.route));
@@ -36,7 +40,7 @@ test('each published locale links every experiment to its actual reviewed guide 
       routes.add(guide.route);
     }
   }
-  assert.equal(routes.size, EXAMS.length);
+  assert.equal(routes.size, GUIDED.length);
 });
 
 test('unknown locale or instrument never produces a phantom research link', () => {

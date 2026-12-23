@@ -847,6 +847,11 @@ function invalidateMeasurement(reason) {
   announce('Display conditions changed. This measured run stopped and was not saved.');
 }
 
+function leaveForGallery() {
+  if (state.active && !window.confirm(t('Leave the experiment? Your progress will be lost.'))) return;
+  state.goHome();
+}
+
 function updateSetupEligibility() {
   const ready = state.app.querySelector('#cb-ready');
   const start = state.app.querySelector('#cb-start');
@@ -894,10 +899,7 @@ function wireEvents(signal) {
       if (name === 'cb-practice-next') advancePractice();
       if (name === 'cb-copy') copyResults();
       if (name === 'journal') state.goJournal();
-      if (name === 'gallery') {
-        if (state.active && !window.confirm(t('Leave the experiment? Your progress will be lost.'))) return;
-        state.goHome();
-      }
+      if (name === 'gallery') leaveForGallery();
     },
     { signal },
   );

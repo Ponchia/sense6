@@ -675,6 +675,7 @@ test('the visual comparison covers a pinned set of representative routes', () =>
       '/en/riflessi/',
       '/en/udito/',
       '/en/acutezza/',
+      '/en/illusioni/',
       '/en/about/',
       '/en/journal/',
       '/en/privacy/',
