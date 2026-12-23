@@ -54,3 +54,5 @@ en-colour-context-explorer-mobile-chromium-linux.png  # 11 Dec display/discovery
 en-tetracromia-desktop-chromium-linux.png  # 23 Dec colour estimate: new method sentence and source; the start button moves into the first laptop screen
 en-acutezza-desktop-chromium-linux.png  # 23 Dec clarity: removes the retired Meridiani score from the introduction; the start button moves into the first laptop screen
 en-riflessi-desktop-chromium-linux.png  # 23 Dec first screen: tighter introduction keeps the start button visible on laptops
+en-color-blindness-mobile-chromium-linux.png  # 23 Dec accuracy: one more sentence says a small brightness difference can remain between target and field
+en-results-and-repeatability-mobile-chromium-linux.png  # 23 Dec six labs: adds how to compare repeated Illusioni runs, which lengthens the 320px page
