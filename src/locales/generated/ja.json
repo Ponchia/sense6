@@ -192,8 +192,8 @@
     "探索トラックの前に、見やすい2つの視標と即時フィードバックでC字の切れ目の選び方を練習します。"
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "視標と背景は線形sRGBで輝度を一致させ、各ドットの明るさのばらつきも同じにしています。"
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "標的と背景は、ほぼ同じ明るさに見えるように調整され、点ごとの明るさのばらつきも共通です。わずかな明るさの差が残ることがあります。"
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -217,13 +217,13 @@
   ["Udito listening lab ready.", "Uditoの聴覚ラボを開始できます。"],
   ["Vision lab / selectable scope / about 4–8 minutes", "視覚ラボ / 範囲を選択 / 約4～8分"],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezzaは、各眼の角度視認細度と、標準範囲では公称低コントラスト条件による今回の実行内の影響を記述します。Meridianiの採点は停止中です。これは知覚実験であり、眼科検査ではありません。"
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezzaは、各眼の角度視認細度と、標準範囲では公称低コントラスト条件による今回の実行内の影響を記述します。これは知覚実験であり、眼科検査ではありません。"
   ],
   ["Two conditions. No composite score.", "2つの条件。総合得点なし。"],
   [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "高コントラストの細部と、公称低コントラストによる影響は分けて扱います。旧Meridianiスコアは、再設計と予備データが得られるまで停止しています。"
+    "High-contrast detail and nominal low-contrast cost remain separate.",
+    "高コントラストの細部と、公称低コントラストによる影響は分けて扱います。"
   ],
   [
     "Audio setup ready. Play the maximum-level reference before beginning.",

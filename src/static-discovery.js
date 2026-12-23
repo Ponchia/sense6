@@ -36,7 +36,7 @@ export const ENGLISH_EXPLAINER_COPY = Object.freeze({
     eyebrow: 'Online colour discrimination',
     heading: 'Measure colour discrimination on this display.',
     paragraphs: Object.freeze([
-      'Daltonia is an online colour-discrimination experiment built around a gap in luminance-noise dots. Three independent adaptive tracks estimate the smallest display-relative shift followed along three colour directions, so the result describes what happened on this screen rather than assigning a colour-vision label.',
+      'Daltonia is an online colour-discrimination experiment built around a gap in luminance-noise dots. Three independent adaptive tracks follow three colour directions and report the recent level of each track, so the result describes what happened on this screen rather than assigning a colour-vision label.',
       'That makes repeated runs useful when the display, colour profile, brightness, lighting, viewing distance, and browser stay fixed. It does not replace an Ishihara plate, anomaloscope, CAD test, Cambridge Colour Test, or assessment by an eye-care professional.',
     ]),
   }),
@@ -44,7 +44,7 @@ export const ENGLISH_EXPLAINER_COPY = Object.freeze({
     eyebrow: 'Reaction time and choice response',
     heading: 'Measure reaction time without hiding the device.',
     paragraphs: Object.freeze([
-      'Riflessi reports simple visual response time, the extra time required to choose between alternatives, and consistency during a sustained run as separate observations. Keeping those tasks apart shows whether a change appeared in the first response, the decision step, or later in the session.',
+      'Riflessi reports simple visual response time, the difference between the choice block and the simple block, and consistency during a sustained run as separate observations. Keeping those tasks apart shows which block changed. The difference between blocks also includes practice and order, so it is not a pure decision time.',
       'A browser reaction-time result includes the screen, input device, operating system, browser scheduling, posture, attention, and practice. Compare runs on the same setup; do not treat the number as a population percentile, neurological assessment, concussion check, or driving-fitness result.',
     ]),
   }),
@@ -52,15 +52,15 @@ export const ENGLISH_EXPLAINER_COPY = Object.freeze({
     eyebrow: 'Hearing range and pitch discrimination',
     heading: 'Explore hearing range and pitch discrimination on this setup.',
     paragraphs: Object.freeze([
-      'Udito separates confidence in the headphone setup, an upper audibility boundary, and pitch discrimination near two reference frequencies. The audibility track asks when a digitally generated tone stops being reported, while the pitch tasks ask which of two tones sounds higher.',
+      'Udito separates confidence in the headphone setup, an upper audibility boundary, and pitch discrimination near two reference frequencies. The audibility track plays a tone in one of three intervals and estimates the highest frequency you can still place, while the pitch tasks ask which of two tones sounds higher.',
       'Headphones, device volume, audio processing, ambient noise, and the listener all shape the result. Because a browser cannot measure sound pressure at the ear, Udito reports no dB HL hearing threshold, hearing age, diagnosis, or comparison with a calibrated audiogram.',
     ]),
   }),
   acutezza: Object.freeze({
     eyebrow: 'Visual acuity and contrast',
-    heading: 'Explore screen-calibrated visual acuity and contrast sensitivity.',
+    heading: 'Explore visual detail at two nominal contrasts on a calibrated screen.',
     paragraphs: Object.freeze([
-      'Acutezza uses a calibrated Landolt-C gap task to describe angular detail for each eye, then repeats the task at lower nominal contrast. In clinical language, visual acuity is the ability to resolve fine detail; this browser experiment records a related, screen-relative observation rather than a Snellen or 20/20 result.',
+      'Acutezza uses a calibrated Landolt-C gap task to describe angular detail for each eye, then repeats the task at lower nominal contrast. In clinical language, visual acuity is the ability to resolve fine detail; this browser experiment records a related, screen-relative observation rather than a Snellen or 20/20 result. Two contrast levels are not a contrast sensitivity measurement.',
       'Physical screen calibration reduces one source of scale error, but it does not calibrate display luminance, optical correction, room lighting, viewing distance throughout the run, or a clinical protocol. Compare only under the same setup and seek an eye-care professional for diagnosis, prescription, or concerns about vision.',
     ]),
   }),

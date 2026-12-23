@@ -9,8 +9,8 @@
  */
 export const CONTENT_DATES = Object.freeze({
   site: '2026-11-21',
-  // English gallery resource links changed; the language gateway and other galleries did not.
-  galleryEn: '2026-12-11',
+  // The English gallery changed; the language gateway and other galleries did not.
+  galleryEn: '2026-12-23',
   about: '2026-10-12',
   learn: '2026-10-11',
   // Shared guide navigation changed; existing research/translation reviews did not.
@@ -26,10 +26,10 @@ export const CONTENT_DATES = Object.freeze({
   education: '2026-11-21',
   exams: Object.freeze({
     tetracromia: '2026-12-23',
-    'color-blindness': '2026-11-21',
-    riflessi: '2026-11-21',
+    'color-blindness': '2026-12-23',
+    riflessi: '2026-12-23',
     udito: '2026-12-23',
-    acutezza: '2026-11-21',
+    acutezza: '2026-12-23',
   }),
 });
 

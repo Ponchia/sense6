@@ -91,8 +91,8 @@ export const EXAM_SOURCES = Object.freeze({
     // inherent: a dichromat of the matching type sees a uniform intensity step
     // of roughly 5%-9%, several times the ring-mean dot noise. The noise masks
     // it for a non-ideal spatial integrator; it does not remove it, and no
-    // luminance weighting can. The CCT's own remedy — randomizing target and
-    // field mean luminance per trial — is not implemented here. See the
+    // luminance weighting can. The original draws patches from six
+    // equiprobable luminances with equal averages; Daltonia uses continuous noise. See the
     // Luminance and Boundary notes in src/lib/daltonism.js.
     source(
       'regan-luminance-noise',

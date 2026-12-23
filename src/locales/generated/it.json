@@ -231,8 +231,8 @@
     "Due bersagli nitidi insegnano l’interazione con l’apertura della C, con feedback immediato prima del percorso esplorativo."
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "Bersaglio e campo hanno la luminanza bilanciata in sRGB lineare e condividono la stessa variazione di luminosità a livello dei punti."
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "Bersaglio e sfondo sono bilanciati per apparire quasi ugualmente luminosi e condividono la stessa variazione di luminosità dei punti. Può restare una piccola differenza di luminosità."
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -259,13 +259,13 @@
     "Laboratorio visivo / durata selezionabile / circa 4–8 minuti"
   ],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezza descrive il dettaglio angolare di ciascun occhio e, nella modalità Standard, il costo interno alla sessione di una condizione nominale a basso contrasto. Il punteggio Meridiani è sospeso. È un esperimento percettivo, non un esame oculistico."
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezza descrive il dettaglio angolare di ciascun occhio e, nella modalità Standard, il costo interno alla sessione di una condizione nominale a basso contrasto. È un esperimento percettivo, non un esame oculistico."
   ],
   ["Two conditions. No composite score.", "Due condizioni. Nessun punteggio composito."],
   [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "Il dettaglio ad alto contrasto e il costo nominale del basso contrasto restano separati. Il precedente punteggio Meridiani è sospeso in attesa di una riprogettazione e di dati pilota."
+    "High-contrast detail and nominal low-contrast cost remain separate.",
+    "Il dettaglio ad alto contrasto e il costo nominale del basso contrasto restano separati."
   ],
   [
     "Audio setup ready. Play the maximum-level reference before beginning.",

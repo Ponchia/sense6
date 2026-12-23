@@ -43,6 +43,7 @@ export function mount(context) {
     app: context.app,
     announcer: context.announcer,
     goHome: context.navigateHome,
+    goJournal: () => context.navigate('journal'),
     lifecycle,
     locale: context.locale,
     session: null,
@@ -858,6 +859,9 @@ function wireEvents(signal) {
           break;
         case 'rx-copy':
           copyResults();
+          break;
+        case 'rx-journal':
+          state.goJournal();
           break;
       }
     },

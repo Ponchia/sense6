@@ -75,11 +75,11 @@
  * invisible to dichromats.
  *
  * Outstanding follow-up:
- * The Cambridge Colour Test's actual remedy is not the dot noise alone but
- * randomizing the mean luminance of target and field on every trial, so that no
- * fixed intensity step is available for an observer to learn or accumulate
- * across trials. That would remove the residual as a usable cue instead of
- * relying on masking. It is not implemented here.
+ * Regan et al. draw every patch from six equiprobable luminances and give target
+ * and background the same average luminance (p. 1280). Daltonia instead applies
+ * continuous dot noise around an L+M match. Randomizing the mean luminance of
+ * target and field on every trial is a possible further remedy, but it is not
+ * part of the Cambridge method and would need its own evidence.
  *
  * Background:
  * - IEC 61966-2-1 sRGB: https://webstore.iec.ch/en/publication/6169

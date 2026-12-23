@@ -77,6 +77,7 @@ export function mount(context) {
     announcer: context.announcer,
     gamutChip: context.gamutChip,
     goHome: context.navigateHome,
+    goJournal: () => context.navigate('journal'),
     lifecycle,
     locale: context.locale,
     run: null,
@@ -521,7 +522,7 @@ function renderResults() {
     ?.insertAdjacentHTML(
       'afterbegin',
       storageOk
-        ? `<button class="ui-button ui-button--lg" type="button" data-action="cb-setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="cb-copy">${resultActionLabel(t, 'Copy run summary')}</button>`
+        ? `<button class="ui-button ui-button--lg" type="button" data-action="cb-setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="cb-copy">${resultActionLabel(t, 'Copy run summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="journal">${t('Open private journal')}</button>`
         : `<button class="ui-button ui-button--lg" type="button" data-action="cb-copy">${resultActionLabel(t, 'Copy run summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="cb-setup">${t('Repeat independently')}</button>`,
     );
 
@@ -892,6 +893,7 @@ function wireEvents(signal) {
       if (name === 'cb-begin' && !action.disabled) startPractice();
       if (name === 'cb-practice-next') advancePractice();
       if (name === 'cb-copy') copyResults();
+      if (name === 'journal') state.goJournal();
       if (name === 'gallery') {
         if (state.active && !window.confirm(t('Leave the experiment? Your progress will be lost.'))) return;
         state.goHome();

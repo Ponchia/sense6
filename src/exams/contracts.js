@@ -49,7 +49,7 @@ export const EXAM_CONTRACTS = Object.freeze({
     metricTest: 'riflessi',
     journal: {
       hard: ['display', 'inputMode'],
-      caution: ['frameCadence'],
+      caution: ['frameCadence', 'physicalSetup', 'timingHealth'],
       alwaysCaution: [],
     },
   }),

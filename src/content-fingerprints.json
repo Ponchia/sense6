@@ -16,7 +16,7 @@
   },
   "/ar/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "f347925f87a9b658b6cc8a3e1ca58d35"
   },
   "/ar/color-blindness-guide/": {
@@ -26,7 +26,7 @@
   },
   "/ar/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "6722b67d398e82b9f177aaf47e6a66b8"
   },
   "/ar/hearing-range-guide/": {
@@ -46,7 +46,7 @@
   },
   "/ar/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "fa871cfbe5032c4e9758d384d3af2d43"
   },
   "/ar/tetrachromacy-guide/": {
@@ -81,7 +81,7 @@
   },
   "/de/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "0503ceb1109c77ce9907ad105d44ae4e"
   },
   "/de/color-blindness-guide/": {
@@ -91,7 +91,7 @@
   },
   "/de/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "a5a39e1abc2ac0f7b06fdd3b63b0fbae"
   },
   "/de/hearing-range-guide/": {
@@ -111,7 +111,7 @@
   },
   "/de/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "ed46535a2b23822c19c4a15bad61bfac"
   },
   "/de/tetrachromacy-guide/": {
@@ -141,8 +141,8 @@
   },
   "/en/": {
     "key": "galleryEn",
-    "date": "2026-12-11",
-    "hash": "1850e328af412bbd5263c28fbf71b085"
+    "date": "2026-12-23",
+    "hash": "ae2f2f1aa4907075395cecc0c7011dec"
   },
   "/en/about/": {
     "key": "about",
@@ -151,8 +151,8 @@
   },
   "/en/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
-    "hash": "2ea78c5c87c8075b811e530de4f9e91a"
+    "date": "2026-12-23",
+    "hash": "b03b1a3887892614db6b941801d74cb4"
   },
   "/en/browser-timing-explorer/": {
     "key": "timingExplorer",
@@ -166,8 +166,8 @@
   },
   "/en/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
-    "hash": "0c01adb9c822831923142173469508f3"
+    "date": "2026-12-23",
+    "hash": "665f77f46f986532cb3d5008940f9ab0"
   },
   "/en/colour-context-explorer/": {
     "key": "colourContextExplorer",
@@ -206,8 +206,8 @@
   },
   "/en/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-12-12",
-    "hash": "2edaa20b179354976a119202a80fa41e"
+    "date": "2026-12-23",
+    "hash": "c86c67ab35f35771961925bee8d4da3b"
   },
   "/en/tetrachromacy-guide/": {
     "key": "learn",
@@ -222,7 +222,7 @@
   "/en/udito/": {
     "key": "exams.udito",
     "date": "2026-12-23",
-    "hash": "174a8ea1e9c1b28ce59346ceb2711e1d"
+    "hash": "2b910f59a59df85aef6cdf5afcf1bc1b"
   },
   "/en/visual-acuity-guide/": {
     "key": "learn",
@@ -241,7 +241,7 @@
   },
   "/es/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "9dd57a34d789b4874a95426bc0ac6424"
   },
   "/es/color-blindness-guide/": {
@@ -251,7 +251,7 @@
   },
   "/es/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "2b74f1571362d8d27f7c696d4c634df7"
   },
   "/es/hearing-range-guide/": {
@@ -271,7 +271,7 @@
   },
   "/es/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "ecfdd27c673b00a7038bde22244c0172"
   },
   "/es/tetrachromacy-guide/": {
@@ -306,7 +306,7 @@
   },
   "/fr/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "3ff04bb3868c46210214357b06c6271a"
   },
   "/fr/color-blindness-guide/": {
@@ -316,7 +316,7 @@
   },
   "/fr/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "7a4fec1464e2408308db7758fdcf7db9"
   },
   "/fr/hearing-range-guide/": {
@@ -336,7 +336,7 @@
   },
   "/fr/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "b7226066bbaf4f03b5ea6fab2497c36b"
   },
   "/fr/tetrachromacy-guide/": {
@@ -371,7 +371,7 @@
   },
   "/hi/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "96330d76ef2e563c01ac4f6df41c8f3c"
   },
   "/hi/color-blindness-guide/": {
@@ -381,7 +381,7 @@
   },
   "/hi/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "495521d6faa543e6438b6914c3097df4"
   },
   "/hi/hearing-range-guide/": {
@@ -401,7 +401,7 @@
   },
   "/hi/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "4c8ae74d6604d75780b62b167d81ef1c"
   },
   "/hi/tetrachromacy-guide/": {
@@ -436,7 +436,7 @@
   },
   "/it/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "0673ead7775ab482f3b36fe009a4f4e0"
   },
   "/it/color-blindness-guide/": {
@@ -446,7 +446,7 @@
   },
   "/it/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "fa1ad4e5a8d71aaa76dc04bde0df7829"
   },
   "/it/hearing-range-guide/": {
@@ -466,7 +466,7 @@
   },
   "/it/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "f5a82d3fd5ef8461320e6e817746da78"
   },
   "/it/tetrachromacy-guide/": {
@@ -501,7 +501,7 @@
   },
   "/ja/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "6d07557eb6499ab935c2c4aa681dc5a3"
   },
   "/ja/color-blindness-guide/": {
@@ -511,7 +511,7 @@
   },
   "/ja/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "47ffb71b3a35171ef70cf1578c3a9590"
   },
   "/ja/hearing-range-guide/": {
@@ -531,7 +531,7 @@
   },
   "/ja/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "cdd5790cd7696e281d02b63bd09fc565"
   },
   "/ja/tetrachromacy-guide/": {
@@ -566,7 +566,7 @@
   },
   "/ko/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1877c55967ddbaf4132b5cd01da0da05"
   },
   "/ko/color-blindness-guide/": {
@@ -576,7 +576,7 @@
   },
   "/ko/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "3d51243eccd61318424d6f2107c16584"
   },
   "/ko/hearing-range-guide/": {
@@ -596,7 +596,7 @@
   },
   "/ko/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "5b6b847581af01bcca2580853403be8c"
   },
   "/ko/tetrachromacy-guide/": {
@@ -631,7 +631,7 @@
   },
   "/pt-br/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "862578882a0324c5dca8713f8aef818e"
   },
   "/pt-br/color-blindness-guide/": {
@@ -641,7 +641,7 @@
   },
   "/pt-br/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "76c717a02f76c0bd87b9a82e13a4b916"
   },
   "/pt-br/hearing-range-guide/": {
@@ -661,7 +661,7 @@
   },
   "/pt-br/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "440c51cbcfdc0539c90c41494cebfffd"
   },
   "/pt-br/tetrachromacy-guide/": {
@@ -696,7 +696,7 @@
   },
   "/pt/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "73af0f5a14be1d1cafeb72b8b0e80bf3"
   },
   "/pt/color-blindness-guide/": {
@@ -706,7 +706,7 @@
   },
   "/pt/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1c5fad8e31c6bbc18e22f7224610d2af"
   },
   "/pt/hearing-range-guide/": {
@@ -726,7 +726,7 @@
   },
   "/pt/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "8733702d800290b80a39f790d2edb92d"
   },
   "/pt/tetrachromacy-guide/": {
@@ -761,7 +761,7 @@
   },
   "/zh-hans/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "31a6eb2a6b88999930d41b65f68536ff"
   },
   "/zh-hans/color-blindness-guide/": {
@@ -771,7 +771,7 @@
   },
   "/zh-hans/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1e17a5feb8447b4711d90bc6d12a4560"
   },
   "/zh-hans/hearing-range-guide/": {
@@ -791,7 +791,7 @@
   },
   "/zh-hans/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1dc07bb3ea1905b0e74aee37b18ab861"
   },
   "/zh-hans/tetrachromacy-guide/": {

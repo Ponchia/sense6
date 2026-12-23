@@ -225,8 +225,8 @@
     "Dois alvos nítidos ensinam a interação com a abertura do C, com retorno imediato antes do percurso exploratório."
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "O alvo e o campo têm luminância igualada em sRGB linear e compartilham a mesma variação de brilho no nível dos pontos."
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "O alvo e o fundo são equilibrados para parecerem quase igualmente luminosos e compartilham a mesma variação de brilho dos pontos. Pode restar uma pequena diferença de brilho."
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -253,13 +253,13 @@
     "Laboratório visual / duração selecionável / cerca de 4–8 minutos"
   ],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezza descreve o detalhe angular de cada olho e, no modo Padrão, o custo dentro da sessão de uma condição nominal de baixo contraste. A pontuação Meridiani está suspensa. É um experimento de percepção, não um exame oftalmológico."
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezza descreve o detalhe angular de cada olho e, no modo Padrão, o custo dentro da sessão de uma condição nominal de baixo contraste. É um experimento de percepção, não um exame oftalmológico."
   ],
   ["Two conditions. No composite score.", "Duas condições. Sem pontuação geral."],
   [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "O detalhe de alto contraste e o custo nominal do baixo contraste permanecem separados. A antiga pontuação Meridiani está suspensa enquanto aguarda reformulação e dados-piloto."
+    "High-contrast detail and nominal low-contrast cost remain separate.",
+    "O detalhe de alto contraste e o custo nominal do baixo contraste permanecem separados."
   ],
   [
     "Audio setup ready. Play the maximum-level reference before beginning.",

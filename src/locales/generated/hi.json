@@ -213,8 +213,8 @@
     "खोजी ट्रैक से पहले दो स्पष्ट लक्ष्य तुरंत प्रतिक्रिया के साथ C के अंतर को चुनना सिखाते हैं।"
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "लक्ष्य और क्षेत्र की चमक रैखिक sRGB में बराबर रखी गई है और दोनों में बिंदु-स्तर की चमक का बदलाव समान है।"
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "लक्ष्य और पृष्ठभूमि को लगभग समान चमकीला दिखने के लिए संतुलित किया गया है और दोनों में बिंदुओं की चमक का बदलाव समान है। चमक में थोड़ा अंतर रह सकता है।"
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -241,13 +241,13 @@
     "दृष्टि प्रयोगशाला / चुना जा सकने वाला दायरा / लगभग 4–8 मिनट"
   ],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezza हर आँख की कोणीय सूक्ष्मता और मानक दायरे में नाममात्र कम-कंट्रास्ट स्थिति की इस रन के भीतर की अतिरिक्त कठिनाई का वर्णन करता है। Meridiani स्कोरिंग स्थगित है। यह दृष्टि-बोध का प्रयोग है, आँखों की जाँच नहीं।"
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezza हर आँख की कोणीय सूक्ष्मता और मानक दायरे में नाममात्र कम-कंट्रास्ट स्थिति की इस रन के भीतर की अतिरिक्त कठिनाई का वर्णन करता है। यह दृष्टि-बोध का प्रयोग है, आँखों की जाँच नहीं।"
   ],
   ["Two conditions. No composite score.", "दो स्थितियाँ। कोई संयुक्त स्कोर नहीं।"],
   [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "उच्च-कंट्रास्ट सूक्ष्मता और नाममात्र कम-कंट्रास्ट की अतिरिक्त कठिनाई अलग रखी जाती हैं। पुराने Meridiani स्कोर को पुनर्रचना और प्रारंभिक अध्ययन के प्रमाण मिलने तक स्थगित किया गया है।"
+    "High-contrast detail and nominal low-contrast cost remain separate.",
+    "उच्च-कंट्रास्ट सूक्ष्मता और नाममात्र कम-कंट्रास्ट की अतिरिक्त कठिनाई अलग रखी जाती हैं।"
   ],
   [
     "Audio setup ready. Play the maximum-level reference before beginning.",

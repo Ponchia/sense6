@@ -35,7 +35,7 @@ export function acutezzaIntroMarkup(previous, message, locale = 'en') {
         <div class="ac-hero__copy">
           <p class="ui-eyebrow">Vision lab / selectable scope / about 4–8 minutes</p>
           <h1>Calibrate the screen.<br><em>Resolve the opening.</em></h1>
-          <p class="ac-lede">Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.</p>
+          <p class="ac-lede">Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.</p>
           <div class="ui-cluster ac-hero__actions"><button class="ui-button ui-button--lg" type="button" data-action="ac-prepare">Prepare the vision lab <span aria-hidden="true">→</span></button><button class="ui-link ui-link--cta" type="button" data-action="ac-method">${message('action.seeMethod')}</button></div>
           <p class="hero__limit"><span aria-hidden="true">◇</span> No 20/20 label, diagnosis, astigmatism detection, or prescription.</p>
           ${previous ? `<p class="previous-score">Last run on this browser: <strong>${String(previous.setupQuality ?? '')}</strong></p>` : ''}
@@ -50,7 +50,7 @@ export function acutezzaIntroMarkup(previous, message, locale = 'en') {
 
       <section class="ac-method section" id="ac-method" aria-labelledby="ac-method-title">
         <div class="ui-container ui-container--wide">
-          <div class="section-heading"><div><p class="ui-eyebrow">${message('section.methodLimits')}</p><h2 id="ac-method-title">Two conditions. No composite score.</h2></div><p>High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.</p></div>
+          <div class="section-heading"><div><p class="ui-eyebrow">${message('section.methodLimits')}</p><h2 id="ac-method-title">Two conditions. No composite score.</h2></div><p>High-contrast detail and nominal low-contrast cost remain separate.</p></div>
           ${renderInstrumentList(ACUTEZZA_INSTRUMENTS, { classPrefix: 'ac', visual: instrumentVisual })}
         </div>
       </section>

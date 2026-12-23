@@ -35,6 +35,7 @@ export function mount(context) {
     announcer: context.announcer,
     gamutChip: context.gamutChip,
     goHome: context.navigateHome,
+    goJournal: () => context.navigate('journal'),
     lifecycle,
     locale: context.locale,
     session: null,
@@ -637,7 +638,7 @@ function renderResults() {
     ?.insertAdjacentHTML(
       'afterbegin',
       journalSaved
-        ? `<button class="ui-button ui-button--lg" type="button" data-action="setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="copy-results">${resultActionLabel(t, 'Copy summary')}</button>`
+        ? `<button class="ui-button ui-button--lg" type="button" data-action="setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="copy-results">${resultActionLabel(t, 'Copy summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="journal">${t('Open private journal')}</button>`
         : `<button class="ui-button ui-button--lg" type="button" data-action="copy-results">${resultActionLabel(t, 'Copy summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="setup">${t('Repeat independently')}</button>`,
     );
 
@@ -817,6 +818,7 @@ function handleLabClick(event) {
   if (action.dataset.action === 'move-sequence') moveSequence(Number(action.dataset.direction));
   if (action.dataset.action === 'submit-sequence' && !isRepeatedTouchCommit(event)) submitSequence();
   if (action.dataset.action === 'copy-results') copyResults();
+  if (action.dataset.action === 'journal') state.goJournal();
 }
 
 function leaveLabForHome() {

@@ -62,6 +62,19 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
+- On phones, the gallery lists each test in one short row, so all five can be
+  compared without scrolling past full-height cards. The English gallery links to
+  the "Do these greys match?" demonstration.
+- Every result page links to the private journal after a saved run.
+- Riflessi comparisons in the journal warn when the posture or timing quality
+  differed between runs.
+- Daltonia no longer says its target and field are luminance matched; a small
+  brightness difference can remain. The notes on the Cambridge Colour Test now
+  describe its published method.
+- Acutezza's introduction no longer mentions a score that was removed. The static
+  descriptions of Daltonia, Riflessi, Udito and Acutezza match what each task
+  measures.
+
 - Tetracromia's tile and dot tasks and Udito's range and pitch tasks use a
   Bayesian threshold track with a fixed number of trials. Every finished run now
   reports an estimate with a 90% model interval, or a limit when the run reached
