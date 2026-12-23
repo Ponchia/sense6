@@ -389,6 +389,7 @@ async function submitSequenceRuns(page, count) {
 }
 
 test('a guide whose translation cannot load stays as served, at its own address @pr-smoke', async ({
+  browser,
   page,
 }) => {
   // Google recorded /es/tetrachromacy-guide/ as a redirect to English because a
