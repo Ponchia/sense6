@@ -13,7 +13,7 @@ Sense6. It does not promise release dates.
 The weekend of 9–11 October added five sourced Sense6 Learn guides, complete
 editions in all 12 site languages (72 Learn URLs), contextual experiment and
 journal links, earlier mobile first actions, stronger result interpretation,
-and release-audit improvements. The site now emits 163 canonical URLs, including
+and release-audit improvements. The site now emits 175 canonical URLs, including
 the English Browser Timing Explorer and a separate classroom lesson with a
 printable worksheet. The two teaching resources link to each other. This
 provides a discovery and usability *foundation*, not evidence that the pages
@@ -30,6 +30,12 @@ both colour labs. Shared homepage and Learn navigation expose these four
 resources with individual social previews. Modification dates distinguish
 English navigation updates from unchanged translated guides and galleries.
 These learning resources add no scores or test protocols.
+
+On 23 December, two independent reviews led to fixes for runs that phones ended
+by mistake, result estimates for every finished colour and hearing run, a
+shorter phone gallery, and Illusioni, a size-illusion lab. Compare the daily
+started and completed counts from before and after the release before adding
+another experiment. In December, Tetracromia had 166 starts and 39 completions.
 
 The next development slice is deliberately bounded:
 

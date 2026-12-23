@@ -1,32 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {
-  ColorLabSession,
-  createStaircase,
-  HUE_FAMILIES,
-  sequenceScore,
-  staircaseThreshold,
-  updateStaircase,
-} from '../src/lib/session.js';
-
-test('two correct answers lower the staircase and one miss raises it', () => {
-  const start = createStaircase({ initial: 20 });
-  const oneCorrect = updateStaircase(start, true);
-  const twoCorrect = updateStaircase(oneCorrect, true);
-  const miss = updateStaircase(twoCorrect, false);
-
-  assert.equal(oneCorrect.level, 20);
-  assert.ok(twoCorrect.level < 20);
-  assert.ok(miss.level > twoCorrect.level);
-  assert.equal(miss.reversals.length, 1);
-});
-
-test('threshold uses recent reversals when enough exist', () => {
-  const staircase = createStaircase();
-  staircase.reversals = [9, 7, 8, 6, 7, 5];
-  assert.equal(staircaseThreshold(staircase), 7);
-});
+import { ColorLabSession, HUE_FAMILIES, sequenceScore } from '../src/lib/session.js';
 
 test('sequence scoring rewards the ideal order and penalizes inversions', () => {
   assert.equal(sequenceScore([1, 2, 3, 4]), 100);
@@ -167,6 +142,7 @@ test('a seeded discrimination trial is generated exactly, including hue directio
     answer: 2,
     reference: { l: 0.67, c: 0.105, h: 11.75624668551609 },
     target: { l: 0.67, c: 0.105, h: 350.7562466855161 },
+    level: 21,
     delta: 3.8269460353351015,
     nonce: 192939459,
   });
@@ -180,7 +156,7 @@ test('a seeded discrimination trial is generated exactly, including hue directio
   lab.answerChoice(first.answer, 100);
   const second = lab.currentTrial;
   assert.deepEqual(second.reference, { l: 0.67, c: 0.105, h: 112.4927590652369 });
-  assert.deepEqual(second.target, { l: 0.67, c: 0.105, h: 91.4927590652369 });
+  assert.deepEqual(second.target, { l: 0.67, c: 0.105, h: 101.9927590652369 });
   assert.equal(second.answer, 0);
   assert.equal(second.nonce, 793577074);
 });
@@ -215,11 +191,11 @@ test('the reference hue always stays inside a single revolution', () => {
   }
 });
 
-test('the delta of a discrimination trial matches the staircase level it was drawn at', () => {
+test('the delta of a discrimination trial matches the level it was drawn at', () => {
   const lab = new ColorLabSession('delta-check');
   const trial = lab.currentTrial;
   const separation = Math.abs(((trial.target.h - trial.reference.h + 540) % 360) - 180);
-  assert.ok(Math.abs(separation - 21) < 1e-9, 'the tile staircase starts at 21 degrees');
+  assert.ok(Math.abs(separation - 21) < 1e-9, 'the tile track starts at 21 degrees');
   assert.ok(trial.delta > 0);
   assert.ok(Math.abs(trial.delta - lab.levelToDelta('threshold', 21)) < 1e-12);
   assert.ok(Math.abs(trial.delta - 3.826946035335) < 1e-9, `delta was ${trial.delta}`);
@@ -268,57 +244,6 @@ test('progress counts every completed trial across all three phases', () => {
 
   lab.answerChoice(lab.currentTrial.answer, 100);
   assert.equal(lab.completedTrials, 15, 'earlier phases are added, never subtracted');
-});
-
-test('the staircase threshold prefers reversals only once four have been recorded', () => {
-  const base = createStaircase({ initial: 20 });
-  const history = [1, 2, 3, 4, 5, 6, 7, 8].map((level) => ({ level, correct: true }));
-
-  // Exactly four reversals is enough: the median of [9, 7, 8, 6] is 7.5.
-  assert.equal(staircaseThreshold({ ...base, reversals: [9, 7, 8, 6], history }), 7.5);
-  // Three is not: it falls back to the last six history levels, median 5.5.
-  assert.equal(staircaseThreshold({ ...base, reversals: [9, 7, 8], history }), 5.5);
-});
-
-test('the threshold window is the most recent six reversals, not the oldest', () => {
-  const base = createStaircase({ initial: 20 });
-  // A wild first reversal must be dropped by the trailing window.
-  assert.equal(staircaseThreshold({ ...base, reversals: [1000, 9, 7, 8, 6, 7, 5] }), 7);
-});
-
-test('the threshold handles odd and even sample counts and an empty staircase', () => {
-  const base = createStaircase({ initial: 20 });
-  assert.equal(staircaseThreshold(base), 20, 'with no samples the current level is reported');
-  assert.equal(staircaseThreshold({ ...base, reversals: [9, 7, 8, 6, 5] }), 7, 'odd: middle element');
-  assert.equal(staircaseThreshold({ ...base, reversals: [9, 7, 8, 6] }), 7.5, 'even: mean of the middle two');
-});
-
-test('the staircase steps by fixed factors and records reversals at the turn', () => {
-  const start = createStaircase({ initial: 20 });
-  const one = updateStaircase(start, true);
-  assert.equal(one.level, 20, 'a single correct answer does not move the level');
-  assert.equal(one.correctStreak, 1);
-  assert.deepEqual(one.reversals, []);
-
-  const two = updateStaircase(one, true);
-  assert.equal(two.level, 20 * 0.76, 'two correct answers step down by 0.76');
-  assert.equal(two.correctStreak, 0);
-  assert.equal(two.previousDirection, 'down');
-
-  const miss = updateStaircase(two, false);
-  assert.equal(miss.level, 20 * 0.76 * 1.26, 'a miss steps up by 1.26');
-  assert.equal(miss.previousDirection, 'up');
-  assert.deepEqual(miss.reversals, [20 * 0.76], 'the reversal records the level before the turn');
-
-  const second = updateStaircase(miss, false);
-  assert.deepEqual(second.reversals, [20 * 0.76], 'a continued direction is not a reversal');
-});
-
-test('the staircase respects its floor and ceiling', () => {
-  const low = createStaircase({ initial: 1, minimum: 1, maximum: 40 });
-  assert.equal(updateStaircase(updateStaircase(low, true), true).level, 1);
-  const high = createStaircase({ initial: 40, minimum: 1, maximum: 40 });
-  assert.equal(updateStaircase(high, false).level, 40);
 });
 
 test('sequence scoring is an exact inversion count, not a threshold', () => {
@@ -381,6 +306,46 @@ test('moveSequence walks one step and stops exactly at both ends', () => {
   assert.equal(lab.moveSequence(length - 1, -1), true);
 });
 
+/** Finish a session whose observer sees every hue step at or above a limit. */
+function observe(seed, sees) {
+  const lab = new ColorLabSession(seed);
+  let done = false;
+  while (!done) {
+    if (lab.phase.id === 'sequence') {
+      ({ done } = lab.submitSequence(800));
+    } else {
+      const { answer, level, kind } = lab.currentTrial;
+      ({ done } = lab.answerChoice(sees(level, kind) ? answer : (answer + 1) % 4, 500));
+    }
+  }
+  return lab.results();
+}
+
+test('observers with different limits get different results', () => {
+  for (const truth of [2.5, 5, 12]) {
+    const { tile } = observe('limits', (level) => level >= truth);
+    assert.equal(tile.bound, null);
+    assert.ok(
+      tile.hueStepDegrees > truth / 1.35 && tile.hueStepDegrees < truth * 1.35,
+      `${truth}: ${tile.hueStepDegrees}`,
+    );
+    assert.ok(tile.lowerDegrees < truth && tile.upperDegrees > truth);
+  }
+});
+
+test('a perfect run reports the limit of the screen, and an all-missed run a lower bound', () => {
+  const perfect = observe('perfect', () => true);
+  assert.equal(perfect.tile.bound, 'upper');
+  assert.ok(perfect.tile.hueStepDegrees < 2.5);
+  assert.equal(perfect.field.bound, 'upper');
+  assert.ok(perfect.tile.presentedMinimum >= 1.5, 'no step is finer than an 8-bit screen can show');
+
+  const missed = observe('missed', () => false);
+  assert.equal(missed.tile.bound, 'lower');
+  assert.ok(missed.tile.hueStepDegrees > 15);
+  assert.ok(missed.tile.presentedMaximum <= 40);
+});
+
 test('a complete deterministic session produces exact observations', () => {
   const lab = new ColorLabSession('unit-session');
   let done = false;
@@ -395,23 +360,27 @@ test('a complete deterministic session produces exact observations', () => {
 
   assert.deepEqual(lab.results(), {
     tile: {
-      adaptiveLevelDegrees: 5.3,
-      deltaEok: 0.975,
+      hueStepDegrees: 1.9,
+      lowerDegrees: 1.5,
+      upperDegrees: 1.9,
+      bound: 'upper',
+      deltaEok: 0.346,
       accuracyPercent: 100,
       correct: 14,
       presentations: 14,
-      reversals: 0,
-      presentedMinimum: 4,
+      presentedMinimum: 1.7,
       presentedMaximum: 21,
     },
     field: {
-      adaptiveLevelDegrees: 8,
-      deltaEok: 1.327,
+      hueStepDegrees: 2.6,
+      lowerDegrees: 1.5,
+      upperDegrees: 2.6,
+      bound: 'upper',
+      deltaEok: 0.433,
       accuracyPercent: 100,
       correct: 12,
       presentations: 12,
-      reversals: 0,
-      presentedMinimum: 6.1,
+      presentedMinimum: 2.3,
       presentedMaximum: 24,
     },
     ordering: { orderedPairsPercent: 100, runs: 3, runPercentages: [100, 100, 100] },

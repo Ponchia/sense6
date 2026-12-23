@@ -22,6 +22,10 @@ export const EXAM_METADATA = Object.freeze({
     metaDescription:
       'Explore calibrated browser visual sharpness and contrast across two conditions per eye, with private, device-relative results and no 20/20 or clinical label.',
   }),
+  illusioni: Object.freeze({
+    metaDescription:
+      'A free three-minute optical illusion test. Find out how much two classic size illusions fool you, then remove the trick. No account, no result upload.',
+  }),
 });
 
 /**

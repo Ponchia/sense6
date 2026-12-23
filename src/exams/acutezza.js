@@ -24,6 +24,7 @@ import {
 import {
   captureDisplayGeometry as captureGeometry,
   displayGeometryMatches as geometryMatches,
+  stableViewportHeight,
 } from '../lib/display-geometry.js';
 import { captureDisplayPassport, saveJournalRun } from '../lib/journal.js';
 import {
@@ -183,12 +184,19 @@ function renderCardCalibration() {
   clearRuntime();
   if (!guardForcedColors('card')) return;
   const maximum = Math.max(180, Math.min(620, window.innerWidth - 40));
-  const initial = Math.min(340, maximum);
+  // A bank card is wider than an upright phone. Held upright it fits, and its
+  // short edge sets the same physical scale.
+  const upright = maximum < 520 && window.innerHeight > window.innerWidth;
+  // Start small enough that the whole upright card is on screen.
+  const initial = Math.min(upright ? 160 : 340, maximum);
+  const [cardWidthMm, cardHeightMm] = upright
+    ? [CARD_HEIGHT_MM, CARD_WIDTH_MM]
+    : [CARD_WIDTH_MM, CARD_HEIGHT_MM];
   document.title = t('Calibrate screen size — Acutezza | Sense6');
   renderScreen(`
     <section class="ac-calibration ui-container"><div class="ac-calibration__head"><p class="ui-eyebrow">Calibration 01 / physical screen scale</p><h1>Match a real card.</h1><p>Place the blank side of a standard bank or identity card against the screen. Adjust the rectangle until its outer edges match. Sense6 reads no card details and uses no camera.</p></div>
-      <div class="ac-card-stage"><div class="ac-card" data-ac-card-shape style="inline-size:${initial}px" aria-hidden="true"><i></i><span>${CARD_WIDTH_MM.toFixed(1)} × ${CARD_HEIGHT_MM.toFixed(2)} mm</span></div><label>Card width<input type="range" data-ac-card-size min="160" max="${maximum}" value="${initial}" step="1"></label><div class="ac-card-controls"><button class="ui-button ui-button--ghost" type="button" data-action="ac-card-smaller">Smaller</button><output data-ac-card-output>${initial} px</output><button class="ui-button ui-button--ghost" type="button" data-action="ac-card-larger">Larger</button></div></div>
-      <div class="ui-alert ui-alert--info"><strong class="ui-alert__title">No card?</strong><p class="ui-alert__body">Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.</p></div>
+      <div class="ac-card-stage"><div class="ac-card" data-ac-card-shape data-ac-card-width-mm="${cardWidthMm}" style="inline-size:${initial}px;aspect-ratio:${cardWidthMm} / ${cardHeightMm}" aria-hidden="true"><i></i><span>${cardWidthMm.toFixed(1)} × ${cardHeightMm.toFixed(1)} mm</span></div><label>Card width<input type="range" data-ac-card-size min="160" max="${maximum}" value="${initial}" step="1"></label><div class="ac-card-controls"><button class="ui-button ui-button--ghost" type="button" data-action="ac-card-smaller">Smaller</button><output data-ac-card-output>${initial} px</output><button class="ui-button ui-button--ghost" type="button" data-action="ac-card-larger">Larger</button></div></div>
+      <div class="ui-alert ui-alert--info"><strong class="ui-alert__title">No card?</strong><p class="ui-alert__body">${t(upright ? 'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.' : 'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.')}</p></div>
       <div class="ui-cluster ac-calibration__actions"><button class="ui-button ui-button--lg" type="button" data-action="ac-confirm-card">The edges match <span aria-hidden="true">→</span></button><button class="ui-link" type="button" data-action="ac-card-no-fit">The card cannot fit</button></div></section>`);
   checkpointGeometry();
 }
@@ -211,10 +219,14 @@ function updateCardSize() {
 
 function confirmCard() {
   if (!ensureGeometry() || !guardForcedColors('card')) return;
-  const widthCssPx = state.app.querySelector('[data-ac-card-shape]')?.getBoundingClientRect().width;
+  const shape = state.app.querySelector('[data-ac-card-shape]');
+  const widthCssPx = shape?.getBoundingClientRect().width;
   if (!(widthCssPx > 0)) return;
   state.session.calibration.cardWidthCssPx = widthCssPx;
-  state.session.calibration.cssPixelsPerMm = pixelsPerMillimetre(widthCssPx);
+  state.session.calibration.cssPixelsPerMm = pixelsPerMillimetre(
+    widthCssPx,
+    Number(shape.dataset.acCardWidthMm),
+  );
   renderBlindSpotCalibration();
 }
 
@@ -271,6 +283,9 @@ function startSweep() {
   const fieldRect = field.getBoundingClientRect();
   const fixRect = fixation.getBoundingClientRect();
   const fixCenter = fixRect.left - fieldRect.left + fixRect.width / 2;
+  // The recorded offset runs from centre to centre (Li et al. 2020), while the
+  // dot is positioned by its left edge inside the field's border.
+  const dotEdge = fixCenter - field.clientLeft - dot.getBoundingClientRect().width / 2;
   state.sweepGeometry = { fixCenter, startOffset: fieldRect.width * 0.08, endOffset: fieldRect.width * 0.88 };
   state.sweepStartedAt = performance.now();
   state.app.querySelector('[data-action="ac-start-sweep"]').disabled = true;
@@ -284,7 +299,7 @@ function startSweep() {
       mountState.sweepGeometry.startOffset +
       (mountState.sweepGeometry.endOffset - mountState.sweepGeometry.startOffset) * progress;
     mountState.sweepGeometry.currentOffset = offset;
-    dot.style.insetInlineStart = `${fixCenter - offset}px`;
+    dot.style.insetInlineStart = `${dotEdge - offset}px`;
     if (progress >= 1) {
       clearSweep();
       mountState.app.querySelector('[data-action="ac-start-sweep"]').disabled = false;
@@ -1025,8 +1040,9 @@ function withTrialIdentity(trial) {
 }
 
 function maximumAcuityCanvasBox() {
-  const shortWide = window.innerWidth >= 701 && window.innerHeight <= 760;
-  const blockBudget = window.innerHeight - (shortWide ? 192 : 350);
+  const viewportHeight = stableViewportHeight();
+  const shortWide = window.innerWidth >= 701 && viewportHeight <= 760;
+  const blockBudget = viewportHeight - (shortWide ? 192 : 350);
   return Math.max(96, Math.floor(Math.min(340, window.innerWidth - 24, blockBudget)));
 }
 
@@ -1042,7 +1058,7 @@ function availableAcuityCanvasBox() {
   const statusHeight = state.app.querySelector('[data-ac-status]')?.getBoundingClientRect().height ?? 0;
   const controlsHeight = state.app.querySelector('.ac-direction-pad')?.getBoundingClientRect().height ?? 0;
   const feedbackHeight = state.app.querySelector('.ac-feedback')?.getBoundingClientRect().height ?? 0;
-  const shortWide = window.innerWidth >= 701 && window.innerHeight <= 760;
+  const shortWide = window.innerWidth >= 701 && stableViewportHeight() <= 760;
   const reserved = shortWide
     ? statusHeight + feedbackHeight + paddingBlock + gap * 2
     : statusHeight + controlsHeight + feedbackHeight + paddingBlock + gap * 3;

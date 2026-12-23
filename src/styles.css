@@ -968,11 +968,33 @@ a:focus-visible {
 
   .setup-view,
   .results-view {
-    padding-block: 1rem 3rem;
+    padding-block: 0.5rem 3rem;
+  }
+
+  /* Preparation is a checklist, not a poster: keep Start within one swipe. */
+  .setup-copy h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+    margin-block: 0.5rem 0.75rem;
+    max-inline-size: none;
+  }
+
+  .setup-lede {
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-block: 0;
+  }
+
+  .setup-list {
+    margin-block-start: 1rem;
+  }
+
+  .setup-list li {
+    padding-block: 0.6rem;
   }
 
   .setup-grid {
-    margin-block-start: 2.5rem;
+    gap: 1.25rem;
+    margin-block-start: 0.75rem;
   }
 
   .results-head {

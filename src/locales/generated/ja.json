@@ -56,8 +56,8 @@
   ["Explore how you", "見る・聞く・反応する。"],
   ["see, hear and react.", "その仕組みを探ろう。"],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "色、聞こえ方、視覚の細部、反応時間を探る5つの無料実験。機器と設定がすべての結果に影響します。"
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "色、聞こえ方、視覚の細部、錯視、反応時間を探る6つの無料実験。機器と設定がすべての結果に影響します。"
   ],
   ["Colour discrimination experiment — Tetracromia | Sense6", "色の見分け方を探る実験 — Tetracromia | Sense6"],
   ["Colour vision experiment — Daltonia | Sense6", "色の見え方を探る実験 — Daltonia | Sense6"],
@@ -155,30 +155,11 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · 約3～4分"],
   ["All three instruments · about 5–7 minutes", "3つの測定項目すべて · 約5～7分"],
   ["Two focused listening measures.", "2つの重点的な聴覚測定。"],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "各課題は分けて扱ってください。この固定29ブロックの実験は、安定したしきい値、安定した色相特性、または総合的な能力スコアを確立するには短すぎます。"
-  ],
-  ["blocks", "ブロック"],
   ["{correct} of {presentations} correct", "{presentations}件中{correct}件正解"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "適応レベルはOKLCH色相の約{level}°（ΔEOK {delta}）で終了しました。"
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "提示範囲 {minimum}°～{maximum}° · 方向変更 {reversals}回"
-  ],
   ["{percent}% of pairs ordered", "ペアの{percent}%を正しく並べ替え"],
   ["Mean pair ordering across {runs} fixed-anchor arcs.", "{runs}本の固定アンカー円弧におけるペア順序の平均。"],
   ["Run values: {values}%", "各実行の値：{values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "最終適応レベルは、この短い実行が終了した位置を要約したものです。安定したしきい値や不確実性の推定値ではありません。並べ替えは別の課題です。これらの観察はいずれも、集団スコア、診断、臨床スクリーニング、または四色型色覚の証拠ではありません。再実行は個別に保存され、Sense6が実行を統合したり最高値を残したりすることはありません。"
-  ],
   ["Repeat independently", "独立して再実施"],
-  ["29 completed blocks", "29ブロック完了"],
-  ["Completed", "完了"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "画面色ラボ / 29ブロック / 約4分"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -190,10 +171,6 @@
   ["Dot fields", "ドットフィールド"],
   ["3 runs", "3回"],
   ["The displayed difference adapts during two tasks.", "表示される差は、2つの課題中に適応します。"],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "色タイル選択とドットフィールドは、2回正解で差を小さくし、1回不正解で大きくする規則を使います。選択回数は14回と12回だけなので、終了時の水準は今回の結果を表すもので、安定したしきい値ではありません。"
-  ],
   ["Adaptive path", "適応の経過"],
   ["Correct and missed choices change the next displayed difference.", "正答と誤答に応じて、次に表示される差が変わります。"],
   [
@@ -215,8 +192,8 @@
     "探索トラックの前に、見やすい2つの視標と即時フィードバックでC字の切れ目の選び方を練習します。"
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "視標と背景は線形sRGBで輝度を一致させ、各ドットの明るさのばらつきも同じにしています。"
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "標的と背景は、ほぼ同じ明るさに見えるように調整され、点ごとの明るさのばらつきも共通です。わずかな明るさの差が残ることがあります。"
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -240,13 +217,13 @@
   ["Udito listening lab ready.", "Uditoの聴覚ラボを開始できます。"],
   ["Vision lab / selectable scope / about 4–8 minutes", "視覚ラボ / 範囲を選択 / 約4～8分"],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezzaは、各眼の角度視認細度と、標準範囲では公称低コントラスト条件による今回の実行内の影響を記述します。Meridianiの採点は停止中です。これは知覚実験であり、眼科検査ではありません。"
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezzaは、各眼の角度視認細度と、標準範囲では公称低コントラスト条件による今回の実行内の影響を記述します。これは知覚実験であり、眼科検査ではありません。"
   ],
   ["Two conditions. No composite score.", "2つの条件。総合得点なし。"],
   [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "高コントラストの細部と、公称低コントラストによる影響は分けて扱います。旧Meridianiスコアは、再設計と予備データが得られるまで停止しています。"
+    "High-contrast detail and nominal low-contrast cost remain separate.",
+    "高コントラストの細部と、公称低コントラストによる影響は分けて扱います。"
   ],
   [
     "Audio setup ready. Play the maximum-level reference before beginning.",
@@ -308,5 +285,172 @@
   ["Focused Sharpness", "視認精度のみ"],
   ["24 interactions per eye", "片眼につき24操作"],
   ["Sharpness + nominal contrast", "視認精度 + 公称コントラスト"],
-  ["44 interactions per eye", "片眼につき44操作"]
+  ["44 interactions per eye", "片眼につき44操作"],
+  ["You told colours apart down to about {level}° of hue.", "色相の差が約{level}°の色まで見分けられました。"],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "この画面で表示できる最小の差に達しました：色相{level}°以下。"
+  ],
+  ["On this run, colours had to differ by at least {level}° of hue.", "今回は、色相が少なくとも{level}°違う必要がありました。"],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "下の各ペアは、ちょうどその差があります。色の境目が見えますか？"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "色相は一周360°です。画面、周囲の光、目の疲れによってこの数値は変わります。"
+  ],
+  ["Does this make me a tetrachromat?", "これで私は4色型色覚だと言えますか？"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "このテストでは分かりません。画面は赤・緑・青の光を混ぜるだけなので、4種類目の錐体なら区別できるかもしれない違いを表示できません。良い結果は、画面上の色をよく見分けられるという意味です。"
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "推定された差：色相{level}°（ΔEOK {delta}）。"],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90%モデル範囲 {lower}°–{upper}° · 提示範囲 {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "隣り合う色の4つのペア"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "それぞれの推定値はこの画面での短い測定によるもので、繰り返すと変わります。集団内の順位、診断、4色型色覚の証拠ではありません。繰り返した結果は別々に保存され、合算されません。"
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "タイル選択とドットフィールドは、それまでのすべての回答から次の色の差を選びます。14回と12回の選択の後、90%モデル範囲つきの推定値を示します。"
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6の色テスト：画面上の色を、タイルでは色相約{tile}°、ドットでは約{field}°の差まで見分け、色のペアの{percent}%を正しく並べました。この画面での結果で、診断ではありません。"
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90%モデル範囲 {lower}–{upper} Hz · {trials}回中{correct}回正解"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90%モデル範囲 {lower}–{upper}% · {trials}回中{correct}回正解"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "今回出せる最も高い音まで聞こえました。実際の限界はもっと高いかもしれません。"
+  ],
+  ["For scale: neighbouring piano keys are about 6% apart.", "目安：ピアノの隣り合う鍵盤の差は約6%です。"],
+  ["Upper run boundary: {boundary} ({correct}/{trials} correct)", "今回の上限：{boundary}（{correct}/{trials}正解）"],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "{anchor} Hz付近の音程差：{step}（{correct}/{trials}正解）"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "音量：測定中は変更なしと申告。ブラウザーでは確認できません。"
+  ],
+  ["Volume: changed or uncertain during the run.", "音量：測定中に変更した、または不明。"],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "この画面でのSense6色の切れ目テスト：{levels}。簡単な確認問題：{correct}/{total}。数値が小さいほど色の差が小さいことを示します。診断ではありません。"
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6色の切れ目テスト：今回は判定できませんでした（簡単な確認問題 {correct}/{total}）。診断ではありません。"
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — 大きさの錯視ラボ"],
+  ["How much do pictures fool you?", "図形にどれくらいだまされますか？"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "同じ大きさの図形が違って見えることがあります。その効果の強さを調べ、最後に仕掛けを外して確かめましょう。"
+  ],
+  ["Visual illusions", "錯視"],
+  ["Circles among circles", "円に囲まれた円"],
+  ["Bars in a corridor", "廊下の中の棒"],
+  ["See the trick removed", "仕掛けを外して確認"],
+  ["Optical illusion test — size illusions | Sense6", "錯視テスト — 大きさの錯視 | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "医療検査でも知能検査でもありません。だまされるのは、ものを見る働きのごく普通の一部です。"
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioniは、同じ大きさの図形を違って見せる2種類の絵を使います。片方の図形の大きさが毎回変わり、あなたの選択から、2つが同じに見える点がわかります。"
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "結果は、この画面でのそれぞれの絵に対するパーセント値です。他の人との順位ではありません。"
+  ],
+  ["Visual illusions / about 3 minutes", "錯視 / 約3分"],
+  ["Same size.", "同じ大きさ。"],
+  ["Or is it?", "本当に？"],
+  ["Try the illusions", "錯視を試す"],
+  ["How the test finds your number.", "数値の求め方"],
+  ["Look for one second", "1秒間見る"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "絵が1秒間表示されて消えます。図形が大きく見えた側を選んでください。"
+  ],
+  ["The size keeps changing", "大きさは毎回変わる"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "次の大きさは回答に応じて決まり、2つの図形が同じに見える点へ近づいていきます。"
+  ],
+  ["Plain pictures check the task", "仕掛けのない絵で確認"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "6枚の絵には仕掛けがなく、片方がはっきり大きくなっています。間違いが多い場合、錯視の結果は表示されません。"
+  ],
+  ["What informed Illusioni.", "Illusioniの参考研究"],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "これらの研究を図と方法の参考にしています。この版の妥当性を示すものではありません。"
+  ],
+  ["Before you start", "始める前に"],
+  ["Answer with what you see.", "見えたとおりに答えてください。"],
+  ["Choose the shape that looks larger, even when you suspect a trick.", "仕掛けがあると思っても、大きく見えるほうを選んでください。"],
+  ["Hold or view the screen as usual and look at the middle of the picture.", "いつもどおりに画面を見て、絵の中央に視線を向けてください。"],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "絵は1枚につき1秒間表示されます。迷ったら、大きく感じるほうを選んでください。"
+  ],
+  ["Which centre circle looked larger?", "中央の円はどちらが大きく見えましたか？"],
+  ["Which bar looked taller?", "どちらの棒が高く見えましたか？"],
+  ["Left", "左"],
+  ["Right", "右"],
+  ["Yes, that one was larger.", "はい、そちらが大きい図形でした。"],
+  ["The other one was larger. Look at the next picture and try again.", "大きいのはもう一方でした。次の絵を見て、もう一度試してください。"],
+  ["Paused", "一時停止中"],
+  ["You left the page. The last picture will be shown again.", "ページを離れました。最後の絵をもう一度表示します。"],
+  ["Continue", "続ける"],
+  ["This run was inconclusive.", "今回は判定できませんでした。"],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "仕掛けのない絵での間違いが多く、錯視の数値は信頼できません。集中できるときにもう一度お試しください。"
+  ],
+  ["These drawings barely fooled you.", "この絵にはほとんどだまされませんでした。"],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "周囲に図があっても、2つの図形はほぼ実際の大きさに見えていました。"
+  ],
+  ["You saw a {level} size difference that was not there.", "実際にはない{level}の大きさの差が見えていました。"],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "2つの効果のうち強いほうの値です。だまされるのはよくあることです。視覚は図形を周囲と合わせて判断します。"
+  ],
+  [
+    "The other circle had to be {level} larger before both looked equal.",
+    "もう一方の円が{level}大きいときに、2つが同じ大きさに見えました。"
+  ],
+  ["The nearer bar had to be {level} taller before both looked equal.", "手前の棒が{level}高いときに、2本が同じ高さに見えました。"],
+  ["90% model range {lower} to {upper}", "90%モデル範囲：{lower}～{upper}"],
+  ["These two centre circles are exactly the same size.", "中央の2つの円は、まったく同じ大きさです。"],
+  ["These two bars are exactly the same height.", "この2本の棒は、まったく同じ高さです。"],
+  ["Remove the surroundings", "周囲を消す"],
+  ["Show the surroundings", "周囲を表示"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "数値は、この画面でこれらの絵を使った短い測定によるものです。絵が変われば数値も変わるため、他の場所の数値とは比べないでください。"
+  ],
+  ["Plain pictures answered correctly: {correct} of {total}.", "仕掛けのない絵の正解：{total}枚中{correct}枚。"],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "同じ大きさの円が{rings}、同じ高さの棒が{corridor}違って見えました。あなたはどれくらいだまされますか？"
+  ]
 ]

@@ -16,7 +16,7 @@ export const MESSAGE_SOURCES = Object.freeze({
   'gallery.headingLead': 'Explore how you',
   'gallery.headingFocus': 'see, hear and react.',
   'gallery.introduction':
-    'Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.',
+    'Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.',
   'gallery.testIncludes': 'What this test includes',
   'boundary.recreational':
     'Experimental perception tests for curiosity and fun—not medical tests or diagnoses.',

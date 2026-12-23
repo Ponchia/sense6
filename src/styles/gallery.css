@@ -532,6 +532,29 @@
   inset-inline-end: 0;
 }
 
+.mini-illusion {
+  align-items: center;
+  display: flex;
+  gap: 5.5rem;
+}
+
+.mini-illusion i {
+  background: var(--card-accent);
+  block-size: 2.4rem;
+  border-radius: 50%;
+  inline-size: 2.4rem;
+}
+
+.mini-illusion i:first-child {
+  outline: 0.6rem dotted color-mix(in srgb, var(--text) 45%, transparent);
+  outline-offset: 0.35rem;
+}
+
+.mini-illusion i:last-child {
+  outline: 1.9rem dotted color-mix(in srgb, var(--text) 45%, transparent);
+  outline-offset: 0.7rem;
+}
+
 .exam-card__body {
   display: flex;
   flex-direction: column;
@@ -743,47 +766,44 @@
     flex-direction: column;
   }
 
-  .exam-card__link {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(11rem, auto) 1fr;
-  }
-
+  /* On a phone the list is for choosing, so every test fits one short row.
+     The description and contents open with the test itself. */
+  .exam-card__link,
   .exam-grid > .exam-card:last-child:nth-child(odd) .exam-card__link {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(11rem, auto) 1fr;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
-  .exam-card__visual {
-    border-block-end: 1px solid var(--line);
-    border-inline-end: 0;
-    min-block-size: 11rem;
+  .exam-card__visual,
+  .exam-grid > .exam-card:last-child:nth-child(odd) .exam-card__visual {
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--line);
+    min-block-size: 7.5rem;
   }
 
-  /* Give the five choices room to breathe without a 240px poster per card. */
-  .exam-card__body {
-    gap: 0.55rem;
-    padding: 1.1rem;
+  .exam-card__visual > :not(.exam-card__glyph),
+  .exam-card__blurb,
+  .exam-card__facts,
+  .exam-card__cta {
+    display: none;
   }
 
   .exam-card__glyph {
-    font-size: 1.1rem;
-    inline-size: 2.7rem;
-    inset-block-start: 0.7rem;
-    inset-inline-start: 0.7rem;
+    inset: auto;
+    position: static;
   }
 
-  .exam-card .mini-plate,
-  .exam-card .mini-reflex {
-    inline-size: min(55%, 9.5rem);
+  .exam-card__body {
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
   }
 
-  .exam-card .mini-audio {
-    block-size: 8rem;
+  .exam-card__body h3 {
+    font-size: 1.2rem;
   }
 
-  .exam-grid > .exam-card:last-child:nth-child(odd) .exam-card__visual {
-    border-block-end: 1px solid var(--line);
-    border-inline-end: 0;
+  .exam-card__meta {
+    margin-block-end: 0;
   }
 
   .roadmap-item {
@@ -911,5 +931,21 @@
   .gallery-learn__links,
   .gallery-learn__resources {
     grid-template-columns: 1fr;
+  }
+}
+
+/* The narrowest phones keep two tests on one screen. */
+@media (max-width: 22.5rem) {
+  .exam-card__link,
+  .exam-grid > .exam-card:last-child:nth-child(odd) .exam-card__link {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .exam-card__body {
+    padding: 0.75rem;
+  }
+
+  .exam-card__body h3 {
+    font-size: 1.05rem;
   }
 }

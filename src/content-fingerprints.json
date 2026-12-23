@@ -1,22 +1,22 @@
 {
   "/": {
     "key": "site",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "343cf2c2d7652a72c4e61f0789b205f3"
   },
   "/ar/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "957138a920ef7896196f23c028dd4e3e"
+    "date": "2026-12-23",
+    "hash": "946c215a0407f015ea966747082d198a"
   },
   "/ar/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "672cf5a653e7f8278171d372467d7c63"
+    "date": "2026-12-23",
+    "hash": "bc04a69b56c823ebb5fa32aec8156749"
   },
   "/ar/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "f347925f87a9b658b6cc8a3e1ca58d35"
   },
   "/ar/color-blindness-guide/": {
@@ -26,7 +26,7 @@
   },
   "/ar/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "6722b67d398e82b9f177aaf47e6a66b8"
   },
   "/ar/hearing-range-guide/": {
@@ -34,10 +34,15 @@
     "date": "2026-10-11",
     "hash": "f40640e8bd452c0ba3ec0dd4d24c51d4"
   },
+  "/ar/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "a9ee5d57a61d94a9acb522794026c109"
+  },
   "/ar/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "8c6c0d5b942c17f09c19f7210da49bbe"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "b5217bd4a007cfb630eec3d418bc59d1"
   },
   "/ar/reaction-time-guide/": {
     "key": "learn",
@@ -46,7 +51,7 @@
   },
   "/ar/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "fa871cfbe5032c4e9758d384d3af2d43"
   },
   "/ar/tetrachromacy-guide/": {
@@ -56,13 +61,13 @@
   },
   "/ar/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "e7bcac5b26a367c974113a7d2771a5db"
+    "date": "2026-12-23",
+    "hash": "3cf7f04cee6b2fc0b66c9ca41546571b"
   },
   "/ar/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "00e95ffe510f018182d8cc87909250b6"
+    "date": "2026-12-23",
+    "hash": "ebfc27b804f563658de377475e76b432"
   },
   "/ar/visual-acuity-guide/": {
     "key": "learn",
@@ -71,17 +76,17 @@
   },
   "/de/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "3d83967b86774bbc38c5b53e4c34652d"
+    "date": "2026-12-23",
+    "hash": "bdfa1056e10a7a29b4d35e57a53a25a0"
   },
   "/de/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "856ccc03c8f89ce228507d7313e229b7"
+    "date": "2026-12-23",
+    "hash": "1d89eaf875f46593cc305f218d924c4b"
   },
   "/de/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "0503ceb1109c77ce9907ad105d44ae4e"
   },
   "/de/color-blindness-guide/": {
@@ -91,7 +96,7 @@
   },
   "/de/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "a5a39e1abc2ac0f7b06fdd3b63b0fbae"
   },
   "/de/hearing-range-guide/": {
@@ -99,10 +104,15 @@
     "date": "2026-12-11",
     "hash": "c3d9362de8d45ec1bb35cc6b703360e4"
   },
+  "/de/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "3c34f2f5ea3d60e1c9180ccbacae613a"
+  },
   "/de/learn/": {
-    "key": "learn",
-    "date": "2026-12-11",
-    "hash": "da9ebf4e1133f2fb360a5a06f26f14ad"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "90300695d7f10a1a13fc5b53d2af019c"
   },
   "/de/reaction-time-guide/": {
     "key": "learn",
@@ -111,7 +121,7 @@
   },
   "/de/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "ed46535a2b23822c19c4a15bad61bfac"
   },
   "/de/tetrachromacy-guide/": {
@@ -121,13 +131,13 @@
   },
   "/de/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "010518c803a8f3192e3994396aaed21e"
+    "date": "2026-12-23",
+    "hash": "b6d141cfa88793506d955c305e3297d1"
   },
   "/de/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "6b9479f6c9750b82c9cfe4f7e8e698a8"
+    "date": "2026-12-23",
+    "hash": "4c16b9a32e4acd8848d11a9d18a8efaf"
   },
   "/de/visual-acuity-guide/": {
     "key": "learn",
@@ -141,18 +151,18 @@
   },
   "/en/": {
     "key": "galleryEn",
-    "date": "2026-12-11",
-    "hash": "1850e328af412bbd5263c28fbf71b085"
+    "date": "2026-12-23",
+    "hash": "807b8a21818e4ac9967d3ca121cb148d"
   },
   "/en/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "4864f5e63a9ad63c931a8d6870cd183e"
+    "date": "2026-12-23",
+    "hash": "f46857992910917795bda2aaa7757caa"
   },
   "/en/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
-    "hash": "2ea78c5c87c8075b811e530de4f9e91a"
+    "date": "2026-12-23",
+    "hash": "b03b1a3887892614db6b941801d74cb4"
   },
   "/en/browser-timing-explorer/": {
     "key": "timingExplorer",
@@ -166,8 +176,8 @@
   },
   "/en/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
-    "hash": "0c01adb9c822831923142173469508f3"
+    "date": "2026-12-23",
+    "hash": "665f77f46f986532cb3d5008940f9ab0"
   },
   "/en/colour-context-explorer/": {
     "key": "colourContextExplorer",
@@ -184,10 +194,15 @@
     "date": "2026-12-11",
     "hash": "c6a9fdfd79741adb9aae8bef7ff7926e"
   },
+  "/en/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "353e2dc6e1413dcd10aa94e50a4a3ac8"
+  },
   "/en/learn/": {
     "key": "learnIndexEn",
-    "date": "2026-12-11",
-    "hash": "ecedd7d2239a5220082013078e9b4701"
+    "date": "2026-12-23",
+    "hash": "96ce60f4abf0fe4bf441753b2f5fb68d"
   },
   "/en/reaction-time-guide/": {
     "key": "learn",
@@ -196,18 +211,18 @@
   },
   "/en/research/": {
     "key": "researchIndex",
-    "date": "2026-12-19",
-    "hash": "56c0b892b9fea46bbd9c89a5dc7c5e6a"
+    "date": "2026-12-23",
+    "hash": "22983bea834a9bf13e2f1910eab7d543"
   },
   "/en/results-and-repeatability/": {
     "key": "resultsRepeatability",
-    "date": "2026-12-11",
-    "hash": "4bf9c98b2df395c0a1efca6c5cab9eb4"
+    "date": "2026-12-23",
+    "hash": "bd4dceda0ef12acb12a7c56ad9bec512"
   },
   "/en/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-12-12",
-    "hash": "2edaa20b179354976a119202a80fa41e"
+    "date": "2026-12-23",
+    "hash": "c86c67ab35f35771961925bee8d4da3b"
   },
   "/en/tetrachromacy-guide/": {
     "key": "learn",
@@ -216,13 +231,13 @@
   },
   "/en/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "7161525f7dad6a7acc58faf679c5623a"
+    "date": "2026-12-23",
+    "hash": "a6c97bc87cc88326836e4bb622daf810"
   },
   "/en/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "af9a519246ca0f8699422322ccb484b3"
+    "date": "2026-12-23",
+    "hash": "2b910f59a59df85aef6cdf5afcf1bc1b"
   },
   "/en/visual-acuity-guide/": {
     "key": "learn",
@@ -231,17 +246,17 @@
   },
   "/es/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "a802df7e4819359f4660aef7a453813a"
+    "date": "2026-12-23",
+    "hash": "a9a4c5f19f4acc9f149b44b184cb4962"
   },
   "/es/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "c5f6a23cd78529926170f0148d9811bb"
+    "date": "2026-12-23",
+    "hash": "e1acaf8417bd8963933735efa9d156ec"
   },
   "/es/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "9dd57a34d789b4874a95426bc0ac6424"
   },
   "/es/color-blindness-guide/": {
@@ -251,7 +266,7 @@
   },
   "/es/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "2b74f1571362d8d27f7c696d4c634df7"
   },
   "/es/hearing-range-guide/": {
@@ -259,10 +274,15 @@
     "date": "2026-10-11",
     "hash": "3a6b4a8e61965c1fb2fd9869efcd4f95"
   },
+  "/es/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "e20f4f0a0f26aaf1c35713af79a1ac09"
+  },
   "/es/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "ab5be59d4fc943781c618c9d7b61f73d"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "28d8e27a68fceb242743c2fd11481070"
   },
   "/es/reaction-time-guide/": {
     "key": "learn",
@@ -271,7 +291,7 @@
   },
   "/es/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "ecfdd27c673b00a7038bde22244c0172"
   },
   "/es/tetrachromacy-guide/": {
@@ -281,13 +301,13 @@
   },
   "/es/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "6a4d5c84c05478d26f78f49f110f6a46"
+    "date": "2026-12-23",
+    "hash": "e6c5bfc57c473461b6d8044f8f1e2391"
   },
   "/es/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "f21042cd461e80ff668009815957572b"
+    "date": "2026-12-23",
+    "hash": "65ebfde82ec505137c6085ed15d433fd"
   },
   "/es/visual-acuity-guide/": {
     "key": "learn",
@@ -296,17 +316,17 @@
   },
   "/fr/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "8d65f987721e86505ecd2ec4fa48599a"
+    "date": "2026-12-23",
+    "hash": "20afc2e4a4bbbd8f9542a82fda47d6e4"
   },
   "/fr/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "c24bbe116b501b57210ebb715e6cf35e"
+    "date": "2026-12-23",
+    "hash": "56dc98f248a9e7530977448d90d7057d"
   },
   "/fr/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "3ff04bb3868c46210214357b06c6271a"
   },
   "/fr/color-blindness-guide/": {
@@ -316,7 +336,7 @@
   },
   "/fr/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "7a4fec1464e2408308db7758fdcf7db9"
   },
   "/fr/hearing-range-guide/": {
@@ -324,10 +344,15 @@
     "date": "2026-10-11",
     "hash": "7b41ffbd7842601a72056c875db3d001"
   },
+  "/fr/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "e402c6eabbca8235642ae335247180d1"
+  },
   "/fr/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "70d10c0478888f3b04f5667a6543672c"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "07bb9ab1e736c93c20c106c06f17fa3a"
   },
   "/fr/reaction-time-guide/": {
     "key": "learn",
@@ -336,7 +361,7 @@
   },
   "/fr/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "b7226066bbaf4f03b5ea6fab2497c36b"
   },
   "/fr/tetrachromacy-guide/": {
@@ -346,13 +371,13 @@
   },
   "/fr/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "93bed0cd7dbef20b2ca3f450818631ff"
+    "date": "2026-12-23",
+    "hash": "f5a1d5be5e81744c667310c2094b0774"
   },
   "/fr/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "0f40065b66a9e0263324f9777dd78f70"
+    "date": "2026-12-23",
+    "hash": "f770885f37b8269385390c3eab6e13cf"
   },
   "/fr/visual-acuity-guide/": {
     "key": "learn",
@@ -361,17 +386,17 @@
   },
   "/hi/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "9258850977838f019092b1f13d00749f"
+    "date": "2026-12-23",
+    "hash": "45e0f3f6869c54ba84878117f179d4ad"
   },
   "/hi/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "54c47a3458c409e66c720265d34fdc72"
+    "date": "2026-12-23",
+    "hash": "986c0d9bb3a4bfa005c9aa6b4b056e29"
   },
   "/hi/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "96330d76ef2e563c01ac4f6df41c8f3c"
   },
   "/hi/color-blindness-guide/": {
@@ -381,7 +406,7 @@
   },
   "/hi/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "495521d6faa543e6438b6914c3097df4"
   },
   "/hi/hearing-range-guide/": {
@@ -389,10 +414,15 @@
     "date": "2026-10-11",
     "hash": "d7d96dc5bf0217f3f9734e53a8a71b5a"
   },
+  "/hi/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "4448f698b0bbb72fa590446431669618"
+  },
   "/hi/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "2b73e15047b94a37e76c74bd809bbd63"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "0ace1ab82a0c0e20d11def041496b16b"
   },
   "/hi/reaction-time-guide/": {
     "key": "learn",
@@ -401,7 +431,7 @@
   },
   "/hi/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "4c8ae74d6604d75780b62b167d81ef1c"
   },
   "/hi/tetrachromacy-guide/": {
@@ -411,13 +441,13 @@
   },
   "/hi/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "768926a23f17230b23f582f33b2f2217"
+    "date": "2026-12-23",
+    "hash": "8c4cc752c83725c16a018a173b6c7f3b"
   },
   "/hi/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "2e18908cd6a1afe83b25594b323afed4"
+    "date": "2026-12-23",
+    "hash": "375e475237399059e6d5bef2dabcf616"
   },
   "/hi/visual-acuity-guide/": {
     "key": "learn",
@@ -426,17 +456,17 @@
   },
   "/it/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "8f81d355038a353a0e8fbc49c3c2a276"
+    "date": "2026-12-23",
+    "hash": "c2e6336acf2089d829af976dd56663ac"
   },
   "/it/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "5d444717bcae4c74ecafc83cb7a5e4a0"
+    "date": "2026-12-23",
+    "hash": "92553510c88ae5deabab11007595588c"
   },
   "/it/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "0673ead7775ab482f3b36fe009a4f4e0"
   },
   "/it/color-blindness-guide/": {
@@ -446,7 +476,7 @@
   },
   "/it/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "fa1ad4e5a8d71aaa76dc04bde0df7829"
   },
   "/it/hearing-range-guide/": {
@@ -454,10 +484,15 @@
     "date": "2026-10-11",
     "hash": "66247777d80366eb1ca1c99badeee215"
   },
+  "/it/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "90310c9d602a14ea0b8501924657cf74"
+  },
   "/it/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "85e2f53b4ffa6fe97841bf11f4140e56"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "31e98881eb117c2cfa1955d1686f750b"
   },
   "/it/reaction-time-guide/": {
     "key": "learn",
@@ -466,7 +501,7 @@
   },
   "/it/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "f5a82d3fd5ef8461320e6e817746da78"
   },
   "/it/tetrachromacy-guide/": {
@@ -476,13 +511,13 @@
   },
   "/it/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "3903f98d0eb82163ae757f820f30fa88"
+    "date": "2026-12-23",
+    "hash": "40f72543011058350238dc91eae672c4"
   },
   "/it/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "456673d5a528f4b21e696649ec680fba"
+    "date": "2026-12-23",
+    "hash": "ff71dbbd599074c249e738a09ef505f0"
   },
   "/it/visual-acuity-guide/": {
     "key": "learn",
@@ -491,17 +526,17 @@
   },
   "/ja/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "829fa5f670ac6f539ec5564b53bea288"
+    "date": "2026-12-23",
+    "hash": "02d00fdb324473e637e587628c0552ba"
   },
   "/ja/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "7d7ea74a370e1709181e6890a7d03314"
+    "date": "2026-12-23",
+    "hash": "5b89768130e2d0f17a7647a9a0d185fd"
   },
   "/ja/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "6d07557eb6499ab935c2c4aa681dc5a3"
   },
   "/ja/color-blindness-guide/": {
@@ -511,7 +546,7 @@
   },
   "/ja/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "47ffb71b3a35171ef70cf1578c3a9590"
   },
   "/ja/hearing-range-guide/": {
@@ -519,10 +554,15 @@
     "date": "2026-12-11",
     "hash": "9c36d1c14ed261f22ad01672d82d4372"
   },
+  "/ja/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "8e1f1e550022bc438e99b16c5e9674ec"
+  },
   "/ja/learn/": {
-    "key": "learn",
-    "date": "2026-12-11",
-    "hash": "822624a8111d28ef6f4c667985df0e0d"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "1520a1164354a72b5a089a7bb5a0b47a"
   },
   "/ja/reaction-time-guide/": {
     "key": "learn",
@@ -531,7 +571,7 @@
   },
   "/ja/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "cdd5790cd7696e281d02b63bd09fc565"
   },
   "/ja/tetrachromacy-guide/": {
@@ -541,13 +581,13 @@
   },
   "/ja/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "82b8089f72f4c7fc559a6c8f1edbc18d"
+    "date": "2026-12-23",
+    "hash": "dd76951bb84efbf32920967488eb7b09"
   },
   "/ja/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "59a9fff9b2f27b4891b9e89eaf28b3b9"
+    "date": "2026-12-23",
+    "hash": "f996ae03e5bceb216ea265295886921a"
   },
   "/ja/visual-acuity-guide/": {
     "key": "learn",
@@ -556,17 +596,17 @@
   },
   "/ko/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "ba553064eecf8d53b24425cf0bdf10d7"
+    "date": "2026-12-23",
+    "hash": "86b10cff6c4786bcad73ff3804d83757"
   },
   "/ko/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "5843b81895cd6c8558a16d4cfb6b22ba"
+    "date": "2026-12-23",
+    "hash": "ad031d0cdd737af057321dbb224fe488"
   },
   "/ko/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1877c55967ddbaf4132b5cd01da0da05"
   },
   "/ko/color-blindness-guide/": {
@@ -576,7 +616,7 @@
   },
   "/ko/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "3d51243eccd61318424d6f2107c16584"
   },
   "/ko/hearing-range-guide/": {
@@ -584,10 +624,15 @@
     "date": "2026-10-11",
     "hash": "8d6ea1b4ac2af7672c86bfb6275f2096"
   },
+  "/ko/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "9c8f763566f5b67a54db1bb5c09ba313"
+  },
   "/ko/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "8ff13c635a6cc14528a2d30376c363b7"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "23609853f2af26fe4f0b7f1656de6d3c"
   },
   "/ko/reaction-time-guide/": {
     "key": "learn",
@@ -596,7 +641,7 @@
   },
   "/ko/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "5b6b847581af01bcca2580853403be8c"
   },
   "/ko/tetrachromacy-guide/": {
@@ -606,13 +651,13 @@
   },
   "/ko/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "ce0ab9d636f1f706ea3ce3790362e528"
+    "date": "2026-12-23",
+    "hash": "4d24785f8904fa47aa00c37d65a55998"
   },
   "/ko/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "09eb48bb4ede2b344d751fd269ac1b9a"
+    "date": "2026-12-23",
+    "hash": "54a8aa2a398de7383084297be157d853"
   },
   "/ko/visual-acuity-guide/": {
     "key": "learn",
@@ -621,17 +666,17 @@
   },
   "/pt-br/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "c3a2d107dcebb6d537896dfd4752e916"
+    "date": "2026-12-23",
+    "hash": "1dcb42035ac1ab905468a4dbfe5afe85"
   },
   "/pt-br/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "d896176e9d85472e02cfcc762dd8981d"
+    "date": "2026-12-23",
+    "hash": "6582ed35c8af520261d01d4920e34dd6"
   },
   "/pt-br/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "862578882a0324c5dca8713f8aef818e"
   },
   "/pt-br/color-blindness-guide/": {
@@ -641,7 +686,7 @@
   },
   "/pt-br/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "76c717a02f76c0bd87b9a82e13a4b916"
   },
   "/pt-br/hearing-range-guide/": {
@@ -649,10 +694,15 @@
     "date": "2026-10-11",
     "hash": "60a0c0838161a742543e6901302f6682"
   },
+  "/pt-br/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "019d1a2998f7a8c3c9995bbc310c6efc"
+  },
   "/pt-br/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "bda28e1fd552e5be7e2f0793f86cb705"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "e1146d162c6b1b5b1f237a60328ed210"
   },
   "/pt-br/reaction-time-guide/": {
     "key": "learn",
@@ -661,7 +711,7 @@
   },
   "/pt-br/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "440c51cbcfdc0539c90c41494cebfffd"
   },
   "/pt-br/tetrachromacy-guide/": {
@@ -671,13 +721,13 @@
   },
   "/pt-br/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "12d448496127028cdd694a41048ce56e"
+    "date": "2026-12-23",
+    "hash": "52a83d1b8a129ede73816ddd88094e33"
   },
   "/pt-br/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "5ea1151ffb20a9df7f3cb53e86ff0010"
+    "date": "2026-12-23",
+    "hash": "8f28eaf4948173dadb724d449c99b585"
   },
   "/pt-br/visual-acuity-guide/": {
     "key": "learn",
@@ -686,17 +736,17 @@
   },
   "/pt/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "a3786c10a86d1e3d1f998bbeea610cd5"
+    "date": "2026-12-23",
+    "hash": "c81e58f9233b8e25ac228f0f5d2c0f0a"
   },
   "/pt/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "1d5ba8526822951cd24c418e17f96c90"
+    "date": "2026-12-23",
+    "hash": "e8c927456cadd9f76d9efa5d8b2cd9c5"
   },
   "/pt/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "73af0f5a14be1d1cafeb72b8b0e80bf3"
   },
   "/pt/color-blindness-guide/": {
@@ -706,7 +756,7 @@
   },
   "/pt/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1c5fad8e31c6bbc18e22f7224610d2af"
   },
   "/pt/hearing-range-guide/": {
@@ -714,10 +764,15 @@
     "date": "2026-10-11",
     "hash": "7821290482631b4d943a1cd233e295ef"
   },
+  "/pt/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "74e41ee7b1ee6fed4ab119d8bbe55aeb"
+  },
   "/pt/learn/": {
-    "key": "learn",
-    "date": "2026-10-11",
-    "hash": "24b611af5e0c7009fe2de7bc50bb18ce"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "0b4d7ccf7f9303ec97a20ee559f4fe77"
   },
   "/pt/reaction-time-guide/": {
     "key": "learn",
@@ -726,7 +781,7 @@
   },
   "/pt/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "8733702d800290b80a39f790d2edb92d"
   },
   "/pt/tetrachromacy-guide/": {
@@ -736,13 +791,13 @@
   },
   "/pt/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "16fec21d3f925dc4d6ec88643f453652"
+    "date": "2026-12-23",
+    "hash": "1da9458c3853487a0460c406c8524f0c"
   },
   "/pt/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "b63730f49e7ff960abf01d6d64e38317"
+    "date": "2026-12-23",
+    "hash": "6e724a733f6686329845e31a6e4abfaa"
   },
   "/pt/visual-acuity-guide/": {
     "key": "learn",
@@ -751,17 +806,17 @@
   },
   "/zh-hans/": {
     "key": "site",
-    "date": "2026-11-21",
-    "hash": "465e6632e4c57187bbe0bcea655c69f3"
+    "date": "2026-12-23",
+    "hash": "f7e2b75ca55c7d053380a190fa94f367"
   },
   "/zh-hans/about/": {
     "key": "about",
-    "date": "2026-10-12",
-    "hash": "181b731a79777f4fff6d6e3513456b1f"
+    "date": "2026-12-23",
+    "hash": "3d69817c86efddaa7d4dd43a76e7d632"
   },
   "/zh-hans/acutezza/": {
     "key": "exams.acutezza",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "31a6eb2a6b88999930d41b65f68536ff"
   },
   "/zh-hans/color-blindness-guide/": {
@@ -771,7 +826,7 @@
   },
   "/zh-hans/color-blindness/": {
     "key": "exams.color-blindness",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1e17a5feb8447b4711d90bc6d12a4560"
   },
   "/zh-hans/hearing-range-guide/": {
@@ -779,10 +834,15 @@
     "date": "2026-12-11",
     "hash": "1bf4cf94987a75e2871c08a54e0da657"
   },
+  "/zh-hans/illusioni/": {
+    "key": "exams.illusioni",
+    "date": "2026-12-23",
+    "hash": "4d72fac763ca114975d091f2a3c51a2c"
+  },
   "/zh-hans/learn/": {
-    "key": "learn",
-    "date": "2026-12-11",
-    "hash": "6b1b1a9dbcb7db65a3b021c919122b6a"
+    "key": "learnIndexLocalized",
+    "date": "2026-12-23",
+    "hash": "0f7389c7769d5aaa075a907a850c7c62"
   },
   "/zh-hans/reaction-time-guide/": {
     "key": "learn",
@@ -791,7 +851,7 @@
   },
   "/zh-hans/riflessi/": {
     "key": "exams.riflessi",
-    "date": "2026-11-21",
+    "date": "2026-12-23",
     "hash": "1dc07bb3ea1905b0e74aee37b18ab861"
   },
   "/zh-hans/tetrachromacy-guide/": {
@@ -801,13 +861,13 @@
   },
   "/zh-hans/tetracromia/": {
     "key": "exams.tetracromia",
-    "date": "2026-11-21",
-    "hash": "a2679b7cb334272059b23c3c0a29ed0e"
+    "date": "2026-12-23",
+    "hash": "5df332c5486a4254f694b4153dc66037"
   },
   "/zh-hans/udito/": {
     "key": "exams.udito",
-    "date": "2026-12-11",
-    "hash": "7138d0e6388a095431670fcd78c08869"
+    "date": "2026-12-23",
+    "hash": "863c7b229ca82d78483e7da705592477"
   },
   "/zh-hans/visual-acuity-guide/": {
     "key": "learn",

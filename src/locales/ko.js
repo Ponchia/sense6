@@ -204,6 +204,10 @@ const rows = [
     '표준 은행 또는 신분증의 빈 면을 화면에 놓습니다. 외부 가장자리가 일치할 때까지 직사각형을 조정합니다. Sense6는 카드 세부 정보를 읽지 않으며 카메라를 사용하지 않습니다.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    '카드를 세로로 드세요. 자를 사용해 직사각형 너비를 정확히 54 mm로 맞추세요. 카드가 들어가지 않으면 더 큰 화면을 사용하세요.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     '자를 사용해 직사각형 너비를 정확히 85.6 mm로 맞추세요. 카드가 들어가지 않으면 가로 방향으로 돌리거나 더 큰 화면을 사용하세요.',
   ],
@@ -351,7 +355,6 @@ const rows = [
   ['Stop safely', '안전하게 정지하세요'],
   ['Short ramped tones', '짧은 경사 톤'],
   ['Response recorded.', '반응이 기록되었습니다.'],
-  ['Not settled', '미정산'],
   ['Device-relative, never dB HL.', '장치 기준이며 절대 dB HL가 아닙니다.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1018,10 +1021,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     '듣기 측정을 중단했습니다. 완료되지 않은 결과는 저장되지 않았습니다.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    '{anchor} Hz 부근의 음높이 간격: {step}; {completion}; 반전 {reversals}회 / 시도 {trials}회',
-  ],
   ['Playback interruptions: {count}', '재생 중단: {count}회'],
   ['Playing maximum-level reference…', '최대 레벨 기준음 재생 중…'],
   ['Portata control accuracy: {accuracy}', 'Portata 조작 정확도: {accuracy}'],
@@ -1058,10 +1057,6 @@ const rows = [
     '이 화면 영역은 신뢰할 수 있는 스윕을 하기에는 너무 좁습니다. 가로 방향, 더 큰 화면 또는 자로 잰 거리를 사용하세요.',
   ],
   ['Timing: {timing}; interruptions: {interruptions}', '타이밍: {timing}; 중단: {interruptions}'],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    '상한 측정값: {boundary}; {completion}; 반전 {reversals}회 / 시도 {trials}회',
-  ],
   ['indeterminate (display-range bound)', '판정 불가(화면 표시 범위 한계)'],
   ['lower bound at the display ceiling', '화면 상한에서의 하한값'],
   ['upper bound at the display floor', '화면 하한에서의 상한값'],
@@ -1102,9 +1097,6 @@ const rows = [
   ['Tile moved to position {position}.', '타일을 {position}번 위치로 옮겼습니다.'],
   ['Order recorded. Run {current} of {total}.', '순서를 기록했습니다. {total}회 중 {current}회.'],
   ['{name} listening runner', '{name} 듣기 테스트'],
-  ['Converged to the configured reversal target', '설정된 반전 목표에 도달하여 수렴'],
-  ['Bounded at the technical frequency ceiling', '기술적 주파수 상한에 도달'],
-  ['Maximum trials reached before convergence', '수렴 전에 최대 시도 횟수에 도달'],
   ['Incomplete', '미완료'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

@@ -75,7 +75,7 @@ jobs:
     # The indexable set now includes 163 routes across the published locales
     # and complete English resources. Preserve the 0.4-minute-per-route
     # scheduling allowance without dropping any route from the weekly sweep.
-    timeout-minutes: 66
+    timeout-minutes: 74
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     env:

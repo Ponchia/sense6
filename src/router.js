@@ -22,8 +22,20 @@ export function currentRoute() {
   return currentLocation().route;
 }
 
-/** @param {string} name @param {string} locale @param {{ replace?: boolean }} options */
-export function navigate(name, locale = 'en', { replace = false } = {}) {
+/**
+ * The only public query a language change may carry: the short reaction task.
+ * Anything else in the address stays behind.
+ * @param {string} route
+ * @param {Pick<Location, 'search'>} [location]
+ */
+export function publicScopeSearch(route, location = window.location) {
+  return route === 'riflessi' && new URLSearchParams(location.search).get('scope') === 'signal'
+    ? '?scope=signal'
+    : '';
+}
+
+/** @param {string} name @param {string} locale @param {{ replace?: boolean, search?: string }} options */
+export function navigate(name, locale = 'en', { replace = false, search = '' } = {}) {
   const route = String(name).replace(/^\/+|\/+$/g, '');
   const current = currentLocation();
   if (
@@ -32,7 +44,7 @@ export function navigate(name, locale = 'en', { replace = false } = {}) {
   ) {
     return false;
   }
-  const target = `/${locale}/${route ? `${route}/` : ''}`;
+  const target = `/${locale}/${route ? `${route}/` : ''}${search}`;
   if (`${window.location.pathname}${window.location.search}${window.location.hash}` === target) {
     return true;
   }

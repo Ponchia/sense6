@@ -123,8 +123,8 @@ const QUICK_UDITO = {
     feedbackMs: 2,
     audio: { toneMs: 8, gapMs: 4, rampMs: 1, referenceMs: 18 },
     headphones: { practiceTrials: 1, scoredTrials: 2, passCorrect: 2 },
-    range: { targetReversals: 0, minTrials: 2, maxTrials: 2, controlAt: [] },
-    pitch: { targetReversals: 0, minTrials: 2, maxTrials: 2 },
+    range: { trials: 2, controlAt: [] },
+    pitch: { trials: 2 },
   },
 };
 

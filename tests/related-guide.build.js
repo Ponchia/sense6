@@ -8,7 +8,7 @@ import { LEARN_PUBLISHED_LOCALES } from '../src/learn-publication.js';
 const DIST = new URL('../dist/', import.meta.url);
 
 test('every generated experiment landing links only to an actually published guide in its language', async () => {
-  for (const exam of EXAMS) {
+  for (const exam of EXAMS.filter(({ id }) => id !== 'illusioni')) {
     for (const locale of LEARN_PUBLISHED_LOCALES) {
       const html = await readFile(new URL(`${locale}/${exam.route}/index.html`, DIST), 'utf8');
       const related = relatedGuideMarkup(exam.id, locale);

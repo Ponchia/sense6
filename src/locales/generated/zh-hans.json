@@ -56,8 +56,8 @@
   ["Explore how you", "探索你的感知："],
   ["see, hear and react.", "看、听与反应。"],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "尝试五项免费的色彩、听觉、视觉细节与反应时间实验。设备和设置会影响每一项结果。"
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "尝试六项免费的色彩、听觉、视觉细节、错觉与反应时间实验。设备和设置会影响每一项结果。"
   ],
   ["Colour discrimination experiment — Tetracromia | Sense6", "色彩辨别实验 — Tetracromia | Sense6"],
   ["Colour vision experiment — Daltonia | Sense6", "色觉实验 — Daltonia | Sense6"],
@@ -152,30 +152,11 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · 约3–4分钟"],
   ["All three instruments · about 5–7 minutes", "全部三个测量项目 · 约5–7分钟"],
   ["Two focused listening measures.", "两项精简听觉测量。"],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "请将各项任务分开理解。这项固定29区块实验太短，无法确定稳定阈值、稳定色相特征或总体能力评分。"
-  ],
-  ["blocks", "区块"],
   ["{correct} of {presentations} correct", "{presentations}次中{correct}次正确"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "自适应水平在OKLCH色相约{level}°（ΔEOK {delta}）处结束。"
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "呈现范围 {minimum}°–{maximum}° · 方向变化 {reversals} 次"
-  ],
   ["{percent}% of pairs ordered", "{percent}%的配对顺序正确"],
   ["Mean pair ordering across {runs} fixed-anchor arcs.", "在{runs}个固定锚点弧段上的平均配对顺序。"],
   ["Run values: {values}%", "各次运行值：{values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "最终自适应水平仅概括这次短时运行结束的位置；它们不是稳定阈值或不确定度估计。排序是另一项独立任务。这些观察都不是人群评分、诊断、临床筛查或四色视觉的证据。每次重复都会独立保存；Sense6不会合并多次运行，也不会保留最佳值。"
-  ],
   ["Repeat independently", "独立重复"],
-  ["29 completed blocks", "已完成29个区块"],
-  ["Completed", "已完成"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "屏幕色彩实验室 / 29个区块 / 约4分钟"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -187,10 +168,6 @@
   ["Dot fields", "点阵"],
   ["3 runs", "3次测量"],
   ["The displayed difference adapts during two tasks.", "显示的差异会在两项任务中自适应变化。"],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "色块选择和点阵使用答对两次减小差异、答错一次增大差异的规则。由于分别只有14次和12次选择，最终水平只描述本次测量，并不是稳定阈值。"
-  ],
   ["Adaptive path", "自适应过程"],
   ["Correct and missed choices change the next displayed difference.", "正确和错误选择会改变下一次显示的差异。"],
   [
@@ -212,8 +189,8 @@
     "探索轨迹开始前，两个清晰视标会通过即时反馈教你如何选择C形缺口。"
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "视标与背景在线性sRGB中匹配亮度，并采用相同的逐点亮度变化。"
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "目标与背景经过调整，看起来亮度大致相同，并采用相同的点状亮度变化。仍可能存在细微的亮度差异。"
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -237,14 +214,11 @@
   ["Udito listening lab ready.", "Udito听觉实验室已准备就绪。"],
   ["Vision lab / selectable scope / about 4–8 minutes", "视力实验室 / 可选范围 / 约4–8分钟"],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezza描述每只眼睛的角度细节分辨能力；在标准范围中，还描述标称低对比度条件在本次测量内带来的影响。Meridiani评分已暂停。这是一项知觉实验，不是眼科检查。"
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezza描述每只眼睛的角度细节分辨能力；在标准范围中，还描述标称低对比度条件在本次测量内带来的影响。这是一项知觉实验，不是眼科检查。"
   ],
   ["Two conditions. No composite score.", "两种条件。不合成总分。"],
-  [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "高对比度细节与标称低对比度的影响会分开呈现。原Meridiani评分已暂停，等待重新设计和初步研究数据。"
-  ],
+  ["High-contrast detail and nominal low-contrast cost remain separate.", "高对比度细节与标称低对比度的影响会分开呈现。"],
   ["Audio setup ready. Play the maximum-level reference before beginning.", "音频设置已准备就绪。开始前请播放最高电平参考音。"],
   ["{name} instructions ready.", "{name}说明已准备就绪。"],
   ["{name} sound runner ready.", "{name}声音测试已准备就绪。"],
@@ -293,5 +267,163 @@
   ["Focused Sharpness", "仅测清晰度"],
   ["24 interactions per eye", "每只眼24次操作"],
   ["Sharpness + nominal contrast", "清晰度 + 标称对比度"],
-  ["44 interactions per eye", "每只眼44次操作"]
+  ["44 interactions per eye", "每只眼44次操作"],
+  ["You told colours apart down to about {level}° of hue.", "您能分辨色相相差约{level}°的颜色。"],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "您已达到此屏幕能显示的最小差异：色相{level}°或更小。"
+  ],
+  ["On this run, colours had to differ by at least {level}° of hue.", "在这次测试中，颜色的色相至少需要相差{level}°。"],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "下面每对颜色正好相差这么多。您能看出一种颜色在哪里结束、另一种从哪里开始吗？"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "色相一整圈为360°。屏幕、周围光线和眼睛疲劳都会改变这个数字。"
+  ],
+  ["Does this make me a tetrachromat?", "这说明我是四色视觉者吗？"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "这项测试无法判断。屏幕只混合红、绿、蓝三种光，无法显示第四种视锥细胞可能分辨出的差异。结果好说明您善于分辨屏幕上的颜色。"
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "估计差异：色相{level}°（ΔEOK {delta}）。"],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90%模型范围 {lower}°–{upper}° · 呈现范围 {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "四对相邻的颜色"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "每个估计值都来自在此屏幕上的一次简短测试，重复时会有变化。它不是人群评分、诊断，也不是四色视觉的证据。重复测试分别保存，从不合并。"
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "色块选择和点阵会根据您之前的所有回答选择下一个差异。在14次和12次选择后，给出带有90%模型范围的估计值。"
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6色彩测试：我在色块中能分辨约{tile}°的色相差异，在点阵中约{field}°，并把{percent}%的颜色对排对了顺序。仅代表此屏幕上的结果，不是诊断。"
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90%模型范围 {lower}–{upper} Hz · {trials}次中{correct}次正确"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90%模型范围 {lower}–{upper}% · {trials}次中{correct}次正确"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "您听到了这次测试能播放的最高音。您自身的上限可能更高。"
+  ],
+  ["For scale: neighbouring piano keys are about 6% apart.", "作为参照：钢琴相邻两个琴键约相差6%。"],
+  ["Upper run boundary: {boundary} ({correct}/{trials} correct)", "本次测试上限：{boundary}（{correct}/{trials}正确）"],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "{anchor} Hz附近的音高差：{step}（{correct}/{trials}正确）"
+  ],
+  ["Volume: reported unchanged during the run. The browser could not verify it.", "音量：自述测试期间未改变。浏览器无法核实。"],
+  ["Volume: changed or uncertain during the run.", "音量：测试期间改变过或不确定。"],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "在此屏幕上的Sense6彩色缺口测试：{levels}。简单检查：{correct}/{total}。数字越小，颜色差异越小。不是诊断。"
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6彩色缺口测试：本次测试无法得出结论（简单检查{correct}/{total}）。不是诊断。"
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — 大小错觉实验室"],
+  ["How much do pictures fool you?", "图形能骗过您多少？"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "两个相同的图形看起来可能大小不同。测一测这种效果对您有多强，再去掉机关看看。"
+  ],
+  ["Visual illusions", "视错觉"],
+  ["Circles among circles", "圆环中的圆"],
+  ["Bars in a corridor", "走廊中的竖条"],
+  ["See the trick removed", "去掉机关看真相"],
+  ["Optical illusion test — size illusions | Sense6", "视错觉测试 — 大小错觉 | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "这不是医学或智力测试。被错觉骗到是正常视觉的一部分。"
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni展示两种让相同图形看起来不同的图画。其中一个图形的大小会逐图变化，您的选择会显示两者在何时看起来相等。"
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "结果是每种图画在此屏幕上的百分比，不是与他人比较的排名。"
+  ],
+  ["Visual illusions / about 3 minutes", "视错觉 / 约3分钟"],
+  ["Same size.", "大小相同。"],
+  ["Or is it?", "真的吗？"],
+  ["Try the illusions", "体验错觉"],
+  ["How the test finds your number.", "测试如何得出您的数值"],
+  ["Look for one second", "看一秒钟"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "图画出现一秒后消失。请选择图形看起来更大的一侧。"
+  ],
+  ["The size keeps changing", "大小不断变化"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "下一个大小取决于您的回答，测试会逐步接近两个图形看起来相等的那一点。"
+  ],
+  ["Plain pictures check the task", "普通图画用于核对"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "有六张图没有机关，其中一个图形明显更大。如果答错太多，将不给出错觉结果。"
+  ],
+  ["What informed Illusioni.", "Illusioni的研究依据"],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "这些研究为图画和方法提供了依据，但并未验证本版本。"
+  ],
+  ["Before you start", "开始之前"],
+  ["Answer with what you see.", "按您看到的回答。"],
+  ["Choose the shape that looks larger, even when you suspect a trick.", "即使怀疑有机关，也请选择看起来更大的图形。"],
+  ["Hold or view the screen as usual and look at the middle of the picture.", "像平时一样看屏幕，并注视图画中央。"],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "每张图显示一秒。如果不确定，请选择感觉更大的一侧。"
+  ],
+  ["Which centre circle looked larger?", "哪一侧的中心圆看起来更大？"],
+  ["Which bar looked taller?", "哪根竖条看起来更高？"],
+  ["Left", "左侧"],
+  ["Right", "右侧"],
+  ["Yes, that one was larger.", "对，那一个更大。"],
+  ["The other one was larger. Look at the next picture and try again.", "另一个更大。请看下一张图再试一次。"],
+  ["Paused", "已暂停"],
+  ["You left the page. The last picture will be shown again.", "您离开了页面。最后一张图将重新显示。"],
+  ["Continue", "继续"],
+  ["This run was inconclusive.", "本次测试没有得出结论。"],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "普通图画答错过多，错觉数值不可靠。请在能集中注意力时再试一次。"
+  ],
+  ["These drawings barely fooled you.", "这些图画几乎没有骗到您。"],
+  ["Both shapes looked close to their real size, even with the surroundings.", "即使有周围的图形，两者看起来也接近真实大小。"],
+  ["You saw a {level} size difference that was not there.", "您看到了并不存在的{level}大小差异。"],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "这是两种效果中较强的一个。被骗到很常见：视觉会把图形与周围环境一起判断。"
+  ],
+  ["The other circle had to be {level} larger before both looked equal.", "另一个圆要大{level}，两者看起来才相等。"],
+  ["The nearer bar had to be {level} taller before both looked equal.", "较近的竖条要高{level}，两者看起来才相等。"],
+  ["90% model range {lower} to {upper}", "90%模型范围：{lower}至{upper}"],
+  ["These two centre circles are exactly the same size.", "这两个中心圆大小完全相同。"],
+  ["These two bars are exactly the same height.", "这两根竖条高度完全相同。"],
+  ["Remove the surroundings", "去掉周围图形"],
+  ["Show the surroundings", "显示周围图形"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "每个数值都来自在此屏幕上用这些图画进行的简短测试。换用其他图画会得到不同数值，因此请勿与别处的数据比较。"
+  ],
+  ["Plain pictures answered correctly: {correct} of {total}.", "普通图画答对：{total}张中的{correct}张。"],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "两个相同的圆在我看来相差{rings}，两根相同的竖条相差{corridor}。这些图画能骗过你多少？"
+  ]
 ]

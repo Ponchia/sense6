@@ -56,6 +56,14 @@ const CARDS = [
     glyph: 'A',
   },
   {
+    id: 'illusioni',
+    accent: '#ff7a45',
+    eyebrow: 'ILLUSIONI',
+    title: 'Size illusions',
+    copy: 'SAME SIZE. OR IS IT?',
+    glyph: 'I',
+  },
+  {
     id: 'browser-timing-explorer',
     accent: '#4cc9f0',
     eyebrow: 'INTERACTIVE TEACHING TOOL',

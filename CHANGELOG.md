@@ -11,6 +11,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Illusioni, a three-minute lab that measures how strongly two size illusions
+  change what you see, then removes the trick. It reports a percentage and model
+  range for each drawing, keeps results in the private journal, and is available
+  in all 12 languages. Migration `0004` adds its name to the daily counters and
+  must be applied before this release.
 - An English display-colour guide connecting encoded values, reported gamut,
   physical display behaviour and repeat conditions to the existing colour
   explorer and labs. It includes a printable checklist and primary sources.
@@ -61,6 +66,31 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   and true transitive startup-bundle ratchets.
 
 ### Changed
+
+- On phones, the gallery lists each test in one short row, so all of them can be
+  compared without scrolling past full-height cards. The English gallery links to
+  the "Do these greys match?" demonstration.
+- Every result page links to the private journal after a saved run.
+- Riflessi comparisons in the journal warn when the posture or timing quality
+  differed between runs.
+- Daltonia no longer says its target and field are luminance matched; a small
+  brightness difference can remain. The notes on the Cambridge Colour Test now
+  describe its published method.
+- Acutezza's introduction no longer mentions a score that was removed. The static
+  descriptions of Daltonia, Riflessi, Udito and Acutezza match what each task
+  measures.
+
+- Tetracromia's tile and dot tasks and Udito's range and pitch tasks use a
+  Bayesian threshold track with a fixed number of trials. Every finished run now
+  reports an estimate with a 90% model interval, or a limit when the run reached
+  the end of what the device can present. Previously most careful listeners got
+  "Not settled" for pitch, and every accurate Tetracromia run ended at the same
+  number. New runs use `screen-colour-lab-v3` and `udito-v3` and stay separate
+  from earlier ones in the journal.
+- Tetracromia's result opens with a plain sentence, shows neighbouring colours at
+  the estimated distance, and answers whether it can indicate tetrachromacy.
+- Shared summaries for Tetracromia and Daltonia are translated. An inconclusive
+  Daltonia run shares that verdict instead of its levels.
 
 - The English homepage and Learn hub share links to all four learning resources,
   preserving the existing guides and timing/classroom entry points. The hub
@@ -121,6 +151,28 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Moving a phone's address bar no longer ends a Tetracromia, Daltonia or
+  Acutezza run. Setup checks now use the browser's small viewport height, which
+  stays the same while the bar slides. Rotation, zoom and window changes still
+  end or pause a run.
+- Riflessi accepts the first Space press in Segnale and Tenuta. The response
+  control now receives focus when each block starts or resumes, and the task
+  brief counts only the instruments in the selected scope.
+- Acutezza records the blind-spot distance between the centres of the dot and
+  the square. It previously measured to the dot's edge, which overestimated the
+  viewing distance by about 15 mm on a typical display. Results use the new
+  `acutezza-v3` method and stay separate from earlier ones in the journal.
+- Acutezza shows the calibration card upright on a phone held upright, so its
+  short edge can be matched. The card was wider than the screen before.
+- Tetracromia shows nominal OKLab differences on the CSS Color 4 scale. The
+  displayed number was 100 times larger.
+- Udito plays its reference and audibility anchors in order. Starting one during
+  the other could leave the setup stuck on "Playing".
+- The journal no longer calculates a difference when a result is only a limit,
+  such as "at least 18,000 Hz".
+- Changing language keeps the short reaction task selected.
+- Start buttons for all five labs are visible without scrolling on common laptop
+  screens, and phone setup screens are shorter.
 - Localized guides keep their address, language and content when a translation
   file cannot load. They used to switch to the English address, which Google
   recorded as a redirect for the Spanish tetrachromacy guide.

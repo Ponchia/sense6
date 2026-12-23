@@ -685,6 +685,30 @@ test('Space and Enter require the focused Riflessi response control', async ({ p
   await expect(page.getByRole('heading', { name: /Now the measured block/i })).toBeVisible();
 });
 
+test('the first Space press counts without moving focus by hand @pr-smoke', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Keyboard journey');
+  await installQuickRiflessi(page);
+  await page.goto('/en/riflessi/?scope=signal');
+  await page.getByRole('button', { name: /^Keyboard/i }).click();
+  await page.getByLabel(/I understand this measures this browser/i).check();
+  await page.getByRole('button', { name: /Begin selected scope/i }).click();
+  await expect(page.locator('.rx-brief__copy .ui-eyebrow')).toContainText('01 of 01');
+  await page.getByRole('button', { name: /Start practice/i }).press('Enter');
+  const chamber = page.locator('[data-rx-chamber]');
+  await expect(page.locator('[data-rx-response="signal"]')).toBeFocused();
+  await expect(chamber).toHaveAttribute('data-rx-state', 'live');
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('heading', { name: /Now the measured block/i })).toBeVisible();
+});
+
+test('changing language keeps the short reaction task and nothing else', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Routing is viewport independent');
+  await page.goto('/en/riflessi/?scope=signal&note=private');
+  await page.locator('[data-locale-select]').selectOption('it');
+  await expect(page).toHaveURL(/\/it\/riflessi\/\?scope=signal$/);
+  await expect(page.locator('[data-rx-consent]')).toBeVisible();
+});
+
 test('Riflessi ignores secondary and non-primary pointer responses', async ({ page }) => {
   await installQuickRiflessi(page);
   await page.goto('/en/riflessi/');
@@ -774,7 +798,8 @@ test('runner progress, headings, focus, and paused state are accessible @pr-smok
   await page.getByRole('button', { name: /Start practice/i }).click();
 
   const runnerTitle = page.getByRole('heading', { level: 1, name: /Segnale response runner/i });
-  await expect(runnerTitle).toBeFocused();
+  await expect(runnerTitle).toBeAttached();
+  await expect(page.locator('[data-rx-response="signal"]')).toBeFocused();
   await expect(page.locator('[data-rx-status]')).not.toHaveAttribute('aria-live');
   await expect(page.locator('[data-rx-feedback]')).toHaveAttribute('aria-live', 'polite');
   await expect(page.getByRole('progressbar', { name: /Instrument progress/i })).toHaveAttribute(

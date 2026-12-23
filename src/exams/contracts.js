@@ -5,7 +5,7 @@
  * presentation metadata; controllers own each experiment's runtime.
  */
 
-/** @typedef {'tetracromia' | 'color-blindness' | 'riflessi' | 'udito' | 'acutezza'} ExamId */
+/** @typedef {'tetracromia' | 'color-blindness' | 'riflessi' | 'udito' | 'acutezza' | 'illusioni'} ExamId */
 /** @typedef {{ field: string, cautionRatio: number, hardRatio: number }} DistanceTolerance */
 /** @typedef {{ hard: readonly string[], caution: readonly string[], alwaysCaution: readonly string[], distanceTolerance?: Readonly<DistanceTolerance> }} JournalPolicy */
 /** @typedef {{ id: ExamId, metricTest: string, journal: Readonly<JournalPolicy> }} ExamContract */
@@ -49,7 +49,7 @@ export const EXAM_CONTRACTS = Object.freeze({
     metricTest: 'riflessi',
     journal: {
       hard: ['display', 'inputMode'],
-      caution: ['frameCadence'],
+      caution: ['frameCadence', 'physicalSetup', 'timingHealth'],
       alwaysCaution: [],
     },
   }),
@@ -74,6 +74,15 @@ export const EXAM_CONTRACTS = Object.freeze({
         cautionRatio: 0.05,
         hardRatio: 0.1,
       },
+    },
+  }),
+  illusioni: defineContract({
+    id: 'illusioni',
+    metricTest: 'illusioni',
+    journal: {
+      hard: [],
+      caution: ['display', 'viewport'],
+      alwaysCaution: [],
     },
   }),
 });

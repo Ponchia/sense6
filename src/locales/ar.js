@@ -204,6 +204,10 @@ const rows = [
     'ضع الجانب الفارغ من بطاقة البنك أو بطاقة الهوية القياسية على الشاشة. اضبط المستطيل حتى تتطابق حوافه الخارجية. لا يقرأ Sense6 أي تفاصيل البطاقة ولا يستخدم أي كاميرا.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'أمسك البطاقة عموديًا. باستخدام مسطرة، اضبط عرض المستطيل على 54 mm بالضبط. إذا لم تتسع الشاشة للبطاقة، استخدم شاشة أكبر.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'استخدم مسطرة واضبط عرض المستطيل على 85.6 mm بالضبط. إذا لم تتسع الشاشة للبطاقة، أدر الجهاز أفقيًا أو استخدم شاشة أكبر.',
   ],
@@ -348,7 +352,6 @@ const rows = [
   ['Stop safely', 'توقف بأمان'],
   ['Short ramped tones', 'نغمات قصيرة منحدرة'],
   ['Response recorded.', 'تم تسجيل الرد'],
-  ['Not settled', 'لم يستقر'],
   ['Device-relative, never dB HL.', 'يتعلق بالجهاز، وليس dB HL أبدًا.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1012,10 +1015,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'توقف اختبار الاستماع. لم تُحفظ أي نتيجة غير مكتملة.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'فرق طبقة الصوت قرب {anchor} Hz: {step}؛ {completion}؛ {reversals} انعكاسات / {trials} محاولات',
-  ],
   ['Playback interruptions: {count}', 'انقطاعات التشغيل: {count}'],
   ['Playing maximum-level reference…', 'جارٍ تشغيل النغمة المرجعية ذات المستوى الأقصى…'],
   ['Portata control accuracy: {accuracy}', 'دقة التحكم في Portata: {accuracy}'],
@@ -1052,10 +1051,6 @@ const rows = [
     'إطار العرض ضيق جدًا لإجراء مسح موثوق. استخدم الوضع الأفقي، أو شاشة أكبر، أو مسافة مقيسة بمسطرة.',
   ],
   ['Timing: {timing}; interruptions: {interruptions}', 'التوقيت: {timing}؛ الانقطاعات: {interruptions}'],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'الحد الأعلى في الجولة: {boundary}؛ {completion}؛ {reversals} انعكاسات / {trials} محاولات',
-  ],
   ['indeterminate (display-range bound)', 'غير محدد (مقيّد بنطاق الشاشة)'],
   ['lower bound at the display ceiling', 'حد أدنى عند أقصى قدرة للشاشة'],
   ['upper bound at the display floor', 'حد أعلى عند أدنى قدرة للشاشة'],
@@ -1099,9 +1094,6 @@ const rows = [
   ['Tile moved to position {position}.', 'نُقل المربع إلى الموضع {position}.'],
   ['Order recorded. Run {current} of {total}.', 'تم تسجيل الترتيب. الجولة {current} من {total}.'],
   ['{name} listening runner', 'مشغّل استماع {name}'],
-  ['Converged to the configured reversal target', 'تقارب المسار إلى العدد المحدد من الانعكاسات'],
-  ['Bounded at the technical frequency ceiling', 'وصل إلى الحد التقني الأعلى للتردد'],
-  ['Maximum trials reached before convergence', 'بلغ الحد الأقصى للمحاولات قبل التقارب'],
   ['Incomplete', 'غير مكتمل'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

@@ -284,6 +284,7 @@ function scopeLabel(entry, copy) {
     riflessi: ['signal', 'signal-choice', 'complete'],
     udito: ['focused', 'standard'],
     acutezza: ['focused', 'standard'],
+    illusioni: ['complete'],
   };
   if (entry.protocol.profileId === 'legacy-exploratory') return copy.scopeLegacy;
   return profiles[entry.examId]?.includes(entry.protocol.profileId)
@@ -300,7 +301,7 @@ function isCurrentSignalRun(entry) {
 function measurementMarkup(measurement, changes, copy, t) {
   const change = changes.find((candidate) => candidate.id === measurement.id);
   const interval = intervalLabel(measurement, copy);
-  return `<div><dt>${escapeHtml(journalMetricLabel(measurement.id, t))}</dt><dd><strong>${escapeHtml(formatMeasurement(measurement))}</strong>${interval ? `<small>${escapeHtml(interval)}</small>` : ''}${change ? `<small>${escapeHtml(copy.change)} ${signed(change.delta)} ${escapeHtml(change.unit)}${change.bounded ? ` · ${escapeHtml(copy.bounded)}` : ''}</small>` : ''}</dd></div>`;
+  return `<div><dt>${escapeHtml(journalMetricLabel(measurement.id, t))}</dt><dd><strong>${escapeHtml(formatMeasurement(measurement))}</strong>${interval ? `<small>${escapeHtml(interval)}</small>` : ''}${change ? `<small>${escapeHtml(copy.change)}${change.bounded ? `: — · ${escapeHtml(copy.bounded)}` : ` ${signed(change.delta)} ${escapeHtml(change.unit)}`}</small>` : ''}</dd></div>`;
 }
 
 function filterOptions(exams, copy, selected, t) {

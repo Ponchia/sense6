@@ -8,28 +8,30 @@
  * build when a hash moves while its entry here stands still.
  */
 export const CONTENT_DATES = Object.freeze({
-  site: '2026-11-21',
-  // English gallery resource links changed; the language gateway and other galleries did not.
-  galleryEn: '2026-12-11',
-  about: '2026-10-12',
+  site: '2026-12-23',
+  galleryEn: '2026-12-23',
+  about: '2026-12-23',
   learn: '2026-10-11',
+  // The link to all experiments changed on the translated guide indexes; no guide was reviewed again.
+  learnIndexLocalized: '2026-12-23',
   // Shared guide navigation changed; existing research/translation reviews did not.
   learnNavigation: '2026-12-11',
   classroomLinksEn: '2026-12-12',
   tetrachromacyTitleEn: '2026-12-12',
   timingExplorer: '2026-11-21',
-  learnIndexEn: '2026-12-11',
-  researchIndex: '2026-12-19',
-  resultsRepeatability: '2026-12-11',
+  learnIndexEn: '2026-12-23',
+  researchIndex: '2026-12-23',
+  resultsRepeatability: '2026-12-23',
   colourContextExplorer: '2026-12-19',
   displayColourGuide: '2026-12-19',
   education: '2026-11-21',
   exams: Object.freeze({
-    tetracromia: '2026-11-21',
-    'color-blindness': '2026-11-21',
-    riflessi: '2026-11-21',
-    udito: '2026-12-11',
-    acutezza: '2026-11-21',
+    tetracromia: '2026-12-23',
+    'color-blindness': '2026-12-23',
+    riflessi: '2026-12-23',
+    udito: '2026-12-23',
+    acutezza: '2026-12-23',
+    illusioni: '2026-12-23',
   }),
 });
 

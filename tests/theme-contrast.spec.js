@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const route of ['acutezza', 'udito', 'riflessi', 'color-blindness', 'tetracromia']) {
+for (const route of ['illusioni', 'acutezza', 'udito', 'riflessi', 'color-blindness', 'tetracromia']) {
   const smokeTag = route === 'acutezza' ? ' @pr-smoke' : '';
   test(`${route} switches card surfaces with their text palette${smokeTag}`, async ({ page }) => {
     await page.goto(`/en/${route}/`);

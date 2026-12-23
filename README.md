@@ -23,6 +23,7 @@ is outside its purpose.
 | [Riflessi](https://sense6.net/en/riflessi/) | Simple response, two-choice response, and sustained response | Separate timing, accuracy, and within-run observations; device delays remain uncalibrated |
 | [Udito](https://sense6.net/en/udito/) | Listening confidence, an upper run boundary, and pitch steps | Device-relative listening observations; no clinical hearing threshold or hearing age |
 | [Acutezza](https://sense6.net/en/acutezza/) | Per-eye angular detail and a nominal low-contrast condition | Setup-dependent estimates and model intervals; no prescription or clinical acuity claim |
+| [Illusioni](https://sense6.net/en/illusioni/) | How strongly two size illusions change what you see | A percentage and model range for each drawing on that screen; no ranking or ability score |
 
 For a short first visit, [Riflessi's signal task](https://sense6.net/en/riflessi/?scope=signal)
 opens its normal preparation flow with the shortest scope selected. It does not
@@ -78,7 +79,7 @@ and share a link containing only those example settings. Its printable
 20-minute activity works with the simulation alone; trying a real reaction task
 is optional. It does not measure latency or correct anyone's result.
 
-This resource is currently in English. The five experiments and existing
+This resource is currently in English. The experiments and existing
 research guides retain all 12 published languages.
 
 Educators can use the [free 25-minute reaction-time classroom activity](https://sense6.net/education/browser-reaction-time/), including a printable worksheet that explores measurement uncertainty without ranking people.
@@ -89,7 +90,7 @@ reproducing a physical measurement from software.
 
 ## What is included
 
-- Five interactive experiments with explicit setup, interruption handling,
+- Six interactive experiments with explicit setup, interruption handling,
   separate result measures, and links to their research explanations.
 - A [local journal](https://sense6.net/en/journal/) with up to 100 runs,
   an explicit earlier-run comparison showing its date and scope, individual

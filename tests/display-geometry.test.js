@@ -140,3 +140,60 @@ test('the match result is a boolean, never a truthy checkpoint object', () => {
   assert.strictEqual(displayGeometryMatches(BASE, BASE), true);
   assert.strictEqual(displayGeometryMatches(null, BASE), false);
 });
+
+/** @param {number} smallViewportHeight */
+function documentWithProbe(smallViewportHeight) {
+  let probes = 0;
+  return {
+    remaining: () => probes,
+    document: {
+      body: { append: () => (probes += 1) },
+      createElement: () => ({
+        style: { cssText: '' },
+        getBoundingClientRect: () => ({ height: smallViewportHeight }),
+        remove: () => (probes -= 1),
+      }),
+    },
+  };
+}
+
+test('capture ignores a phone address bar but still reports a real height change', () => {
+  const scope = /** @type {Record<string, unknown>} */ (globalThis);
+  const previous = { document: scope.document, CSS: scope.CSS };
+  const probe = documentWithProbe(783);
+  scope.document = probe.document;
+  scope.CSS = { supports: () => true };
+  try {
+    const capture = (/** @type {number} */ innerHeight) => {
+      /** @type {import('../src/lib/display-geometry.js').DisplayGeometry | null} */
+      let geometry = null;
+      withBrowserGlobals({ innerWidth: 412, innerHeight, devicePixelRatio: 2.625 }, {}, () => {
+        geometry = captureDisplayGeometry();
+      });
+      return geometry;
+    };
+    const barHidden = capture(839);
+    const barShown = capture(783);
+    assert.ok(barShown);
+    assert.equal(displayGeometryMatches(barHidden, barShown), true);
+    assert.equal(probe.remaining(), 0, 'the measuring element must not stay on the page');
+
+    scope.document = documentWithProbe(400).document;
+    const resized = capture(400);
+    assert.ok(resized);
+    assert.equal(displayGeometryMatches(barShown, resized), false);
+
+    scope.document = documentWithProbe(0).document;
+    const unmeasured = capture(700);
+    assert.equal(
+      /** @type {any} */ (unmeasured)?.height,
+      700,
+      'an unmeasured probe falls back to the window',
+    );
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete scope[key];
+      else scope[key] = value;
+    }
+  }
+});

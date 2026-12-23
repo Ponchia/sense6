@@ -388,6 +388,8 @@ export function compareJournalEntries(newer, older) {
 /**
  * Calculate changes for measurements present in both entries. Positive means
  * the newer numeric value is larger; interpretation remains instrument-specific.
+ * When either value is only a bound, the exact change is unknown: two readings
+ * of "at least 18,000 Hz" do not show a change of zero, so `delta` is null.
  *
  * A change carries no uncertainty. No instrument publishes a combinable
  * uncertainty, and a displayed model interval must never be relabelled as one.
@@ -406,12 +408,15 @@ export function measurementChanges(newer, older) {
       !Number.isFinite(before.value)
     )
       return [];
+    const bounded = Boolean(measurement.bound || before.bound);
     return [
       {
         id: measurement.id,
-        delta: /** @type {number} */ (measurement.value) - /** @type {number} */ (before.value),
+        delta: bounded
+          ? null
+          : /** @type {number} */ (measurement.value) - /** @type {number} */ (before.value),
         unit: measurement.unit,
-        bounded: Boolean(measurement.bound || before.bound),
+        bounded,
       },
     ];
   });

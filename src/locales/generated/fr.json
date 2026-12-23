@@ -65,8 +65,8 @@
   ["Explore how you", "Explorez comment vous"],
   ["see, hear and react.", "voyez, entendez et réagissez."],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "Essayez cinq expériences gratuites sur les couleurs, l’audition, les détails visuels et le temps de réaction. L’appareil et la configuration influencent chaque résultat."
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "Essayez six expériences gratuites sur les couleurs, l’audition, les détails visuels, les illusions et le temps de réaction. L’appareil et la configuration influencent chaque résultat."
   ],
   [
     "Colour discrimination experiment — Tetracromia | Sense6",
@@ -185,33 +185,14 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · environ 3–4 minutes"],
   ["All three instruments · about 5–7 minutes", "Les trois instruments · environ 5–7 minutes"],
   ["Two focused listening measures.", "Deux mesures d’écoute ciblées."],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "Gardez les tâches séparées. Cette expérience fixe de 29 blocs est trop courte pour établir un seuil stable, une caractéristique chromatique stable ou un score global de capacité."
-  ],
-  ["blocks", "blocs"],
   ["{correct} of {presentations} correct", "{correct} réponses correctes sur {presentations}"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "Le niveau adaptatif s’est terminé près de {level}° de teinte OKLCH (ΔEOK {delta})."
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "Plage présentée {minimum}°–{maximum}° · {reversals} changements de direction"
-  ],
   ["{percent}% of pairs ordered", "{percent} % des paires ordonnées"],
   [
     "Mean pair ordering across {runs} fixed-anchor arcs.",
     "Ordre moyen des paires sur {runs} arcs à ancres fixes."
   ],
   ["Run values: {values}%", "Valeurs des sessions : {values} %"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "Les niveaux adaptatifs finaux résument l’endroit où cette courte session s’est terminée ; ce ne sont ni des seuils stables ni des estimations d’incertitude. Le classement est une tâche distincte. Aucune de ces observations n’est un score de population, un diagnostic, un dépistage clinique ou une preuve de tétrachromatie. Chaque répétition est stockée séparément : Sense6 ne regroupe jamais les sessions et ne conserve pas la meilleure."
-  ],
   ["Repeat independently", "Répéter indépendamment"],
-  ["29 completed blocks", "29 blocs terminés"],
-  ["Completed", "Terminés"],
   [
     "Screen Colour Lab / 29 blocks / about 4 minutes",
     "Laboratoire des couleurs à l’écran / 29 blocs / environ 4 minutes"
@@ -228,10 +209,6 @@
   [
     "The displayed difference adapts during two tasks.",
     "La différence affichée s’adapte pendant deux tâches."
-  ],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "Les choix de tuiles et les champs de points suivent une règle : deux bonnes réponses réduisent l’écart, une erreur l’augmente. Avec seulement 14 et 12 choix, le niveau final décrit cette session ; ce n’est pas un seuil stable."
   ],
   ["Adaptive path", "Parcours adaptatif"],
   [
@@ -257,8 +234,8 @@
     "Deux cibles nettes enseignent l’interaction avec l’ouverture du C, avec un retour immédiat avant le parcours exploratoire."
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "La cible et le champ ont une luminance appariée en sRGB linéaire et partagent la même variation de luminosité au niveau des points."
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "La cible et le champ sont équilibrés pour paraître à peu près aussi lumineux et partagent la même variation de luminosité des points. Une petite différence de luminosité peut subsister."
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -285,13 +262,13 @@
     "Laboratoire visuel / durée au choix / environ 4–8 minutes"
   ],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezza décrit le détail angulaire de chaque œil et, dans le mode Standard, le coût au sein de la session d’une condition nominale à faible contraste. Le score Meridiani est suspendu. Il s’agit d’une expérience de perception, pas d’un examen ophtalmologique."
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezza décrit le détail angulaire de chaque œil et, dans le mode Standard, le coût au sein de la session d’une condition nominale à faible contraste. Il s’agit d’une expérience de perception, pas d’un examen ophtalmologique."
   ],
   ["Two conditions. No composite score.", "Deux conditions. Aucun score global."],
   [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "Le détail à fort contraste et le coût nominal du faible contraste restent séparés. L’ancien score Meridiani est suspendu dans l’attente d’une nouvelle conception et de données pilotes."
+    "High-contrast detail and nominal low-contrast cost remain separate.",
+    "Le détail à fort contraste et le coût nominal du faible contraste restent séparés."
   ],
   [
     "Audio setup ready. Play the maximum-level reference before beginning.",
@@ -365,5 +342,211 @@
   ["Focused Sharpness", "Netteté uniquement"],
   ["24 interactions per eye", "24 interactions par œil"],
   ["Sharpness + nominal contrast", "Netteté + contraste nominal"],
-  ["44 interactions per eye", "44 interactions par œil"]
+  ["44 interactions per eye", "44 interactions par œil"],
+  [
+    "You told colours apart down to about {level}° of hue.",
+    "Vous avez distingué des couleurs séparées d’environ {level}° de teinte."
+  ],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "Vous avez atteint le plus petit écart que cet écran peut montrer : {level}° de teinte ou moins."
+  ],
+  [
+    "On this run, colours had to differ by at least {level}° of hue.",
+    "Lors de cette session, les couleurs devaient différer d’au moins {level}° de teinte."
+  ],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "Les couleurs de chaque paire ci-dessous ont cet écart. Voyez-vous où l’une finit et où l’autre commence ?"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "Le cercle complet des teintes fait 360°. L’écran, la lumière ambiante et la fatigue des yeux modifient ce nombre."
+  ],
+  ["Does this make me a tetrachromat?", "Est-ce que cela fait de moi un tétrachromate ?"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "Ce test ne peut pas le dire. Un écran ne mélange que de la lumière rouge, verte et bleue ; il ne peut donc pas montrer les différences qu’un quatrième type de cône pourrait révéler. Un bon résultat signifie que vous distinguez bien les couleurs à l’écran."
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "Écart estimé : {level}° de teinte (ΔEOK {delta})."],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "Intervalle du modèle à 90 % {lower}°–{upper}° · affichés {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "Quatre paires de couleurs voisines"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "Chaque estimation provient d’une courte session sur cet écran : attendez-vous à ce qu’elle change si vous recommencez. Ce n’est ni un score de population, ni un diagnostic, ni une preuve de tétrachromatie. Les répétitions sont enregistrées séparément et jamais combinées."
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "Choix de tuiles et Champs de points choisissent chaque nouvel écart d’après toutes vos réponses précédentes. Après 14 et 12 choix, elles donnent une estimation avec un intervalle du modèle à 90 %."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Test des couleurs Sense6 : j’ai distingué des couleurs à l’écran séparées d’environ {tile}° de teinte sur les carreaux et {field}° dans les champs de points, et classé {percent} % des paires. Un résultat pour cet écran, pas un diagnostic."
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "Intervalle du modèle à 90 % {lower}–{upper} Hz · {correct} sur {trials} correctes"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "Intervalle du modèle à 90 % {lower}–{upper} % · {correct} sur {trials} correctes"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "Vous avez entendu même les sons les plus aigus de cette session. Votre propre limite peut être plus haute."
+  ],
+  [
+    "For scale: neighbouring piano keys are about 6% apart.",
+    "Pour comparer : deux touches voisines d’un piano sont séparées d’environ 6 %."
+  ],
+  [
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)",
+    "Limite supérieure de la session : {boundary} ({correct}/{trials} correctes)"
+  ],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "Écart de hauteur près de {anchor} Hz : {step} ({correct}/{trials} correctes)"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "Volume : déclaré inchangé pendant la session. Le navigateur n’a pas pu le vérifier."
+  ],
+  ["Volume: changed or uncertain during the run.", "Volume : modifié ou incertain pendant la session."],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "Test Sense6 de l’ouverture colorée sur cet écran : {levels}. Contrôles faciles : {correct}/{total}. Des nombres plus bas indiquent des écarts de couleur plus petits. Pas un diagnostic."
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Test Sense6 de l’ouverture colorée : session non concluante ({correct}/{total} contrôles faciles). Pas un diagnostic."
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — Laboratoire des illusions de taille"],
+  ["How much do pictures fool you?", "À quel point les images vous trompent-elles ?"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "Deux formes égales peuvent sembler de tailles différentes. Découvrez la force de l’effet pour vous, puis retirez l’astuce."
+  ],
+  ["Visual illusions", "Illusions visuelles"],
+  ["Circles among circles", "Des cercles parmi des cercles"],
+  ["Bars in a corridor", "Des barres dans un couloir"],
+  ["See the trick removed", "L’astuce dévoilée"],
+  [
+    "Optical illusion test — size illusions | Sense6",
+    "Test d’illusion d’optique — illusions de taille | Sense6"
+  ],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "Ce n’est ni un test médical ni un test d’intelligence. Être trompé fait partie de la vision normale."
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni montre deux dessins qui font paraître inégales des formes égales. Une forme change de taille d’une image à l’autre et vos choix révèlent quand les deux vous semblent égales."
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "Le résultat est un pourcentage pour chaque dessin sur cet écran. Ce n’est pas un classement par rapport à d’autres personnes."
+  ],
+  ["Visual illusions / about 3 minutes", "Illusions visuelles / environ 3 minutes"],
+  ["Same size.", "Même taille."],
+  ["Or is it?", "Vraiment ?"],
+  ["Try the illusions", "Essayer les illusions"],
+  ["How the test finds your number.", "Comment le test trouve votre valeur."],
+  ["Look for one second", "Regardez pendant une seconde"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "Une image apparaît pendant une seconde puis disparaît. Choisissez le côté où la forme semblait plus grande."
+  ],
+  ["The size keeps changing", "La taille change sans cesse"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "La taille suivante dépend de vos réponses : le test s’approche ainsi du point où les deux formes vous semblent égales."
+  ],
+  ["Plain pictures check the task", "Des images simples vérifient la tâche"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "Six images sont sans astuce, avec une forme nettement plus grande. Si vous en manquez trop, aucun résultat d’illusion n’est donné."
+  ],
+  ["What informed Illusioni.", "Ce qui a inspiré Illusioni."],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "Ces études ont guidé les dessins et la méthode. Elles ne valident pas cette version."
+  ],
+  ["Before you start", "Avant de commencer"],
+  ["Answer with what you see.", "Répondez selon ce que vous voyez."],
+  [
+    "Choose the shape that looks larger, even when you suspect a trick.",
+    "Choisissez la forme qui semble plus grande, même si vous soupçonnez une astuce."
+  ],
+  [
+    "Hold or view the screen as usual and look at the middle of the picture.",
+    "Tenez ou regardez l’écran comme d’habitude et fixez le milieu de l’image."
+  ],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "Chaque image est affichée une seconde. En cas de doute, choisissez le côté qui semble plus grand."
+  ],
+  ["Which centre circle looked larger?", "Quel cercle central semblait plus grand ?"],
+  ["Which bar looked taller?", "Quelle barre semblait plus haute ?"],
+  ["Left", "Gauche"],
+  ["Right", "Droite"],
+  ["Yes, that one was larger.", "Oui, celle-ci était plus grande."],
+  [
+    "The other one was larger. Look at the next picture and try again.",
+    "L’autre était plus grande. Regardez l’image suivante et réessayez."
+  ],
+  ["Paused", "En pause"],
+  [
+    "You left the page. The last picture will be shown again.",
+    "Vous avez quitté la page. La dernière image sera affichée à nouveau."
+  ],
+  ["Continue", "Continuer"],
+  ["This run was inconclusive.", "Cette session n’est pas concluante."],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "Trop d’images simples ont été manquées : les valeurs d’illusion ne seraient pas fiables. Réessayez quand vous pourrez vous concentrer."
+  ],
+  ["These drawings barely fooled you.", "Ces dessins vous ont à peine trompé."],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "Les deux formes vous ont paru proches de leur taille réelle, même avec leur entourage."
+  ],
+  [
+    "You saw a {level} size difference that was not there.",
+    "Vous avez vu une différence de taille de {level} qui n’existait pas."
+  ],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "C’est le plus fort des deux effets. Être trompé est courant : la vision juge une forme avec ce qui l’entoure."
+  ],
+  [
+    "The other circle had to be {level} larger before both looked equal.",
+    "L’autre cercle devait être plus grand de {level} pour que les deux semblent égaux."
+  ],
+  [
+    "The nearer bar had to be {level} taller before both looked equal.",
+    "La barre la plus proche devait être plus haute de {level} pour que les deux semblent égales."
+  ],
+  ["90% model range {lower} to {upper}", "Intervalle du modèle à 90 % : de {lower} à {upper}"],
+  [
+    "These two centre circles are exactly the same size.",
+    "Ces deux cercles centraux ont exactement la même taille."
+  ],
+  ["These two bars are exactly the same height.", "Ces deux barres ont exactement la même hauteur."],
+  ["Remove the surroundings", "Retirer l’entourage"],
+  ["Show the surroundings", "Afficher l’entourage"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "Chaque valeur vient d’une courte session avec ces dessins sur cet écran. D’autres dessins donnent d’autres valeurs : ne la comparez pas à des chiffres trouvés ailleurs."
+  ],
+  [
+    "Plain pictures answered correctly: {correct} of {total}.",
+    "Images simples réussies : {correct} sur {total}."
+  ],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "Deux cercles égaux m’ont paru différer de {rings} et deux barres égales de {corridor}. À quel point ces dessins vous trompent-ils ?"
+  ]
 ]

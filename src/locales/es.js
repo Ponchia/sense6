@@ -210,6 +210,10 @@ const rows = [
     'Coloca el lado en blanco de una tarjeta bancaria o de identidad estándar contra la pantalla. Ajusta el rectángulo hasta que coincidan los bordes exteriores. Sense6 no lee datos de la tarjeta ni usa la cámara.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'Coloca la tarjeta en vertical. Con una regla, ajusta el rectángulo a exactamente 54 mm de ancho. Si la tarjeta no cabe, usa una pantalla mayor.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'Usa una regla y ajusta el rectángulo a exactamente 85,6 mm de ancho. Si la tarjeta no cabe, gira a horizontal o usa una pantalla mayor.',
   ],
@@ -363,7 +367,6 @@ const rows = [
   ['Stop safely', 'Detener con seguridad'],
   ['Short ramped tones', 'Tonos breves con fundido'],
   ['Response recorded.', 'Respuesta registrada.'],
-  ['Not settled', 'No estabilizado'],
   ['Device-relative, never dB HL.', 'Relativo al dispositivo, nunca dB HL.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1054,10 +1057,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'Escucha detenida. No se guardó ningún resultado incompleto.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'Paso de tono cerca de {anchor} Hz: {step}; {completion}; {reversals} inversiones / {trials} ensayos',
-  ],
   ['Playback interruptions: {count}', 'Interrupciones de reproducción: {count}'],
   ['Playing maximum-level reference…', 'Reproduciendo la referencia de nivel máximo…'],
   ['Portata control accuracy: {accuracy}', 'Exactitud de los controles Portata: {accuracy}'],
@@ -1096,10 +1095,6 @@ const rows = [
   [
     'Timing: {timing}; interruptions: {interruptions}',
     'Temporización: {timing}; interrupciones: {interruptions}',
-  ],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'Límite superior de la sesión: {boundary}; {completion}; {reversals} inversiones / {trials} ensayos',
   ],
   ['indeterminate (display-range bound)', 'indeterminado (límite del rango de pantalla)'],
   ['lower bound at the display ceiling', 'límite inferior en el máximo de la pantalla'],
@@ -1147,9 +1142,6 @@ const rows = [
   ['Tile moved to position {position}.', 'Ficha movida a la posición {position}.'],
   ['Order recorded. Run {current} of {total}.', 'Orden registrado. Recorrido {current} de {total}.'],
   ['{name} listening runner', 'Prueba de escucha: {name}'],
-  ['Converged to the configured reversal target', 'Convergió en el objetivo de inversiones configurado'],
-  ['Bounded at the technical frequency ceiling', 'Limitado por el máximo técnico de frecuencia'],
-  ['Maximum trials reached before convergence', 'Se alcanzó el máximo de ensayos antes de converger'],
   ['Incomplete', 'Incompleto'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

@@ -65,6 +65,10 @@ const ABOUT_COPY = Object.freeze({
         'Angular detail and low-contrast cost after browser calibration.',
         'Clinical visual acuity, 20/20 vision, a prescription, or whether you have astigmatism.',
       ],
+      illusioni: [
+        'How much two drawings change the apparent size of equal shapes for you on this screen.',
+        'Anything about your eyesight, intelligence, or how you compare with other people.',
+      ],
     },
     qualityTitle: 'What the quality checks prove',
     quality: [
@@ -152,6 +156,10 @@ const ABOUT_COPY = Object.freeze({
       acutezza: [
         'Dettaglio angolare e costo del basso contrasto dopo la calibrazione nel browser.',
         'Acuità visiva clinica, visione 20/20, una prescrizione o la presenza di astigmatismo.',
+      ],
+      illusioni: [
+        'Quanto due disegni cambiano per te, su questo schermo, la grandezza apparente di forme uguali.',
+        'Nulla sulla tua vista, sulla tua intelligenza o su come ti collochi rispetto ad altre persone.',
       ],
     },
     qualityTitle: 'Cosa dimostrano i controlli di qualità',
@@ -243,6 +251,10 @@ const ABOUT_COPY = Object.freeze({
       acutezza: [
         'Winkeldetail und Kontrastkosten nach Browserkalibrierung.',
         'Klinische Sehschärfe, 20/20-Sehen, eine Verordnung oder ob Astigmatismus vorliegt.',
+      ],
+      illusioni: [
+        'Wie stark zwei Zeichnungen auf diesem Bildschirm die scheinbare Größe gleicher Formen für Sie verändern.',
+        'Nichts über Ihr Sehvermögen, Ihre Intelligenz oder einen Vergleich mit anderen Menschen.',
       ],
     },
     qualityTitle: 'Was die Qualitätsprüfungen belegen',
@@ -338,6 +350,10 @@ const ABOUT_COPY = Object.freeze({
         'Le détail angulaire et le coût du faible contraste après étalonnage dans le navigateur.',
         'L’acuité visuelle clinique, une vision 20/20, une prescription ou la présence d’astigmatisme.',
       ],
+      illusioni: [
+        'À quel point deux dessins changent pour vous, sur cet écran, la taille apparente de formes égales.',
+        'Rien sur votre vue, votre intelligence ou votre position par rapport à d’autres personnes.',
+      ],
     },
     qualityTitle: 'Ce que prouvent les contrôles qualité',
     quality: [
@@ -426,6 +442,10 @@ const ABOUT_COPY = Object.freeze({
         'Detalle angular y coste de bajo contraste tras la calibración del navegador.',
         'Agudeza visual clínica, visión 20/20, una prescripción o la presencia de astigmatismo.',
       ],
+      illusioni: [
+        'Cuánto cambian dos dibujos, para ti y en esta pantalla, el tamaño aparente de formas iguales.',
+        'Nada sobre tu vista, tu inteligencia o cómo te comparas con otras personas.',
+      ],
     },
     qualityTitle: 'Qué demuestran los controles de calidad',
     quality: [
@@ -510,6 +530,10 @@ const ABOUT_COPY = Object.freeze({
       acutezza: [
         'Detalhe angular e custo de baixo contraste após calibração no navegador.',
         'Acuidade visual clínica, visão 20/20, uma prescrição ou a presença de astigmatismo.',
+      ],
+      illusioni: [
+        'Quanto dois desenhos alteram para si, neste ecrã, o tamanho aparente de formas iguais.',
+        'Nada sobre a sua visão, a sua inteligência ou a comparação com outras pessoas.',
       ],
     },
     qualityTitle: 'O que os controlos de qualidade demonstram',
@@ -596,6 +620,10 @@ const ABOUT_COPY = Object.freeze({
         'Detalhe angular e custo de baixo contraste após a calibração no navegador.',
         'Acuidade visual clínica, visão 20/20, uma prescrição ou a presença de astigmatismo.',
       ],
+      illusioni: [
+        'Quanto dois desenhos alteram para você, nesta tela, o tamanho aparente de formas iguais.',
+        'Nada sobre sua visão, sua inteligência ou a comparação com outras pessoas.',
+      ],
     },
     qualityTitle: 'O que as verificações de qualidade demonstram',
     quality: [
@@ -676,6 +704,10 @@ const ABOUT_COPY = Object.freeze({
       acutezza: [
         'التفاصيل الزاوية وكلفة التباين المنخفض بعد معايرة المتصفح.',
         'حدة البصر السريرية أو رؤية 20/20 أو وصفة طبية أو وجود اللابؤرية.',
+      ],
+      illusioni: [
+        'إلى أي حد يغيّر رسمان الحجم الظاهري لأشكال متساوية لديك على هذه الشاشة.',
+        'أي شيء عن بصرك أو ذكائك أو مقارنتك بالآخرين.',
       ],
     },
     qualityTitle: 'ما الذي تثبته فحوص الجودة',
@@ -758,6 +790,10 @@ const ABOUT_COPY = Object.freeze({
         'ブラウザー較正後の角度細部と低コントラストの影響。',
         '臨床的な視力、20/20視力、処方、乱視の有無。',
       ],
+      illusioni: [
+        'この画面で、2種類の絵が同じ大きさの図形の見かけの大きさをどれくらい変えるか。',
+        '視力、知能、または他の人との比較に関すること。',
+      ],
     },
     qualityTitle: '品質確認で証明できること',
     quality: [
@@ -839,6 +875,10 @@ const ABOUT_COPY = Object.freeze({
         '브라우저 보정 후의 각도 세부와 낮은 대비 비용.',
         '임상 시력, 20/20 시력, 처방 또는 난시 여부.',
       ],
+      illusioni: [
+        '이 화면에서 두 가지 그림이 크기가 같은 도형의 겉보기 크기를 얼마나 바꾸는지.',
+        '시력, 지능 또는 다른 사람과의 비교에 관한 것.',
+      ],
     },
     qualityTitle: '품질 검사가 증명하는 것',
     quality: [
@@ -918,6 +958,10 @@ const ABOUT_COPY = Object.freeze({
         'ब्राउज़र कैलिब्रेशन के बाद कोणीय विवरण और कम-कंट्रास्ट लागत।',
         'नैदानिक दृष्टि तीक्ष्णता, 20/20 दृष्टि, पर्चा या दृष्टिवैषम्य की मौजूदगी।',
       ],
+      illusioni: [
+        'इस स्क्रीन पर दो चित्र बराबर आकृतियों का दिखने वाला आकार आपके लिए कितना बदलते हैं।',
+        'आपकी दृष्टि, बुद्धि या दूसरे लोगों से तुलना के बारे में कुछ भी।',
+      ],
     },
     qualityTitle: 'गुणवत्ता जाँच क्या साबित करती है',
     quality: [
@@ -994,6 +1038,10 @@ const ABOUT_COPY = Object.freeze({
         '以 dB HL 表示的听阈、听力损失、听觉年龄或耳机质量。',
       ],
       acutezza: ['浏览器校准后的角度细节和低对比度代价。', '临床视力、20/20 视力、处方或是否存在散光。'],
+      illusioni: [
+        '在此屏幕上，两种图画会让相同图形的表观大小对您产生多大变化。',
+        '关于您的视力、智力或与他人比较的任何信息。',
+      ],
     },
     qualityTitle: '质量检查能证明什么',
     quality: [

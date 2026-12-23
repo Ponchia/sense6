@@ -18,10 +18,10 @@ and [development-tooling security #137](https://github.com/Ponchia/sense6/issues
 
 ## What is shipped, and what is not demonstrated
 
-As of 11 December 2026, the build generates 159 canonical URLs: the localized
+As of 23 December 2026, the build generates 175 canonical URLs: the localized
 experiment/site pages, 72 Learn pages (five guides and one index in each of 12
 published languages), and the English Browser Timing Explorer and classroom
-lesson. All five experiments have device-relative results, research links,
+lesson. All six experiments have device-relative results, research links,
 and an optional private local journal. Automated test and source-review
 coverage is substantial, but it is **software verification**.
 It does not prove user comprehension, repeatability in humans, clinical
@@ -179,7 +179,11 @@ can investigate abandonment without changing this privacy decision.
 
 ## Next-development decision
 
-Resume new experiment concepts or major redesigns only after: production CI
+Illusioni was added on 23 December 2026 at the owner's request, ahead of the
+conditions below. It uses the shared contracts, collects no new kind of data,
+and adds one name to the daily counters.
+
+Resume further experiment concepts or major redesigns only after: production CI
 and live deployment are green; P0 usability/accessibility findings are fixed;
 the first independent participant round is summarized; the language review
 plan has responsible reviewers; and Search Console/Bing indexing evidence has

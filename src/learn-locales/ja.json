@@ -1,6 +1,6 @@
 {
   "locale": "ja",
-  "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
+  "sourceHash": "67488ca4e3972861b8d1c51c37d6ebdc9666f14d1e6e37345126e50fa9b23a84",
   "reviewedDate": "2026-12-11",
   "review": {
     "reviewer": "AI-assisted translation and source-consistency review (no native-language human or clinical certification)",
@@ -405,7 +405,7 @@
     "By": "著者：",
     "Display contribution": "表示による加算分",
     "Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.": "各実験では設定方法を説明し、結果をブラウザー内に保存します。短いコースで課題の進め方を試し、結果の意味を知りたくなったらガイドに戻ってください。",
-    "Explore all five experiments →": "5つの実験をすべて見る →",
+    "Explore all six experiments →": "6つの実験をすべて見る →",
     "Explore experiments": "実験を見る",
     "Fictional response": "架空の反応時間",
     "Hypothetical display delay": "仮定した表示遅延",

@@ -201,6 +201,10 @@ const rows = [
     '標準的な銀行カードまたは身分証明カードの、何も印刷されていない面を画面に当てます。外周が合うまで長方形を調整してください。Sense6 はカード情報を読み取らず、カメラも使いません。',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'カードを縦向きに持ってください。定規を使い、長方形の幅を正確に54 mmに合わせてください。カードが収まらない場合は、より大きな画面を使ってください。',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     '定規を使い、長方形の幅を正確に85.6 mmに合わせてください。カードが収まらない場合は横向きにするか、より大きな画面を使ってください。',
   ],
@@ -348,7 +352,6 @@ const rows = [
   ['Stop safely', '安全に中止'],
   ['Short ramped tones', '短く、緩やかに立ち上がる音'],
   ['Response recorded.', '反応を記録しました。'],
-  ['Not settled', '収束せず'],
   ['Device-relative, never dB HL.', 'デバイス相対値であり、dB HLではありません。'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1018,10 +1021,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     '聴取測定を中止しました。未完了の結果は保存されませんでした。',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    '{anchor} Hz付近の音高ステップ: {step}、{completion}、反転 {reversals}回 / 試行 {trials}回',
-  ],
   ['Playback interruptions: {count}', '再生の中断: {count}回'],
   ['Playing maximum-level reference…', '最大レベルの基準音を再生中…'],
   ['Portata control accuracy: {accuracy}', 'Portata の操作精度: {accuracy}'],
@@ -1058,10 +1057,6 @@ const rows = [
     'この表示領域は狭すぎて、信頼できるスイープを行えません。横向きにするか、より大きな画面または定規で測った距離を使用してください。',
   ],
   ['Timing: {timing}; interruptions: {interruptions}', 'タイミング: {timing}、中断: {interruptions}'],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    '上限付近の測定: {boundary}、{completion}、反転 {reversals}回 / 試行 {trials}回',
-  ],
   ['indeterminate (display-range bound)', '判定不能（表示範囲の限界）'],
   ['lower bound at the display ceiling', 'ディスプレイ上限での下限値'],
   ['upper bound at the display floor', 'ディスプレイ下限での上限値'],
@@ -1105,9 +1100,6 @@ const rows = [
   ['Tile moved to position {position}.', 'タイルを位置 {position} に移動しました。'],
   ['Order recorded. Run {current} of {total}.', '順序を記録しました。測定 {current}/{total}。'],
   ['{name} listening runner', '{name} 聴取テスト'],
-  ['Converged to the configured reversal target', '設定された反転回数に達して収束'],
-  ['Bounded at the technical frequency ceiling', '技術的な周波数上限に到達'],
-  ['Maximum trials reached before convergence', '収束前に最大試行回数に到達'],
   ['Incomplete', '未完了'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

@@ -71,7 +71,7 @@ export function riflessiResultsMarkup({ result, context, timing, translate: t, m
 /** @param {{ allSaved: boolean, actionLabel: string, translate: Translate }} options */
 export function riflessiResultActions({ allSaved, actionLabel, translate: t }) {
   return allSaved
-    ? `<button class="ui-button" type="button" data-action="rx-restart">${t('Repeat this scope independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="rx-copy">${actionLabel}</button>`
+    ? `<button class="ui-button" type="button" data-action="rx-restart">${t('Repeat this scope independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="rx-copy">${actionLabel}</button><button class="ui-button ui-button--ghost" type="button" data-action="rx-journal">${t('Open private journal')}</button>`
     : `<button class="ui-button" type="button" data-action="rx-copy">${actionLabel}</button><button class="ui-button ui-button--ghost" type="button" data-action="rx-restart">${t('Repeat this scope independently')}</button>`;
 }
 

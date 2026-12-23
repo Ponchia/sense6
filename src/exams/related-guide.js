@@ -8,6 +8,8 @@ const guideTitles = localizedTitles;
 
 /** One researched article per experiment, referenced by a small title index
  * instead of eagerly importing long research catalogs on experiment routes.
+ * An experiment without an article shows no guide link.
+ * @type {Readonly<Partial<Record<import('./contracts.js').ExamId, string>>>}
  */
 const RELATED = Object.freeze({
   tetracromia: 'tetrachromacy-guide',

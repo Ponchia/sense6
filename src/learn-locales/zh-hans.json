@@ -1,6 +1,6 @@
 {
   "locale": "zh-hans",
-  "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
+  "sourceHash": "67488ca4e3972861b8d1c51c37d6ebdc9666f14d1e6e37345126e50fa9b23a84",
   "reviewedDate": "2026-12-11",
   "review": {
     "reviewer": "AI-assisted translation and source-consistency review (no native-language human or clinical certification)",
@@ -405,7 +405,7 @@
     "By": "作者：",
     "Display contribution": "显示环节增加的时间",
     "Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.": "每个实验都会说明设置方法，并将结果保存在你的浏览器中。可以先选择简短的实验方案，了解任务如何进行；想理解结果时，再回到指南。",
-    "Explore all five experiments →": "探索全部五项实验 →",
+    "Explore all six experiments →": "探索全部六项实验 →",
     "Explore experiments": "探索实验",
     "Fictional response": "虚构的反应时间",
     "Hypothetical display delay": "假设的显示延迟",

@@ -41,8 +41,10 @@ The [protocol source](../src/exams/protocols.js) owns these values:
 
 | Experiment | Method / stimulus version | Production schedule |
 | --- | --- | --- |
-| Screen Colour Lab | `screen-colour-lab-v2` / `oklch-screen-stimuli-v2` | 14 tile choices, 12 dot-field choices, 3 hue-ordering runs |
+| Screen Colour Lab | `screen-colour-lab-v3` / `oklch-screen-stimuli-v2` | 14 tile choices, 12 dot-field choices, 3 hue-ordering runs |
 | Riflessi | `riflessi-v2` / `visual-response-v2` | Signal: 8 practice, 20 measured signals and 2 catches; choice: 8 practice and 32 measured; sustained response: 180 seconds |
+| Udito | `udito-v3` / `web-audio-tones-v2` | 2 practice and 6 headphone trials; 16 range trials and 2 controls; 18 pitch trials at each of 2 frequencies |
+| Illusioni | `illusioni-v1` / `rings-corridor-svg-v1` | 2 practice pictures; 22 measured pictures and 3 plain checks per illusion |
 
 <!-- markdownlint-enable MD013 -->
 
@@ -66,6 +68,7 @@ software fixtures, not measurements from participants.
 | What you can check | Implementation and evidence |
 | --- | --- |
 | Seeded colour trials, adaptive steps and ordering | [Session model](../src/lib/session.js), [session tests](../tests/session.test.js) |
+| Threshold estimates and their recovery in simulation | [Threshold track](../src/lib/threshold-track.js), [track tests](../tests/threshold-track.test.js) |
 | Colour conversion and computed differences | [Colour model](../src/lib/color.js), [colour tests](../tests/color.test.js) |
 | Signal/catch schedules, balanced choice sides and timing summaries | [Response model](../src/lib/reflexes.js), [response tests](../tests/reflexes.test.js) |
 | Method identities, production doses and source roles | [Contract tests](../tests/contracts.test.js) |
@@ -77,10 +80,31 @@ accept a random source from [seededRandom](../src/lib/random.js). Adaptive
 colour trials also depend on earlier choices. A seed alone cannot reconstruct
 a person's run, and the journal export is not a full stimulus/response log.
 
-The colour model summarizes recent reversals, or recent presented levels when
-there are too few reversals, through `staircaseThreshold`. Despite that internal
-function name, the short-run output is not an established perceptual threshold.
-Ordering reports the percentage of correctly ordered pairs separately.
+The tile, dot-field, frequency-range and pitch tasks share one
+[threshold track](../src/lib/threshold-track.js). It runs a fixed number of
+trials, places each one where the answer is most informative, and reports a
+posterior mean with a 90% model interval
+([King-Smith et al. 1994](https://doi.org/10.1016/0042-6989(94)90039-6)).
+When the interval reaches the end of the tested span, the result is published
+as a limit, never as a point. [Simulated observers](../tests/threshold-track.test.js)
+with known limits check that the estimate recovers them. The interval assumes
+the model's response curve. It is not test-retest reliability and does not cover
+the screen, the headphones or the room.
+
+Illusioni has no correct answers to converge on. Its
+[equality track](../src/lib/illusion.js) estimates the size ratio at which two
+shapes look the same, averaging over four possible response slopes. The
+quantity and the one-second exposure follow
+[Mazuz, Kessler and Ganel (2023)](https://doi.org/10.1167/jov.23.10.2), who
+reported test-retest correlations of 0.85 and 0.80 for their versions of the
+circle and corridor illusions with 144 trials each. Sense6 uses its own drawings
+and 22 trials, so those figures do not transfer. Six plain pictures check that
+the task was followed; fewer than five correct gives an inconclusive run.
+[Simulated observers](../tests/illusion.test.js) check the estimate.
+
+Hue steps stop at 1.5° because an 8-bit sRGB screen rounds some closer hues to
+the same colour. Ordering reports the percentage of correctly ordered pairs
+separately.
 
 `summarizeRiflessi` uses finite times from correct responses for timing
 statistics. It reports medians and median absolute deviations, with timing

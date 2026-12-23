@@ -207,6 +207,10 @@ const rows = [
     'Halten Sie die leere Seite einer üblichen Bank- oder Ausweiskarte an den Bildschirm. Passen Sie das Rechteck an, bis die Außenkanten übereinstimmen. Sense6 liest keine Kartendaten und verwendet keine Kamera.',
   ],
   [
+    'Hold the card upright. With a ruler, set the rectangle to exactly 54 mm wide. If the card cannot fit, use a larger screen.',
+    'Halten Sie die Karte hochkant. Stellen Sie das Rechteck mit einem Lineal auf genau 54 mm Breite ein. Wenn die Karte nicht passt, verwenden Sie einen größeren Bildschirm.',
+  ],
+  [
     'Use a ruler and set the rectangle to exactly 85.6 mm wide. If the card cannot fit, rotate to landscape or use a larger screen.',
     'Verwenden Sie ein Lineal und stellen Sie das Rechteck auf genau 85,6 mm Breite ein. Wenn die Karte nicht passt, drehen Sie ins Querformat oder verwenden Sie einen größeren Bildschirm.',
   ],
@@ -357,7 +361,6 @@ const rows = [
   ['Stop safely', 'Sicher stoppen'],
   ['Short ramped tones', 'Kurze ein- und ausgeblendete Töne'],
   ['Response recorded.', 'Antwort erfasst.'],
-  ['Not settled', 'Nicht stabilisiert'],
   ['Device-relative, never dB HL.', 'Gerätebezogen, niemals dB HL.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1051,10 +1054,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'Hörtest beendet. Es wurde kein unvollständiges Ergebnis gespeichert.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'Tonhöhenschritt um {anchor} Hz: {step}; {completion}; {reversals} Umkehrungen / {trials} Versuche',
-  ],
   ['Playback interruptions: {count}', 'Wiedergabeunterbrechungen: {count}'],
   ['Playing maximum-level reference…', 'Referenz mit maximalem Pegel wird abgespielt…'],
   ['Portata control accuracy: {accuracy}', 'Genauigkeit der Portata-Kontrollen: {accuracy}'],
@@ -1096,10 +1095,6 @@ const rows = [
   [
     'Timing: {timing}; interruptions: {interruptions}',
     'Zeitmessung: {timing}; Unterbrechungen: {interruptions}',
-  ],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'Obere Laufgrenze: {boundary}; {completion}; {reversals} Umkehrungen / {trials} Versuche',
   ],
   ['indeterminate (display-range bound)', 'unbestimmt (Grenze des Bildschirmbereichs)'],
   ['lower bound at the display ceiling', 'Untergrenze an der Bildschirmobergrenze'],
@@ -1150,9 +1145,6 @@ const rows = [
     'Reihenfolge aufgezeichnet. Durchlauf {current} von {total}.',
   ],
   ['{name} listening runner', 'Hörtest für {name}'],
-  ['Converged to the configured reversal target', 'Konvergenz am festgelegten Umkehrziel'],
-  ['Bounded at the technical frequency ceiling', 'An der technischen Frequenzobergrenze begrenzt'],
-  ['Maximum trials reached before convergence', 'Maximale Versuchszahl vor der Konvergenz erreicht'],
   ['Incomplete', 'Unvollständig'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

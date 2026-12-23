@@ -9,7 +9,7 @@ const METHOD_STEPS = [
   },
   {
     title: 'Luminance noise',
-    body: 'Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.',
+    body: 'Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.',
   },
   {
     title: 'Three staircases',

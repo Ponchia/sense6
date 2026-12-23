@@ -64,7 +64,7 @@ test('Udito completes three safe-listening instruments and keeps results separat
   await page.getByRole('button', { name: /Toggle light and dark theme/i }).click();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole('button', { name: /Toggle light and dark theme/i }).click();
-  await page.getByRole('button', { name: /See the method/i }).click();
+  await page.getByRole('link', { name: /See the method/i }).click();
   await expect(page.getByRole('heading', { name: /Three questions. No synthetic score/i })).toBeInViewport();
 
   await page.getByRole('button', { name: /Prepare the sound lab/i }).click();
@@ -282,7 +282,7 @@ test('Udito shows a settled upper boundary as a lower bound with its run evidenc
         feedbackMs: 2,
         audio: { toneMs: 8, gapMs: 4, rampMs: 1, referenceMs: 18 },
         headphones: { practiceTrials: 1, scoredTrials: 1, passCorrect: 1 },
-        range: { startHz: 18000, targetReversals: 6, minTrials: 2, maxTrials: 2, controlAt: [0] },
+        range: { startHz: 18000, trials: 16, controlAt: [0] },
       },
     },
   );
@@ -299,20 +299,19 @@ test('Udito shows a settled upper boundary as a lower bound with its run evidenc
   await page.locator('[data-action="au-next-stage"]').click();
   await expect(page.locator('.au-brief__copy .ui-eyebrow')).toContainText('02 of 02');
   await page.locator('[data-action="au-begin-stage"]').click();
-  await answerCurrentSoundTrial(page);
-  await answerCurrentSoundTrial(page);
-  await answerCurrentSoundTrial(page);
+  // Sixteen measured sounds and one control.
+  for (let sound = 0; sound < 17; sound += 1) await answerCurrentSoundTrial(page);
   await page.locator('[data-volume-consistent="true"]').click();
 
   const boundary = page.getByRole('article', { name: /Upper run boundary/i });
-  await expect(boundary.locator('> strong')).toHaveText('≥ 18,000 Hz');
+  await expect(boundary.locator('> strong')).toHaveText(/^≥ 1\d,\d00 Hz$/);
   await expect(boundary.locator('> small')).toContainText(
-    'Bounded at the technical frequency ceiling · 0 reversals / 2 trials',
+    /90% model range [\d,]+–18,000 Hz · 16 of 16 correct/,
   );
-  await expect(boundary).toContainText(/personal boundary may be higher/i);
+  await expect(boundary).toContainText(/own limit may be higher/i);
   await expect(page.locator('.au-results__stamp')).toContainText('Upper run boundary');
   await expect(page.locator('.au-results__stamp')).toContainText('Setup checks coherent');
-  await expect(page.locator('.au-results__stamp strong')).toHaveText('≥ 18,000 Hz');
+  await expect(page.locator('.au-results__stamp strong')).toHaveText(/^≥ 1\d,\d00 Hz$/);
   await expect(page.getByText('100% (1/1 controls)')).toBeVisible();
 });
 
@@ -412,8 +411,8 @@ test('audio-clock interruption keeps the gate closed and persistent playback fai
         feedbackMs: 20,
         audio: { toneMs: 180, gapMs: 50, rampMs: 10, referenceMs: 350 },
         headphones: { practiceTrials: 1, scoredTrials: 1, passCorrect: 1 },
-        range: { targetReversals: 0, minTrials: 1, maxTrials: 1, controlAt: [] },
-        pitch: { targetReversals: 0, minTrials: 1, maxTrials: 1 },
+        range: { trials: 1, controlAt: [] },
+        pitch: { trials: 1 },
       },
     },
   );
@@ -464,8 +463,8 @@ test('navigation during every Udito playback stage leaves no stale continuation'
         feedbackMs: 20,
         audio: { toneMs: 350, gapMs: 30, rampMs: 8, referenceMs: 800 },
         headphones: { practiceTrials: 1, scoredTrials: 1, passCorrect: 1 },
-        range: { targetReversals: 0, minTrials: 1, maxTrials: 1, controlAt: [] },
-        pitch: { targetReversals: 0, minTrials: 1, maxTrials: 1 },
+        range: { trials: 1, controlAt: [] },
+        pitch: { trials: 1 },
       },
     },
   );
@@ -601,8 +600,8 @@ test('visibility changes replay only uncommitted trials and advance after commit
         feedbackMs: 300,
         audio: { toneMs: 100, gapMs: 30, rampMs: 8, referenceMs: 30 },
         headphones: { practiceTrials: 2, scoredTrials: 2, passCorrect: 2 },
-        range: { targetReversals: 0, minTrials: 1, maxTrials: 1, controlAt: [] },
-        pitch: { targetReversals: 0, minTrials: 1, maxTrials: 1 },
+        range: { trials: 1, controlAt: [] },
+        pitch: { trials: 1 },
       },
     },
   );
@@ -667,8 +666,8 @@ test('short landscape runner reserves non-overlapping status, controls, and feed
         feedbackMs: 600,
         audio: { toneMs: 8, gapMs: 4, rampMs: 1, referenceMs: 18 },
         headphones: { practiceTrials: 2, scoredTrials: 1, passCorrect: 1 },
-        range: { targetReversals: 0, minTrials: 1, maxTrials: 1, controlAt: [] },
-        pitch: { targetReversals: 0, minTrials: 1, maxTrials: 1 },
+        range: { trials: 1, controlAt: [] },
+        pitch: { trials: 1 },
       },
     },
   );
@@ -774,7 +773,7 @@ for (const responsiveCase of [
     await expectUditoGeometry(page, `${label} results`);
     await expect(page.locator('.au-metric')).toHaveCount(responsiveCase.scope === 'focused' ? 2 : 4);
     await expect(page.locator('.au-metric > strong')).toHaveCount(responsiveCase.scope === 'focused' ? 2 : 4);
-    await expect(page.locator('.au-metric > small')).toContainText(['trials']);
+    await expect(page.locator('.au-metric > small')).toContainText(['correct']);
     const metricEvidence = await page.locator('.au-metric').evaluateAll((cards) =>
       cards.map((card) => ({
         copy: card.querySelector(':scope > p')?.textContent?.trim() ?? '',
@@ -818,8 +817,8 @@ test('caution copies retain controls, interruptions, context, and visible journa
         feedbackMs: 2,
         audio: { toneMs: 8, gapMs: 4, rampMs: 1, referenceMs: 18 },
         headphones: { practiceTrials: 1, scoredTrials: 1, passCorrect: 1 },
-        range: { targetReversals: 0, minTrials: 1, maxTrials: 1, controlAt: [0] },
-        pitch: { targetReversals: 0, minTrials: 1, maxTrials: 1 },
+        range: { trials: 1, controlAt: [0] },
+        pitch: { trials: 1 },
       },
     },
   );
@@ -956,3 +955,27 @@ async function expectUditoGeometry(page, label, { runner = false } = {}) {
     );
   }
 }
+
+test('the anchors wait for the reference sound, and a new reference clears them', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'Single-browser audio setup order');
+  await installQuickUdito(page);
+  await page.goto('/en/udito/');
+  await page.locator('[data-action="au-setup"]').click();
+  const reference = page.locator('[data-action="au-reference"]');
+  const anchors = page.locator('[data-action="au-anchors"]');
+  await expect(anchors).toBeDisabled();
+  await reference.click();
+  await expect(anchors).toBeDisabled();
+  await expect(page.locator('[data-au-reference-status]')).toContainText('Reference completed');
+  await expect(anchors).toBeEnabled();
+  await anchors.click();
+  await expect(reference).toBeDisabled();
+  await expect(page.locator('[data-au-anchor-status]')).toContainText('playback completed');
+  await expect(reference).toBeEnabled();
+  await page.locator('[data-au-anchors-confirmed]').check();
+  await reference.click();
+  await expect(page.locator('[data-au-anchor-status]')).toContainText('Confirm that all three are audible');
+  await expect(page.locator('[data-au-anchors-confirmed]')).not.toBeChecked();
+});

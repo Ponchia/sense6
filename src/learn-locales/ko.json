@@ -1,6 +1,6 @@
 {
   "locale": "ko",
-  "sourceHash": "fcbf2bc35a6e120630e2234706fe70e1be11a658636ca9bf6185cb62df28a997",
+  "sourceHash": "67488ca4e3972861b8d1c51c37d6ebdc9666f14d1e6e37345126e50fa9b23a84",
   "reviewedDate": "2026-10-11",
   "review": {
     "reviewer": "AI-assisted translation and source-consistency review (no native-language human or clinical certification)",
@@ -405,7 +405,7 @@
     "By": "작성자:",
     "Display contribution": "화면이 더하는 시간",
     "Each lab explains its setup and records results in your browser. Choose a short scope to see how the task works; return to a guide when you want to understand its result.": "각 실험은 설정 방법을 안내하고 결과를 브라우저에 저장합니다. 짧은 구성을 선택해 과제가 어떻게 진행되는지 살펴보고, 결과의 의미가 궁금할 때 가이드로 돌아오세요.",
-    "Explore all five experiments →": "다섯 가지 실험 모두 살펴보기 →",
+    "Explore all six experiments →": "여섯 가지 실험 모두 살펴보기 →",
     "Explore experiments": "실험 살펴보기",
     "Fictional response": "가상의 반응 시간",
     "Hypothetical display delay": "가정한 화면 지연",

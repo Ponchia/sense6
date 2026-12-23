@@ -338,3 +338,15 @@ body.rx-running > .ui-sitefooter {
 .rx-closing .ui-button {
   flex: 0 0 auto;
 }
+
+/* Keep the start button on the first screen of an ordinary laptop. */
+@media (min-width: 641px) and (max-height: 960px) {
+  .rx-hero {
+    padding-block: clamp(1rem, 4svh, 2.5rem);
+  }
+
+  .rx-hero h1 {
+    font-size: clamp(2.5rem, min(5.4vw, 8.4svh), 5rem);
+    margin-block: 0.75rem 1rem;
+  }
+}

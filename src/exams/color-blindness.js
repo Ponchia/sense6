@@ -12,6 +12,7 @@ import {
   rgbCss,
   summarizeAdaptiveRun,
 } from '../lib/daltonism.js';
+import { stableViewportHeight } from '../lib/display-geometry.js';
 import { captureDisplayPassport, saveJournalRun } from '../lib/journal.js';
 import {
   createExamLifecycle,
@@ -76,6 +77,7 @@ export function mount(context) {
     announcer: context.announcer,
     gamutChip: context.gamutChip,
     goHome: context.navigateHome,
+    goJournal: () => context.navigate('journal'),
     lifecycle,
     locale: context.locale,
     run: null,
@@ -520,7 +522,7 @@ function renderResults() {
     ?.insertAdjacentHTML(
       'afterbegin',
       storageOk
-        ? `<button class="ui-button ui-button--lg" type="button" data-action="cb-setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="cb-copy">${resultActionLabel(t, 'Copy run summary')}</button>`
+        ? `<button class="ui-button ui-button--lg" type="button" data-action="cb-setup">${t('Repeat independently')}</button><button class="ui-button ui-button--ghost" type="button" data-action="cb-copy">${resultActionLabel(t, 'Copy run summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="journal">${t('Open private journal')}</button>`
         : `<button class="ui-button ui-button--lg" type="button" data-action="cb-copy">${resultActionLabel(t, 'Copy run summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="cb-setup">${t('Repeat independently')}</button>`,
     );
 
@@ -678,13 +680,21 @@ async function copyResults() {
   const levels = result.axes
     .map((axis) => {
       const prefix = axis.limit === 'floor' ? '≤' : axis.limit === 'ceiling' ? '≥' : '';
-      const spread = axis.limit
-        ? ''
-        : ` (track spread ${formatNumber(axis.spread, { maximumFractionDigits: 2 })})`;
-      return `${t(axis.label)} ${prefix}${formatNumber(axis.threshold, { maximumFractionDigits: 2 })}${spread}`;
+      return `${t(axis.label)} ${prefix}${formatNumber(axis.threshold, { maximumFractionDigits: 2 })}`;
     })
     .join(', ');
-  const summary = `Daltonia exploratory browser run — ending adaptive levels: ${levels}; task controls ${result.controls.correct}/${result.controls.total}. Display-relative HPE/sRGB coordinates, unvalidated, not cone thresholds, and not diagnostic.`;
+  const controls = { correct: result.controls.correct, total: result.controls.total };
+  // A run that failed its easy checks shares that verdict, never its levels.
+  const summary =
+    result.controlStatus === 'failed'
+      ? t(
+          'Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.',
+          controls,
+        )
+      : t(
+          'Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.',
+          { levels, ...controls },
+        );
   try {
     const outcome = await shareOrCopyResult({
       title: t('Experimental colour-vision check — Daltonia | Sense6'),
@@ -776,7 +786,7 @@ function currentTheme() {
 
 function currentOrientation() {
   const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-  const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+  const viewportHeight = stableViewportHeight();
   const aspect = viewportWidth > viewportHeight ? 'landscape' : 'portrait';
   const angle = screen.orientation?.angle;
   return Number.isFinite(angle) ? `${aspect}-${angle}` : aspect;
@@ -790,7 +800,7 @@ function captureMeasurementEnvironment(stimulusCssPixels) {
     dpr: window.devicePixelRatio || 1,
     orientation: currentOrientation(),
     viewportWidth: Math.round((viewport?.width ?? window.innerWidth) * 100) / 100,
-    viewportHeight: Math.round((viewport?.height ?? window.innerHeight) * 100) / 100,
+    viewportHeight: Math.round(stableViewportHeight() * 100) / 100,
     stimulusCssPixels,
   };
 }
@@ -835,6 +845,11 @@ function invalidateMeasurement(reason) {
   </section>`;
   state.app.querySelector('[role="alert"]')?.focus?.({ preventScroll: true });
   announce('Display conditions changed. This measured run stopped and was not saved.');
+}
+
+function leaveForGallery() {
+  if (state.active && !window.confirm(t('Leave the experiment? Your progress will be lost.'))) return;
+  state.goHome();
 }
 
 function updateSetupEligibility() {
@@ -883,10 +898,8 @@ function wireEvents(signal) {
       if (name === 'cb-begin' && !action.disabled) startPractice();
       if (name === 'cb-practice-next') advancePractice();
       if (name === 'cb-copy') copyResults();
-      if (name === 'gallery') {
-        if (state.active && !window.confirm(t('Leave the experiment? Your progress will be lost.'))) return;
-        state.goHome();
-      }
+      if (name === 'journal') state.goJournal();
+      if (name === 'gallery') leaveForGallery();
     },
     { signal },
   );

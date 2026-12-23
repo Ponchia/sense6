@@ -99,7 +99,7 @@ async function expectReadableMobileResults(page, label) {
   const geometry = await page.evaluate(() => {
     const heading = document.querySelector('.results-head h1').getBoundingClientRect();
     const intro = document.querySelector('.results-head > div:first-child').getBoundingClientRect();
-    const score = document.querySelector('.score-lockup').getBoundingClientRect();
+    const score = document.querySelector('.hue-pairs').getBoundingClientRect();
     const details = document.querySelector('.result-details').getBoundingClientRect();
     const metrics = [...document.querySelectorAll('.result-metric')].map((metric) => {
       const head = metric.querySelector('.result-metric__head').getBoundingClientRect();
@@ -308,9 +308,13 @@ test('a complete session produces honest, separate observations @pr-smoke', asyn
   }
 
   await expect(
-    page.getByRole('heading', { name: /Three observations from one short screen-colour run/i }),
+    page.getByRole('heading', {
+      name: /colours apart down to|smallest step this screen can show|colours had to differ/i,
+    }),
   ).toBeVisible();
-  await expect(page.locator('.result-note')).toContainText('not stable thresholds');
+  await expect(page.locator('.result-note').first()).toContainText('This test cannot tell you');
+  await expect(page.locator('.result-note').last()).toContainText('expect it to move when you repeat it');
+  await expect(page.locator('.hue-pairs__swatches i')).toHaveCount(8);
   await expect(page.locator('.result-metric')).toHaveCount(3);
   await expect(page.getByRole('meter')).toHaveCount(0);
   await expect(page.locator('.profile-radar')).toHaveCount(0);
@@ -488,7 +492,7 @@ test('short landscape keeps discrimination stimuli visible, meaningful, and hit-
       await expectNoHorizontalOverflow(page, '844x390 results');
       const resultsContained = await page.evaluate(() => {
         const details = document.querySelector('.result-details').getBoundingClientRect();
-        const score = document.querySelector('.score-lockup').getBoundingClientRect();
+        const score = document.querySelector('.hue-pairs').getBoundingClientRect();
         const intro = document.querySelector('.results-head > div:first-child').getBoundingClientRect();
         const metrics = [...document.querySelectorAll('.result-metric')].every((metric) => {
           const head = metric.querySelector('.result-metric__head').getBoundingClientRect();

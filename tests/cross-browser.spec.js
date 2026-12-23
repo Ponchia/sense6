@@ -95,7 +95,13 @@ test('every browser keeps journal comparison choice and focus through local upda
           locale: 'en',
           quality: 'usable',
           protocol: protocolPassport('riflessi', profile),
-          setup: { display: '100x100@1', inputMode: 'keyboard', frameCadence: 16.7 },
+          setup: {
+            display: '100x100@1',
+            inputMode: 'keyboard',
+            frameCadence: 16.7,
+            physicalSetup: 'seated-stable',
+            timingHealth: 'Timing appeared steady',
+          },
           measurements: [{ id: 'signal-median', value: median, unit: 'ms' }],
         },
         storage,
@@ -278,7 +284,9 @@ test('a complete Screen Colour Lab journey reaches separate observations @pr-smo
   await submitSequenceRuns(page, 3);
 
   await expect(
-    page.getByRole('heading', { name: /Three observations from one short screen-colour run/i }),
+    page.getByRole('heading', {
+      name: /colours apart down to|smallest step this screen can show|colours had to differ/i,
+    }),
   ).toBeVisible();
   await expect(page.locator('.result-metric')).toHaveCount(3);
   // Production bundles served on loopback must suppress every journey metric.
@@ -310,7 +318,9 @@ test('completed results survive a throwing localStorage getter', async ({ page }
   await submitSequenceRuns(page, 3);
 
   await expect(
-    page.getByRole('heading', { name: /Three observations from one short screen-colour run/i }),
+    page.getByRole('heading', {
+      name: /colours apart down to|smallest step this screen can show|colours had to differ/i,
+    }),
   ).toBeVisible();
   await expect(page.locator('.result-metric')).toHaveCount(3);
   await expect(page.locator('[data-tetracromia-journal-status]')).toBeVisible();

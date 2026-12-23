@@ -5,12 +5,6 @@
 /** @typedef {Readonly<{ scope: 'focused' | 'standard', device: string, connection: string, sampleRate: number, volumeConsistent: boolean, interruptions: number }>} UditoResultContext */
 /** @typedef {Readonly<{ t: typeof import('../../i18n.js').t, m: typeof import('../../i18n.js').m, formatNumber: typeof import('../../i18n.js').formatNumber }>} UditoResultTranslations */
 
-const COMPLETION_LABELS = new Map([
-  ['converged', 'Converged to the configured reversal target'],
-  ['technical-ceiling', 'Bounded at the technical frequency ceiling'],
-  ['max-trials', 'Maximum trials reached before convergence'],
-  ['incomplete', 'Incomplete'],
-]);
 const DEVICE_LABELS = new Map([
   ['headphones', 'Over-ear / on-ear'],
   ['earbuds', 'Earbuds / in-ear'],
@@ -36,9 +30,9 @@ export function uditoResultsMarkup(result, context, translations, guideLink) {
       <div data-au-persistence></div>
       <div class="au-result-grid">
         ${resultCard('01', 'Headphone confidence', headphones.headphoneLike ? 'Headphone-like' : 'Uncertain', `${headphones.correct} / ${headphones.trials}`, 'A phase-based presentation check, not hardware detection.', t)}
-        ${resultCard('02', 'Upper run boundary', formatHertz(range, translations), rangeDetail(range, translations), range.atCeiling && range.settled ? 'Reached the technical frequency ceiling; your personal boundary may be higher.' : 'Relative to this device, self-reported unchanged volume, room, and audio sample rate.', t)}
-        ${includesPitch ? resultCard('03a', 'Pitch step near 500 Hz', formatPitch(pitch, 500, t), pitchDetail(pitch, 500, t), 'Adaptive ending estimate for this run; reversal range is not estimate uncertainty.', t) : ''}
-        ${includesPitch ? resultCard('03b', 'Pitch step near 2 kHz', formatPitch(pitch, 2000, t), pitchDetail(pitch, 2000, t), 'Reported separately; no composite hearing score is calculated.', t) : ''}
+        ${resultCard('02', 'Upper run boundary', formatHertz(range, translations), rangeDetail(range, translations), range.atCeiling ? 'You still heard the highest tones this run could place. Your own limit may be higher.' : 'Relative to this device, self-reported unchanged volume, room, and audio sample rate.', t)}
+        ${includesPitch ? resultCard('03a', 'Pitch step near 500 Hz', formatPitch(pitch, 500, translations), pitchDetail(pitch, 500, translations), 'For scale: neighbouring piano keys are about 6% apart.', t) : ''}
+        ${includesPitch ? resultCard('03b', 'Pitch step near 2 kHz', formatPitch(pitch, 2000, translations), pitchDetail(pitch, 2000, translations), 'Reported separately; no composite hearing score is calculated.', t) : ''}
       </div>
       <div class="au-context-grid">
         <article class="ui-card"><p class="ui-eyebrow">${t('Run context')}</p><h2>${t('What travelled with the sound.')}</h2><dl><div><dt>${t('Listening setup')}</dt><dd>${deviceLabel(context.device, t)}</dd></div><div><dt>Connection</dt><dd>${connectionLabel(context.connection)}</dd></div><div><dt>${t('Audio context')}</dt><dd>${formatNumber(context.sampleRate)} Hz</dd></div><div><dt>Audibility anchors</dt><dd>200 Hz, 500 Hz, and 2 kHz confirmed</dd></div><div><dt>Volume</dt><dd>${context.volumeConsistent ? 'Self-reported unchanged' : 'Changed or unsure'}</dd></div><div><dt>${t('Portata controls')}</dt><dd>${formatControlAccuracy(range, t)}</dd></div><div><dt>${t('Interruptions')}</dt><dd>${context.interruptions}</dd></div></dl></article>
@@ -61,25 +55,27 @@ export function uditoResultSummary(result, context, translations) {
       connection: t(connectionLabel(context.connection)),
       sampleRate: formatNumber(context.sampleRate),
     }),
-    `Volume: ${context.volumeConsistent ? 'self-reported unchanged' : 'changed or unsure'} during the run; the browser could not verify it.`,
+    t(
+      context.volumeConsistent
+        ? 'Volume: reported unchanged during the run. The browser could not verify it.'
+        : 'Volume: changed or uncertain during the run.',
+    ),
     t('Headphone confidence: {correct}/{trials} ({confidence})', {
       correct: headphones.correct,
       trials: headphones.trials,
       confidence: t(headphones.headphoneLike ? 'headphone-like' : 'uncertain'),
     }),
-    t('Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials', {
+    t('Upper run boundary: {boundary} ({correct}/{trials} correct)', {
       boundary: formatHertz(range, translations),
-      completion: t(uditoCompletionReasonLabel(range.completionReason, t)),
-      reversals: range.reversals,
+      correct: range.correct,
       trials: range.trials,
     }),
     t('Portata control accuracy: {accuracy}', { accuracy: formatControlAccuracy(range, t) }),
     ...(context.scope === 'standard' ? pitch : []).map((item) =>
-      t('Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials', {
+      t('Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)', {
         anchor: formatNumber(item.anchorHz),
-        step: formatPitch(pitch, item.anchorHz, t),
-        completion: t(uditoCompletionReasonLabel(item.completionReason, t)),
-        reversals: item.reversals,
+        step: formatPitch(pitch, item.anchorHz, translations),
+        correct: item.correct,
         trials: item.trials,
       }),
     ),
@@ -126,40 +122,45 @@ function resultCard(index, label, value, detail, copy, t) {
   return `<article class="au-metric" aria-labelledby="${headingId}"><div><span>${index}</span><h2 id="${headingId}">${t(label)}</h2></div><strong>${t(value)}</strong><small>${detail}</small><p>${t(copy)}</p></article>`;
 }
 
+/** @param {'lower' | 'upper' | null} bound */
+function boundPrefix(bound) {
+  if (bound === 'lower') return '≥ ';
+  return bound === 'upper' ? '≤ ' : '';
+}
+
 /** @param {UditoRangeSummary} result @param {UditoResultTranslations} translations */
 function formatHertz(result, { t, formatNumber }) {
-  if (result.thresholdHz === null) return t('Not settled');
-  return `${result.atCeiling ? '≥ ' : ''}${formatNumber(result.thresholdHz)} Hz`;
+  if (result.thresholdHz === null) return t('Incomplete');
+  return `${boundPrefix(result.bound)}${formatNumber(result.thresholdHz)} Hz`;
 }
 
 /** @param {UditoRangeSummary} result @param {UditoResultTranslations} translations */
-function rangeDetail(result, translations) {
-  const completion = uditoCompletionReasonLabel(result.completionReason, translations.t);
-  const spread = result.reversalRangeHz
-    ? ` · reversal range ${translations.formatNumber(result.reversalRangeHz)} Hz (not uncertainty)`
-    : '';
-  return `${completion} · ${result.reversals} reversals / ${result.trials} trials${spread}`;
+function rangeDetail(result, { t, formatNumber }) {
+  return t('90% model range {lower}–{upper} Hz · {correct} of {trials} correct', {
+    lower: formatNumber(result.lowerHz ?? 0),
+    upper: formatNumber(result.upperHz ?? 0),
+    correct: result.correct,
+    trials: result.trials,
+  });
 }
 
-/** @param {readonly UditoPitchSummary[]} results @param {number} anchorHz @param {UditoResultTranslations['t']} t */
-function formatPitch(results, anchorHz, t) {
+/** @param {readonly UditoPitchSummary[]} results @param {number} anchorHz @param {UditoResultTranslations} translations */
+function formatPitch(results, anchorHz, { t, formatNumber }) {
   const result = results.find((item) => item.anchorHz === anchorHz);
-  return !result || result.thresholdPercent === null ? t('Not settled') : `${result.thresholdPercent}%`;
+  if (!result || result.thresholdPercent === null) return t('Incomplete');
+  return `${boundPrefix(result.bound)}${formatNumber(result.thresholdPercent, { maximumFractionDigits: 1 })}%`;
 }
 
-/** @param {readonly UditoPitchSummary[]} results @param {number} anchorHz @param {UditoResultTranslations['t']} t */
-function pitchDetail(results, anchorHz, t) {
+/** @param {readonly UditoPitchSummary[]} results @param {number} anchorHz @param {UditoResultTranslations} translations */
+function pitchDetail(results, anchorHz, { t, formatNumber }) {
   const result = results.find((item) => item.anchorHz === anchorHz);
-  if (!result) return 'Track unavailable';
-  const spread = result.reversalRangePercent
-    ? ` · reversal range ${result.reversalRangePercent}% (not uncertainty)`
-    : '';
-  return `${uditoCompletionReasonLabel(result.completionReason, t)} · ${result.reversals} reversals / ${result.trials} trials${spread}`;
-}
-
-/** @param {string} reason @param {UditoResultTranslations['t']} t */
-export function uditoCompletionReasonLabel(reason, t) {
-  return t(COMPLETION_LABELS.get(reason) ?? 'Incomplete');
+  if (!result || result.lowerPercent === null || result.upperPercent === null) return t('Incomplete');
+  return t('90% model range {lower}–{upper}% · {correct} of {trials} correct', {
+    lower: formatNumber(result.lowerPercent, { maximumFractionDigits: 1 }),
+    upper: formatNumber(result.upperPercent, { maximumFractionDigits: 1 }),
+    correct: result.correct,
+    trials: result.trials,
+  });
 }
 
 /** @param {string} device @param {UditoResultTranslations['t']} t */

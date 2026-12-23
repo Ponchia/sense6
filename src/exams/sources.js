@@ -34,10 +34,10 @@ export const EXAM_SOURCES = Object.freeze({
       'https://doi.org/10.1016/0042-6989(94)90203-8',
     ),
     source(
-      'levitt-staircase',
+      'king-smith-quest',
       'method',
-      'Levitt (1971): transformed up-down methods',
-      'https://doi.org/10.1121/1.1912375',
+      'King-Smith et al. (1994): efficient threshold estimation',
+      'https://doi.org/10.1016/0042-6989(94)90039-6',
     ),
     source(
       'jordan-mollon-rgb',
@@ -91,8 +91,8 @@ export const EXAM_SOURCES = Object.freeze({
     // inherent: a dichromat of the matching type sees a uniform intensity step
     // of roughly 5%-9%, several times the ring-mean dot noise. The noise masks
     // it for a non-ideal spatial integrator; it does not remove it, and no
-    // luminance weighting can. The CCT's own remedy — randomizing target and
-    // field mean luminance per trial — is not implemented here. See the
+    // luminance weighting can. The original draws patches from six
+    // equiprobable luminances with equal averages; Daltonia uses continuous noise. See the
     // Luminance and Boundary notes in src/lib/daltonism.js.
     source(
       'regan-luminance-noise',
@@ -147,10 +147,10 @@ export const EXAM_SOURCES = Object.freeze({
       'https://doi.org/10.3758/s13428-020-01514-0',
     ),
     source(
-      'levitt-staircase',
+      'king-smith-quest',
       'method',
-      'Levitt (1971): transformed up-down methods',
-      'https://doi.org/10.1121/1.1912375',
+      'King-Smith et al. (1994): efficient threshold estimation',
+      'https://doi.org/10.1016/0042-6989(94)90039-6',
     ),
     source(
       'zhao-online-audio',
@@ -208,6 +208,26 @@ export const EXAM_SOURCES = Object.freeze({
       'boundary',
       'Merck Manual: warning signs in eye disorders',
       'https://www.merckmanuals.com/home/eye-disorders/symptoms-of-eye-disorders/eye-pain',
+    ),
+  ]),
+  illusioni: sources([
+    source(
+      'mazuz-btpi',
+      'method',
+      'Mazuz, Kessler, and Ganel (2023): an online battery of size illusions',
+      'https://doi.org/10.1167/jov.23.10.2',
+    ),
+    source(
+      'bressan-kramer-ebbinghaus',
+      'boundary',
+      'Bressan and Kramer (2021): untimed visual illusions are confounded',
+      'https://doi.org/10.1177/0956797621994268',
+    ),
+    source(
+      'king-smith-quest',
+      'method',
+      'King-Smith et al. (1994): efficient threshold estimation',
+      'https://doi.org/10.1016/0042-6989(94)90039-6',
     ),
   ]),
 });

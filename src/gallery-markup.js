@@ -56,7 +56,7 @@ export function galleryMarkup({ exams, locale, localeHref, m, t, learnInfo = nul
           <a class="ui-link" href="#tests">${m('nav.allTests')} <span aria-hidden="true">↓</span></a>
           ${
             locale === 'en'
-              ? '<a class="ui-link gallery-hero__learn" data-sense6-route="learn" href="/en/learn/">Explore the research <span aria-hidden="true">→</span></a>'
+              ? '<a class="ui-link" data-sense6-route="colour-context-explorer" href="/en/colour-context-explorer/#colour-comparison">Do these greys match? <span aria-hidden="true">→</span></a><a class="ui-link gallery-hero__learn" data-sense6-route="learn" href="/en/learn/">Explore the research <span aria-hidden="true">→</span></a>'
               : learnInfo
                 ? `<a class="ui-link gallery-hero__learn" data-sense6-route="learn" href="/${locale}/learn/">${escapeLearnText(learnInfo.ui.Learn)} <span aria-hidden="true">→</span></a>`
                 : ''
@@ -241,6 +241,10 @@ function previewVisual(id) {
         <span>500</span><span>2k</span><span>18k</span>
       </div>
     `;
+  }
+
+  if (id === 'illusioni') {
+    return `<div class="mini-illusion" aria-hidden="true"><i></i><i></i></div>`;
   }
 
   if (id === 'acutezza') {

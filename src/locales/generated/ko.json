@@ -56,8 +56,8 @@
   ["Explore how you", "보고, 듣고, 반응하는"],
   ["see, hear and react.", "방식을 탐색하세요."],
   [
-    "Try five free experiments in colour, hearing, visual detail and reaction time. Your device and setup shape every result.",
-    "색, 청각, 시각적 세부, 반응 시간을 다루는 다섯 가지 무료 실험을 해 보세요. 기기와 설정은 모든 결과에 영향을 줍니다."
+    "Try six free experiments in colour, hearing, visual detail, illusions and reaction time. Your device and setup shape every result.",
+    "색, 청각, 시각적 세부, 착시, 반응 시간을 다루는 여섯 가지 무료 실험을 해 보세요. 기기와 설정은 모든 결과에 영향을 줍니다."
   ],
   ["Colour discrimination experiment — Tetracromia | Sense6", "색 구별 실험 — Tetracromia | Sense6"],
   ["Colour vision experiment — Daltonia | Sense6", "색각 실험 — Daltonia | Sense6"],
@@ -155,30 +155,11 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · 약 3~4분"],
   ["All three instruments · about 5–7 minutes", "세 가지 측정 항목 모두 · 약 5~7분"],
   ["Two focused listening measures.", "두 가지 집중 청취 측정."],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "각 과제는 따로 해석하세요. 고정된 29블록 실험은 안정적인 역치, 안정적인 색상 특성 또는 종합 능력 점수를 정하기에는 너무 짧습니다."
-  ],
-  ["blocks", "블록"],
   ["{correct} of {presentations} correct", "{presentations}개 중 {correct}개 정답"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "적응 수준은 OKLCH 색상각 약 {level}°(ΔEOK {delta})에서 끝났습니다."
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "제시 범위 {minimum}°~{maximum}° · 방향 변경 {reversals}회"
-  ],
   ["{percent}% of pairs ordered", "쌍의 {percent}%를 순서대로 배열"],
   ["Mean pair ordering across {runs} fixed-anchor arcs.", "고정 앵커 호 {runs}개에서의 평균 쌍 순서."],
   ["Run values: {values}%", "각 실행의 값: {values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "최종 적응 수준은 이 짧은 실행이 끝난 위치를 요약할 뿐이며 안정적인 역치나 불확실성 추정값이 아닙니다. 순서 배열은 별도 과제입니다. 어떤 관찰도 집단 점수, 진단, 임상 선별검사 또는 사색형 색각의 근거가 아닙니다. 반복 실행은 독립적으로 저장되며 Sense6는 실행을 합치거나 최고값을 보관하지 않습니다."
-  ],
   ["Repeat independently", "독립적으로 다시 실행"],
-  ["29 completed blocks", "29개 블록 완료"],
-  ["Completed", "완료"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "화면 색상 실험실 / 29블록 / 약 4분"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -190,10 +171,6 @@
   ["Dot fields", "점 필드"],
   ["3 runs", "3회 실행"],
   ["The displayed difference adapts during two tasks.", "표시되는 차이는 두 과제 중에 적응합니다."],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "색상 타일 선택과 점 필드는 두 번 정답이면 차이를 줄이고 한 번 오답이면 늘리는 규칙을 사용합니다. 선택 횟수가 14회와 12회뿐이므로 최종 수준은 이번 실행을 설명할 뿐 안정적인 역치가 아닙니다."
-  ],
   ["Adaptive path", "적응 경로"],
   ["Correct and missed choices change the next displayed difference.", "정답과 오답에 따라 다음에 표시되는 차이가 바뀝니다."],
   [
@@ -215,8 +192,8 @@
     "탐색 트랙 전에 잘 보이는 두 표적으로 C자 틈 찾기를 연습하고 즉시 피드백을 받습니다."
   ],
   [
-    "Target and field are luminance-matched in linear sRGB and share the same dot-level brightness variation.",
-    "표적과 배경은 선형 sRGB에서 휘도를 맞췄으며 점 단위 밝기 변화도 동일합니다."
+    "Target and field are balanced to look about equally bright and share the same dot-level brightness variation. A small brightness difference can remain.",
+    "표적과 배경은 거의 같은 밝기로 보이도록 맞추고, 점마다 같은 밝기 변화를 적용합니다. 작은 밝기 차이는 남을 수 있습니다."
   ],
   [
     "Directions become harder after correct responses. “No gap visible” counts as a miss and makes that display direction easier.",
@@ -240,13 +217,13 @@
   ["Udito listening lab ready.", "Udito 청취 실험실을 시작할 수 있습니다."],
   ["Vision lab / selectable scope / about 4–8 minutes", "시각 실험실 / 범위 선택 / 약 4~8분"],
   [
-    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. Meridiani scoring is suspended. This is a perception experiment, not an eye examination.",
-    "Acutezza는 각 눈의 각도 세부 식별 능력과 표준 범위에서 공칭 저대비 조건이 이번 실행에 미친 영향을 설명합니다. Meridiani 채점은 중단된 상태입니다. 이는 지각 실험이지 안과 검사가 아닙니다."
+    "Acutezza describes angular detail for each eye and, in Standard scope, the within-run cost of a nominal low-contrast condition. This is a perception experiment, not an eye examination.",
+    "Acutezza는 각 눈의 각도 세부 식별 능력과 표준 범위에서 공칭 저대비 조건이 이번 실행에 미친 영향을 설명합니다. 이는 지각 실험이지 안과 검사가 아닙니다."
   ],
   ["Two conditions. No composite score.", "두 조건. 종합 점수 없음."],
   [
-    "High-contrast detail and nominal low-contrast cost remain separate. The former Meridiani score is suspended pending redesign and pilot evidence.",
-    "고대비 세부 식별 결과와 공칭 저대비의 영향은 분리해 제시합니다. 기존 Meridiani 점수는 재설계와 예비 자료가 마련될 때까지 중단됩니다."
+    "High-contrast detail and nominal low-contrast cost remain separate.",
+    "고대비 세부 식별 결과와 공칭 저대비의 영향은 분리해 제시합니다."
   ],
   [
     "Audio setup ready. Play the maximum-level reference before beginning.",
@@ -308,5 +285,175 @@
   ["Focused Sharpness", "선명도만"],
   ["24 interactions per eye", "한쪽 눈당 24회 조작"],
   ["Sharpness + nominal contrast", "선명도 + 공칭 대비"],
-  ["44 interactions per eye", "한쪽 눈당 44회 조작"]
+  ["44 interactions per eye", "한쪽 눈당 44회 조작"],
+  ["You told colours apart down to about {level}° of hue.", "색상 차이가 약 {level}°인 색까지 구별했습니다."],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "이 화면이 보여 줄 수 있는 가장 작은 차이에 도달했습니다: 색상 {level}° 이하."
+  ],
+  ["On this run, colours had to differ by at least {level}° of hue.", "이번 실행에서는 색상이 최소 {level}° 달라야 했습니다."],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "아래 각 쌍은 그만큼 차이가 납니다. 한 색이 끝나고 다음 색이 시작되는 곳이 보이나요?"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "색상은 한 바퀴가 360°입니다. 화면, 주변 조명, 눈의 피로에 따라 이 숫자가 달라집니다."
+  ],
+  ["Does this make me a tetrachromat?", "그럼 저는 사색형 색각인가요?"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "이 테스트로는 알 수 없습니다. 화면은 빨강, 초록, 파랑 빛만 섞기 때문에 네 번째 원뿔세포가 드러낼 수 있는 차이를 보여 줄 수 없습니다. 좋은 결과는 화면의 색을 잘 구별한다는 뜻입니다."
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "추정된 차이: 색상 {level}°(ΔEOK {delta})."],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90% 모델 범위 {lower}°–{upper}° · 제시 범위 {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "이웃한 색 네 쌍"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "각 추정값은 이 화면에서 한 짧은 실행에서 나온 것이므로 반복하면 달라집니다. 인구 점수도, 진단도, 사색형 색각의 증거도 아닙니다. 반복 결과는 따로 저장되며 합쳐지지 않습니다."
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "타일 선택과 점 필드는 이전의 모든 응답을 바탕으로 다음 차이를 고릅니다. 14번과 12번 선택한 뒤 90% 모델 범위와 함께 추정값을 제시합니다."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6 색상 테스트: 화면의 색을 타일에서는 약 {tile}°, 점 영역에서는 약 {field}°의 색상 차이까지 구별했고, 색 쌍의 {percent}%를 순서대로 놓았습니다. 이 화면에서의 결과이며 진단이 아닙니다."
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90% 모델 범위 {lower}–{upper} Hz · {trials}회 중 {correct}회 정답"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90% 모델 범위 {lower}–{upper}% · {trials}회 중 {correct}회 정답"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "이번 실행에서 낼 수 있는 가장 높은 음까지 들었습니다. 실제 한계는 더 높을 수 있습니다."
+  ],
+  ["For scale: neighbouring piano keys are about 6% apart.", "참고로 피아노의 이웃한 건반은 약 6% 차이가 납니다."],
+  [
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)",
+    "이번 실행의 상한: {boundary}({correct}/{trials} 정답)"
+  ],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "{anchor} Hz 부근의 음높이 차이: {step}({correct}/{trials} 정답)"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "음량: 실행 중 바꾸지 않았다고 보고함. 브라우저는 확인할 수 없습니다."
+  ],
+  ["Volume: changed or uncertain during the run.", "음량: 실행 중 바뀌었거나 확실하지 않음."],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "이 화면에서의 Sense6 색 틈 테스트: {levels}. 쉬운 확인 문제: {correct}/{total}. 숫자가 작을수록 색 차이가 작습니다. 진단이 아닙니다."
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6 색 틈 테스트: 이번 실행은 결론을 내릴 수 없습니다(쉬운 확인 문제 {correct}/{total}). 진단이 아닙니다."
+  ],
+  ["Illusioni — Size Illusion Lab", "Illusioni — 크기 착시 실험실"],
+  ["How much do pictures fool you?", "그림에 얼마나 속을까요?"],
+  [
+    "Two equal shapes can look different in size. Find out how strong the effect is for you, then see the trick removed.",
+    "크기가 같은 두 도형이 다르게 보일 수 있습니다. 나에게 효과가 얼마나 강한지 알아보고, 마지막에 속임수를 없애 확인해 보세요."
+  ],
+  ["Visual illusions", "착시"],
+  ["Circles among circles", "원에 둘러싸인 원"],
+  ["Bars in a corridor", "복도 속 막대"],
+  ["See the trick removed", "속임수를 없애고 확인"],
+  ["Optical illusion test — size illusions | Sense6", "착시 테스트 — 크기 착시 | Sense6"],
+  [
+    "This is not a medical or intelligence test. Being fooled is a normal part of seeing.",
+    "의학 검사나 지능 검사가 아닙니다. 착시에 속는 것은 시각의 정상적인 작용입니다."
+  ],
+  [
+    "Illusioni shows two drawings that make equal shapes look unequal. One shape changes size from picture to picture, and your choices reveal when the two look equal to you.",
+    "Illusioni는 크기가 같은 도형을 다르게 보이게 하는 두 가지 그림을 보여 줍니다. 한 도형의 크기가 그림마다 바뀌며, 선택을 통해 두 도형이 같아 보이는 지점을 찾습니다."
+  ],
+  [
+    "The result is a percentage for each drawing on this screen. It is not a ranking against other people.",
+    "결과는 이 화면에서 각 그림에 대해 나온 백분율입니다. 다른 사람과 비교한 순위가 아닙니다."
+  ],
+  ["Visual illusions / about 3 minutes", "착시 / 약 3분"],
+  ["Same size.", "같은 크기."],
+  ["Or is it?", "정말일까요?"],
+  ["Try the illusions", "착시 체험하기"],
+  ["How the test finds your number.", "수치를 찾는 방법"],
+  ["Look for one second", "1초 동안 보기"],
+  [
+    "A picture appears for one second and disappears. Choose the side where the shape looked larger.",
+    "그림이 1초 동안 나타났다가 사라집니다. 도형이 더 커 보인 쪽을 고르세요."
+  ],
+  ["The size keeps changing", "크기가 계속 바뀜"],
+  [
+    "The next size depends on your answers, so the test moves towards the point where both shapes look equal to you.",
+    "다음 크기는 답변에 따라 정해지며, 두 도형이 같아 보이는 지점으로 점점 다가갑니다."
+  ],
+  ["Plain pictures check the task", "속임수 없는 그림으로 확인"],
+  [
+    "Six pictures have no trick and one clearly larger shape. If too many are missed, you get no illusion result.",
+    "그림 6장에는 속임수가 없고 한 도형이 분명히 더 큽니다. 너무 많이 틀리면 착시 결과가 나오지 않습니다."
+  ],
+  ["What informed Illusioni.", "Illusioni의 참고 연구"],
+  [
+    "These studies inform the drawings and the method. They do not validate this version.",
+    "이 연구들은 그림과 방법의 바탕이 되었습니다. 이 버전을 검증하는 것은 아닙니다."
+  ],
+  ["Before you start", "시작하기 전에"],
+  ["Answer with what you see.", "보이는 대로 답하세요."],
+  ["Choose the shape that looks larger, even when you suspect a trick.", "속임수라고 의심되더라도 더 커 보이는 도형을 고르세요."],
+  ["Hold or view the screen as usual and look at the middle of the picture.", "평소처럼 화면을 보면서 그림 가운데를 바라보세요."],
+  [
+    "Each picture is shown for one second. If you are unsure, pick the side that seems larger.",
+    "그림은 1초씩 표시됩니다. 확실하지 않으면 더 커 보이는 쪽을 고르세요."
+  ],
+  ["Which centre circle looked larger?", "어느 쪽 가운데 원이 더 커 보였나요?"],
+  ["Which bar looked taller?", "어느 막대가 더 길어 보였나요?"],
+  ["Left", "왼쪽"],
+  ["Right", "오른쪽"],
+  ["Yes, that one was larger.", "네, 그쪽이 더 컸습니다."],
+  ["The other one was larger. Look at the next picture and try again.", "다른 쪽이 더 컸습니다. 다음 그림을 보고 다시 해 보세요."],
+  ["Paused", "일시 중지됨"],
+  ["You left the page. The last picture will be shown again.", "페이지를 벗어났습니다. 마지막 그림을 다시 보여 드립니다."],
+  ["Continue", "계속"],
+  ["This run was inconclusive.", "이번 실행으로는 판단할 수 없습니다."],
+  [
+    "Too many plain pictures were missed, so the illusion numbers would not be reliable. Try again when you can concentrate.",
+    "속임수 없는 그림을 너무 많이 틀려 착시 수치를 신뢰할 수 없습니다. 집중할 수 있을 때 다시 해 보세요."
+  ],
+  ["These drawings barely fooled you.", "이 그림들에는 거의 속지 않았습니다."],
+  [
+    "Both shapes looked close to their real size, even with the surroundings.",
+    "주변 요소가 있어도 두 도형이 실제 크기에 가깝게 보였습니다."
+  ],
+  ["You saw a {level} size difference that was not there.", "실제로는 없는 {level}의 크기 차이를 보았습니다."],
+  [
+    "That is the stronger of the two effects. Being fooled is common: sight judges a shape together with its surroundings.",
+    "두 효과 중 더 강한 쪽입니다. 속는 것은 흔한 일입니다. 시각은 도형을 주변과 함께 판단합니다."
+  ],
+  ["The other circle had to be {level} larger before both looked equal.", "다른 원이 {level} 더 커야 두 원이 같아 보였습니다."],
+  [
+    "The nearer bar had to be {level} taller before both looked equal.",
+    "가까운 막대가 {level} 더 길어야 두 막대가 같아 보였습니다."
+  ],
+  ["90% model range {lower} to {upper}", "90% 모형 범위: {lower}~{upper}"],
+  ["These two centre circles are exactly the same size.", "가운데 두 원은 크기가 정확히 같습니다."],
+  ["These two bars are exactly the same height.", "이 두 막대는 길이가 정확히 같습니다."],
+  ["Remove the surroundings", "주변 없애기"],
+  ["Show the surroundings", "주변 보이기"],
+  [
+    "Each number comes from a short run with these drawings on this screen. Other drawings give other numbers, so do not compare it with figures from elsewhere.",
+    "각 수치는 이 화면에서 이 그림들로 짧게 측정한 값입니다. 그림이 다르면 수치도 달라지므로 다른 곳의 수치와 비교하지 마세요."
+  ],
+  ["Plain pictures answered correctly: {correct} of {total}.", "속임수 없는 그림 정답: {total}개 중 {correct}개."],
+  [
+    "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
+    "같은 크기의 두 원이 {rings}, 같은 길이의 두 막대가 {corridor} 다르게 보였어요. 여러분은 이 그림에 얼마나 속나요?"
+  ]
 ]

@@ -4,6 +4,7 @@ import { aboutCopy } from '../src/about.js';
 import { examDescriptionSource } from '../src/exams/metadata.js';
 import { EXAMS } from '../src/exams/registry.js';
 import { isLearnPublished } from '../src/learn-publication.js';
+import { ILLUSIONI_LANDING_SOURCES, ILLUSIONI_SETUP_SOURCES } from '../src/locales/illusion-copy.js';
 import { LANDING_COPY_SOURCES, SETUP_COPY_SOURCES } from '../src/locales/landing-copy.js';
 import { LOCALES, loadMessages } from '../src/locales.js';
 import { preparePrivacyCopy, privacyCopy } from '../src/privacy.js';
@@ -177,23 +178,20 @@ test('the first experiment action is visible without scrolling at common widths 
   }
 });
 
-test('mobile gallery previews are compact while all five test choices remain accessible @pr-smoke', async ({
-  page,
-}, testInfo) => {
+test('a phone gallery shows every test in one short row @pr-smoke', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'The narrow mobile layout needs one mobile run');
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/en/');
   await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'gallery');
   const cards = page.locator('.exam-card');
-  await expect(cards).toHaveCount(5);
-  for (let index = 0; index < 5; index++) {
-    const card = cards.nth(index);
-    const visualHeight = await card
-      .locator('.exam-card__visual')
-      .evaluate((visual) => visual.getBoundingClientRect().height);
-    expect(visualHeight, 'Mobile preview should not dominate the card').toBeLessThanOrEqual(200);
-    expect(visualHeight, 'Mobile previews must remain useful').toBeGreaterThanOrEqual(160);
-    await expect(card.locator('.exam-card__facts li')).toHaveCount(3);
+  await expect(cards).toHaveCount(EXAMS.length);
+  for (const card of await cards.all()) {
+    const height = await card.evaluate((element) => element.getBoundingClientRect().height);
+    expect(height, 'At least two tests must fit on the smallest phone screen').toBeLessThanOrEqual(568 / 2);
+    await expect(card.locator('h3')).toBeVisible();
+    await expect(card.locator('.exam-card__glyph')).toBeVisible();
+    // Details belong to the test's own page, not to the choice.
+    await expect(card.locator('.exam-card__facts')).toBeHidden();
     const link = card.locator('a.exam-card__link');
     await expect(link).toHaveAttribute('href', /^\/en\//);
     await link.scrollIntoViewIfNeeded();
@@ -595,9 +593,9 @@ test('the About page explains authorship, methodology, and permanent limits in e
   await expect(page.getByRole('link', { name: 'privacy@sense6.net', exact: true })).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'privacy notice', exact: true })).toBeVisible();
   await expect(page.locator('.about-orbit i')).toHaveCount(6);
-  await expect(page.locator('.about-signal > span')).toHaveCount(5);
-  await expect(page.locator('.about-experiment')).toHaveCount(5);
-  await expect(page.locator('.about-experiment__signal')).toHaveCount(5);
+  await expect(page.locator('.about-signal > span')).toHaveCount(EXAMS.length);
+  await expect(page.locator('.about-experiment')).toHaveCount(EXAMS.length);
+  await expect(page.locator('.about-experiment__signal')).toHaveCount(EXAMS.length);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   for (const { code, languageTag, direction } of LOCALES) {
@@ -678,7 +676,7 @@ test('language and theme controls do not overlap at narrow header widths', async
   }
 });
 
-// Each locale covers all five fully localized landings and their setup screens.
+// Each locale covers all fully localized landings and their setup screens.
 // A single 60-route scenario could time out on a busy runner before the final
 // zh-Hans route hydrated, obscuring the actual language and route involved.
 const headingSources = {
@@ -687,6 +685,7 @@ const headingSources = {
   riflessi: ['Notice the signal.', 'Measure the response.'],
   udito: ['Listen for the boundary.', 'Keep the limits audible.'],
   acutezza: ['Calibrate the screen.', 'Resolve the opening.'],
+  illusioni: ['Same size.', 'Or is it?'],
 };
 const setupActions = {
   tetracromia: '[data-action="setup"]',
@@ -694,6 +693,7 @@ const setupActions = {
   riflessi: '[data-action="rx-setup"]',
   udito: '[data-action="au-setup"]',
   acutezza: '[data-action="ac-prepare"]',
+  illusioni: '[data-action="il-setup"]',
 };
 const setupAttributeSources = {
   tetracromia: ['Eleven brightness steps from black to white', 'Continuous grayscale gradient'],
@@ -714,7 +714,7 @@ for (const { code, languageTag } of LOCALES) {
       await expect(page.locator('[data-locale-select]')).toHaveValue(code);
 
       const rendered = await renderedTextNodes(page);
-      const landingSources = LANDING_COPY_SOURCES[route];
+      const landingSources = LANDING_COPY_SOURCES[route] ?? ILLUSIONI_LANDING_SOURCES;
       const expectedLanding = landingSources.map((source) => messages.get(source));
       expect(rendered, `${code}/${route} should render every localized landing phrase`).toEqual(
         expect.arrayContaining(expectedLanding),
@@ -726,7 +726,7 @@ for (const { code, languageTag } of LOCALES) {
         expect(leaked, `${code}/${route} should not retain English landing phrases`).toEqual([]);
       }
 
-      const setupSources = SETUP_COPY_SOURCES[route];
+      const setupSources = SETUP_COPY_SOURCES[route] ?? ILLUSIONI_SETUP_SOURCES;
       if (setupSources.length) {
         await page.locator(setupActions[route]).first().click();
         const renderedSetup = await renderedTextNodes(page);
