@@ -155,30 +155,11 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · 約3～4分"],
   ["All three instruments · about 5–7 minutes", "3つの測定項目すべて · 約5～7分"],
   ["Two focused listening measures.", "2つの重点的な聴覚測定。"],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "各課題は分けて扱ってください。この固定29ブロックの実験は、安定したしきい値、安定した色相特性、または総合的な能力スコアを確立するには短すぎます。"
-  ],
-  ["blocks", "ブロック"],
   ["{correct} of {presentations} correct", "{presentations}件中{correct}件正解"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "適応レベルはOKLCH色相の約{level}°（ΔEOK {delta}）で終了しました。"
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "提示範囲 {minimum}°～{maximum}° · 方向変更 {reversals}回"
-  ],
   ["{percent}% of pairs ordered", "ペアの{percent}%を正しく並べ替え"],
   ["Mean pair ordering across {runs} fixed-anchor arcs.", "{runs}本の固定アンカー円弧におけるペア順序の平均。"],
   ["Run values: {values}%", "各実行の値：{values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "最終適応レベルは、この短い実行が終了した位置を要約したものです。安定したしきい値や不確実性の推定値ではありません。並べ替えは別の課題です。これらの観察はいずれも、集団スコア、診断、臨床スクリーニング、または四色型色覚の証拠ではありません。再実行は個別に保存され、Sense6が実行を統合したり最高値を残したりすることはありません。"
-  ],
   ["Repeat independently", "独立して再実施"],
-  ["29 completed blocks", "29ブロック完了"],
-  ["Completed", "完了"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "画面色ラボ / 29ブロック / 約4分"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -190,10 +171,6 @@
   ["Dot fields", "ドットフィールド"],
   ["3 runs", "3回"],
   ["The displayed difference adapts during two tasks.", "表示される差は、2つの課題中に適応します。"],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "色タイル選択とドットフィールドは、2回正解で差を小さくし、1回不正解で大きくする規則を使います。選択回数は14回と12回だけなので、終了時の水準は今回の結果を表すもので、安定したしきい値ではありません。"
-  ],
   ["Adaptive path", "適応の経過"],
   ["Correct and missed choices change the next displayed difference.", "正答と誤答に応じて、次に表示される差が変わります。"],
   [
@@ -308,5 +285,73 @@
   ["Focused Sharpness", "視認精度のみ"],
   ["24 interactions per eye", "片眼につき24操作"],
   ["Sharpness + nominal contrast", "視認精度 + 公称コントラスト"],
-  ["44 interactions per eye", "片眼につき44操作"]
+  ["44 interactions per eye", "片眼につき44操作"],
+  ["You told colours apart down to about {level}° of hue.", "色相の差が約{level}°の色まで見分けられました。"],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "この画面で表示できる最小の差に達しました：色相{level}°以下。"
+  ],
+  ["On this run, colours had to differ by at least {level}° of hue.", "今回は、色相が少なくとも{level}°違う必要がありました。"],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "下の各ペアは、ちょうどその差があります。色の境目が見えますか？"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "色相は一周360°です。画面、周囲の光、目の疲れによってこの数値は変わります。"
+  ],
+  ["Does this make me a tetrachromat?", "これで私は4色型色覚だと言えますか？"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "このテストでは分かりません。画面は赤・緑・青の光を混ぜるだけなので、4種類目の錐体なら区別できるかもしれない違いを表示できません。良い結果は、画面上の色をよく見分けられるという意味です。"
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "推定された差：色相{level}°（ΔEOK {delta}）。"],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90%モデル範囲 {lower}°–{upper}° · 提示範囲 {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "隣り合う色の4つのペア"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "それぞれの推定値はこの画面での短い測定によるもので、繰り返すと変わります。集団内の順位、診断、4色型色覚の証拠ではありません。繰り返した結果は別々に保存され、合算されません。"
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "タイル選択とドットフィールドは、それまでのすべての回答から次の色の差を選びます。14回と12回の選択の後、90%モデル範囲つきの推定値を示します。"
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6の色テスト：画面上の色を、タイルでは色相約{tile}°、ドットでは約{field}°の差まで見分け、色のペアの{percent}%を正しく並べました。この画面での結果で、診断ではありません。"
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90%モデル範囲 {lower}–{upper} Hz · {trials}回中{correct}回正解"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90%モデル範囲 {lower}–{upper}% · {trials}回中{correct}回正解"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "今回出せる最も高い音まで聞こえました。実際の限界はもっと高いかもしれません。"
+  ],
+  ["For scale: neighbouring piano keys are about 6% apart.", "目安：ピアノの隣り合う鍵盤の差は約6%です。"],
+  ["Upper run boundary: {boundary} ({correct}/{trials} correct)", "今回の上限：{boundary}（{correct}/{trials}正解）"],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "{anchor} Hz付近の音程差：{step}（{correct}/{trials}正解）"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "音量：測定中は変更なしと申告。ブラウザーでは確認できません。"
+  ],
+  ["Volume: changed or uncertain during the run.", "音量：測定中に変更した、または不明。"],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "この画面でのSense6色の切れ目テスト：{levels}。簡単な確認問題：{correct}/{total}。数値が小さいほど色の差が小さいことを示します。診断ではありません。"
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6色の切れ目テスト：今回は判定できませんでした（簡単な確認問題 {correct}/{total}）。診断ではありません。"
+  ]
 ]

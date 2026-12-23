@@ -13,11 +13,11 @@
 /** @type {Readonly<Record<ExamId, Readonly<ProtocolPassport>>>} */
 export const EXAM_PROTOCOLS = Object.freeze({
   tetracromia: protocol({
-    methodVersion: 'screen-colour-lab-v2',
+    methodVersion: 'screen-colour-lab-v3',
     profileId: 'quick-observation',
     configDigest: 'threshold14-field12-order3',
     stimulusVersion: 'oklch-screen-stimuli-v2',
-    estimator: 'separate short-run task summaries',
+    estimator: 'Bayesian hue-step estimate with 90% model interval; separate ordering summary',
     stoppingRule: 'fixed 14 + 12 + 3 blocks',
     responsePolicy: 'one locked response after first paint',
     interruptionPolicy: 'invalidate active stimulus after visibility or material geometry change',
@@ -46,12 +46,12 @@ export const EXAM_PROTOCOLS = Object.freeze({
     replayPolicy: 'fresh random choice side and delay after interruption',
   }),
   udito: protocol({
-    methodVersion: 'udito-v2',
+    methodVersion: 'udito-v3',
     profileId: 'standard',
-    configDigest: 'cuffie2p6m-portata12to28-2control-pitch2x10to18',
+    configDigest: 'cuffie2p6m-portata16-2control-pitch2x18',
     stimulusVersion: 'web-audio-tones-v2',
-    estimator: 'separate headphone, audibility-range, and pitch summaries',
-    stoppingRule: 'declared controls and per-track adaptive caps',
+    estimator: 'headphone count; Bayesian range and pitch estimates with 90% model intervals',
+    stoppingRule: 'fixed trials per track and declared controls',
     responsePolicy: 'one locked response per completed audio interval',
     interruptionPolicy: 'pause audio and replay a fresh trial after setup confirmation',
     replayPolicy: 'independent track; never pool or retain only the best',
@@ -83,8 +83,8 @@ const PROFILE_OVERRIDES = Object.freeze({
   }),
   udito: Object.freeze({
     focused: Object.freeze({
-      configDigest: 'cuffie2p6m-portata12to28-2control',
-      stoppingRule: 'declared headphone and range controls with an adaptive range cap',
+      configDigest: 'cuffie2p6m-portata16-2control',
+      stoppingRule: 'fixed headphone and range trials with declared controls',
     }),
   }),
   acutezza: Object.freeze({

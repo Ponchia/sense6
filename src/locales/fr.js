@@ -370,7 +370,6 @@ const rows = [
   ['Stop safely', 'Arrêter en sécurité'],
   ['Short ramped tones', 'Sons courts avec fondu'],
   ['Response recorded.', 'Réponse enregistrée.'],
-  ['Not settled', 'Non stabilisé'],
   ['Device-relative, never dB HL.', 'Lié à l’appareil, jamais en dB HL.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1067,10 +1066,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'Écoute arrêtée. Aucun résultat incomplet n’a été enregistré.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'Écart de hauteur près de {anchor} Hz : {step} ; {completion} ; {reversals} inversions / {trials} essais',
-  ],
   ['Playback interruptions: {count}', 'Interruptions de lecture : {count}'],
   ['Playing maximum-level reference…', 'Lecture de la référence au niveau maximal…'],
   ['Portata control accuracy: {accuracy}', 'Exactitude des contrôles Portata : {accuracy}'],
@@ -1109,10 +1104,6 @@ const rows = [
   [
     'Timing: {timing}; interruptions: {interruptions}',
     'Chronométrage : {timing} ; interruptions : {interruptions}',
-  ],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'Limite supérieure de la session : {boundary} ; {completion} ; {reversals} inversions / {trials} essais',
   ],
   ['indeterminate (display-range bound)', 'indéterminé (limite de la plage d’affichage)'],
   ['lower bound at the display ceiling', 'limite inférieure au plafond de l’affichage'],
@@ -1160,9 +1151,6 @@ const rows = [
   ['Tile moved to position {position}.', 'Tuile déplacée à la position {position}.'],
   ['Order recorded. Run {current} of {total}.', 'Ordre enregistré. Passage {current} sur {total}.'],
   ['{name} listening runner', 'Épreuve d’écoute — {name}'],
-  ['Converged to the configured reversal target', 'Convergence au nombre d’inversions défini'],
-  ['Bounded at the technical frequency ceiling', 'Borné au plafond technique de fréquence'],
-  ['Maximum trials reached before convergence', 'Nombre maximal d’essais atteint avant convergence'],
   ['Incomplete', 'Incomplet'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

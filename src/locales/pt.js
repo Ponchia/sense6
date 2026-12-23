@@ -361,7 +361,6 @@ const rows = [
   ['Stop safely', 'Parar em segurança'],
   ['Short ramped tones', 'Tons breves com transição'],
   ['Response recorded.', 'Resposta registada.'],
-  ['Not settled', 'Não estabilizado'],
   ['Device-relative, never dB HL.', 'Relativo ao dispositivo, nunca dB HL.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1043,10 +1042,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'Audição interrompida. Nenhum resultado incompleto foi guardado.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'Passo de altura perto de {anchor} Hz: {step}; {completion}; {reversals} inversões / {trials} ensaios',
-  ],
   ['Playback interruptions: {count}', 'Interrupções de reprodução: {count}'],
   ['Playing maximum-level reference…', 'A reproduzir a referência de nível máximo…'],
   ['Portata control accuracy: {accuracy}', 'Exatidão dos controlos Portata: {accuracy}'],
@@ -1088,10 +1083,6 @@ const rows = [
   [
     'Timing: {timing}; interruptions: {interruptions}',
     'Temporização: {timing}; interrupções: {interruptions}',
-  ],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'Limite superior da sessão: {boundary}; {completion}; {reversals} inversões / {trials} ensaios',
   ],
   ['indeterminate (display-range bound)', 'indeterminado (limite do intervalo do ecrã)'],
   ['lower bound at the display ceiling', 'limite inferior no máximo do ecrã'],
@@ -1139,9 +1130,6 @@ const rows = [
   ['Tile moved to position {position}.', 'Peça movida para a posição {position}.'],
   ['Order recorded. Run {current} of {total}.', 'Ordem registada. Passagem {current} de {total}.'],
   ['{name} listening runner', 'Teste de audição: {name}'],
-  ['Converged to the configured reversal target', 'Convergiu no objetivo de inversões configurado'],
-  ['Bounded at the technical frequency ceiling', 'Limitado pelo máximo técnico de frequência'],
-  ['Maximum trials reached before convergence', 'Número máximo de ensaios atingido antes da convergência'],
   ['Incomplete', 'Incompleto'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

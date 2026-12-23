@@ -349,7 +349,6 @@ const rows = [
   ['Stop safely', 'सुरक्षित रूप से रोकें'],
   ['Short ramped tones', 'लघु रैंप टोन'],
   ['Response recorded.', 'प्रतिक्रिया दर्ज की गई।'],
-  ['Not settled', 'सुलझा नहीं'],
   ['Device-relative, never dB HL.', 'डिवाइस-सापेक्ष; यह dB HL नहीं है।'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1010,10 +1009,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'श्रवण परीक्षण रोक दिया गया। कोई अधूरा परिणाम सहेजा नहीं गया।',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    '{anchor} Hz के पास पिच अंतर: {step}; {completion}; {reversals} पलटाव / {trials} प्रयास',
-  ],
   ['Playback interruptions: {count}', 'प्लेबैक में रुकावटें: {count}'],
   ['Playing maximum-level reference…', 'अधिकतम स्तर का संदर्भ चल रहा है…'],
   ['Portata control accuracy: {accuracy}', 'Portata नियंत्रण की सटीकता: {accuracy}'],
@@ -1044,10 +1039,6 @@ const rows = [
     'विश्वसनीय स्वीप के लिए यह व्यूपोर्ट बहुत संकरा है। लैंडस्केप मोड, बड़े डिस्प्ले या पैमाने से मापी गई दूरी का उपयोग करें।',
   ],
   ['Timing: {timing}; interruptions: {interruptions}', 'समय: {timing}; रुकावटें: {interruptions}'],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'सत्र की ऊपरी सीमा: {boundary}; {completion}; {reversals} पलटाव / {trials} प्रयास',
-  ],
   ['indeterminate (display-range bound)', 'अनिर्धारित (डिस्प्ले-परास की सीमा पर)'],
   ['lower bound at the display ceiling', 'डिस्प्ले की अधिकतम सीमा पर निचली सीमा'],
   ['upper bound at the display floor', 'डिस्प्ले की न्यूनतम सीमा पर ऊपरी सीमा'],
@@ -1088,9 +1079,6 @@ const rows = [
   ['Tile moved to position {position}.', 'टाइल को स्थान {position} पर ले जाया गया।'],
   ['Order recorded. Run {current} of {total}.', 'क्रम दर्ज किया गया। सत्र {current} / {total}।'],
   ['{name} listening runner', '{name} श्रवण संचालक'],
-  ['Converged to the configured reversal target', 'निर्धारित पलटाव लक्ष्य तक अभिसरण हुआ'],
-  ['Bounded at the technical frequency ceiling', 'तकनीकी आवृत्ति की अधिकतम सीमा पर सीमित'],
-  ['Maximum trials reached before convergence', 'अभिसरण से पहले अधिकतम प्रयास पूरे हुए'],
   ['Incomplete', 'अधूरा'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

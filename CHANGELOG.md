@@ -62,6 +62,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
+- Tetracromia's tile and dot tasks and Udito's range and pitch tasks use a
+  Bayesian threshold track with a fixed number of trials. Every finished run now
+  reports an estimate with a 90% model interval, or a limit when the run reached
+  the end of what the device can present. Previously most careful listeners got
+  "Not settled" for pitch, and every accurate Tetracromia run ended at the same
+  number. New runs use `screen-colour-lab-v3` and `udito-v3` and stay separate
+  from earlier ones in the journal.
+- Tetracromia's result opens with a plain sentence, shows neighbouring colours at
+  the estimated distance, and answers whether it can indicate tetrachromacy.
+- Shared summaries for Tetracromia and Daltonia are translated. An inconclusive
+  Daltonia run shares that verdict instead of its levels.
+
 - The English homepage and Learn hub share links to all four learning resources,
   preserving the existing guides and timing/classroom entry points. The hub
   labels its actual update separately from article research-review dates.

@@ -152,30 +152,11 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · 约3–4分钟"],
   ["All three instruments · about 5–7 minutes", "全部三个测量项目 · 约5–7分钟"],
   ["Two focused listening measures.", "两项精简听觉测量。"],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "请将各项任务分开理解。这项固定29区块实验太短，无法确定稳定阈值、稳定色相特征或总体能力评分。"
-  ],
-  ["blocks", "区块"],
   ["{correct} of {presentations} correct", "{presentations}次中{correct}次正确"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "自适应水平在OKLCH色相约{level}°（ΔEOK {delta}）处结束。"
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "呈现范围 {minimum}°–{maximum}° · 方向变化 {reversals} 次"
-  ],
   ["{percent}% of pairs ordered", "{percent}%的配对顺序正确"],
   ["Mean pair ordering across {runs} fixed-anchor arcs.", "在{runs}个固定锚点弧段上的平均配对顺序。"],
   ["Run values: {values}%", "各次运行值：{values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "最终自适应水平仅概括这次短时运行结束的位置；它们不是稳定阈值或不确定度估计。排序是另一项独立任务。这些观察都不是人群评分、诊断、临床筛查或四色视觉的证据。每次重复都会独立保存；Sense6不会合并多次运行，也不会保留最佳值。"
-  ],
   ["Repeat independently", "独立重复"],
-  ["29 completed blocks", "已完成29个区块"],
-  ["Completed", "已完成"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "屏幕色彩实验室 / 29个区块 / 约4分钟"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -187,10 +168,6 @@
   ["Dot fields", "点阵"],
   ["3 runs", "3次测量"],
   ["The displayed difference adapts during two tasks.", "显示的差异会在两项任务中自适应变化。"],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "色块选择和点阵使用答对两次减小差异、答错一次增大差异的规则。由于分别只有14次和12次选择，最终水平只描述本次测量，并不是稳定阈值。"
-  ],
   ["Adaptive path", "自适应过程"],
   ["Correct and missed choices change the next displayed difference.", "正确和错误选择会改变下一次显示的差异。"],
   [
@@ -293,5 +270,70 @@
   ["Focused Sharpness", "仅测清晰度"],
   ["24 interactions per eye", "每只眼24次操作"],
   ["Sharpness + nominal contrast", "清晰度 + 标称对比度"],
-  ["44 interactions per eye", "每只眼44次操作"]
+  ["44 interactions per eye", "每只眼44次操作"],
+  ["You told colours apart down to about {level}° of hue.", "您能分辨色相相差约{level}°的颜色。"],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "您已达到此屏幕能显示的最小差异：色相{level}°或更小。"
+  ],
+  ["On this run, colours had to differ by at least {level}° of hue.", "在这次测试中，颜色的色相至少需要相差{level}°。"],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "下面每对颜色正好相差这么多。您能看出一种颜色在哪里结束、另一种从哪里开始吗？"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "色相一整圈为360°。屏幕、周围光线和眼睛疲劳都会改变这个数字。"
+  ],
+  ["Does this make me a tetrachromat?", "这说明我是四色视觉者吗？"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "这项测试无法判断。屏幕只混合红、绿、蓝三种光，无法显示第四种视锥细胞可能分辨出的差异。结果好说明您善于分辨屏幕上的颜色。"
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "估计差异：色相{level}°（ΔEOK {delta}）。"],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90%模型范围 {lower}°–{upper}° · 呈现范围 {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "四对相邻的颜色"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "每个估计值都来自在此屏幕上的一次简短测试，重复时会有变化。它不是人群评分、诊断，也不是四色视觉的证据。重复测试分别保存，从不合并。"
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "色块选择和点阵会根据您之前的所有回答选择下一个差异。在14次和12次选择后，给出带有90%模型范围的估计值。"
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6色彩测试：我在色块中能分辨约{tile}°的色相差异，在点阵中约{field}°，并把{percent}%的颜色对排对了顺序。仅代表此屏幕上的结果，不是诊断。"
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90%模型范围 {lower}–{upper} Hz · {trials}次中{correct}次正确"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90%模型范围 {lower}–{upper}% · {trials}次中{correct}次正确"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "您听到了这次测试能播放的最高音。您自身的上限可能更高。"
+  ],
+  ["For scale: neighbouring piano keys are about 6% apart.", "作为参照：钢琴相邻两个琴键约相差6%。"],
+  ["Upper run boundary: {boundary} ({correct}/{trials} correct)", "本次测试上限：{boundary}（{correct}/{trials}正确）"],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "{anchor} Hz附近的音高差：{step}（{correct}/{trials}正确）"
+  ],
+  ["Volume: reported unchanged during the run. The browser could not verify it.", "音量：自述测试期间未改变。浏览器无法核实。"],
+  ["Volume: changed or uncertain during the run.", "音量：测试期间改变过或不确定。"],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "在此屏幕上的Sense6彩色缺口测试：{levels}。简单检查：{correct}/{total}。数字越小，颜色差异越小。不是诊断。"
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6彩色缺口测试：本次测试无法得出结论（简单检查{correct}/{total}）。不是诊断。"
+  ]
 ]

@@ -160,10 +160,10 @@ test('production experiment doses remain explicit invariants', () => {
     },
   );
 
-  assert.deepEqual(DEFAULT_HEARING_CONFIG.range.controlAt, [8, 17]);
-  assert.equal(DEFAULT_HEARING_CONFIG.range.targetReversals, 8);
+  assert.deepEqual(DEFAULT_HEARING_CONFIG.range.controlAt, [5, 12]);
+  assert.equal(DEFAULT_HEARING_CONFIG.range.trials, 16);
   assert.deepEqual(DEFAULT_HEARING_CONFIG.pitch.anchorsHz, [500, 2000]);
-  assert.equal(DEFAULT_HEARING_CONFIG.pitch.targetReversals, 6);
+  assert.equal(DEFAULT_HEARING_CONFIG.pitch.trials, 18);
 
   assert.equal(DEFAULT_ACUITY_CONFIG.practiceTrials, 4);
   assert.deepEqual(DEFAULT_ACUITY_CONFIG.high, { trials: 18, controlAt: [6, 14] });

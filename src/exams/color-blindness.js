@@ -679,13 +679,21 @@ async function copyResults() {
   const levels = result.axes
     .map((axis) => {
       const prefix = axis.limit === 'floor' ? '≤' : axis.limit === 'ceiling' ? '≥' : '';
-      const spread = axis.limit
-        ? ''
-        : ` (track spread ${formatNumber(axis.spread, { maximumFractionDigits: 2 })})`;
-      return `${t(axis.label)} ${prefix}${formatNumber(axis.threshold, { maximumFractionDigits: 2 })}${spread}`;
+      return `${t(axis.label)} ${prefix}${formatNumber(axis.threshold, { maximumFractionDigits: 2 })}`;
     })
     .join(', ');
-  const summary = `Daltonia exploratory browser run — ending adaptive levels: ${levels}; task controls ${result.controls.correct}/${result.controls.total}. Display-relative HPE/sRGB coordinates, unvalidated, not cone thresholds, and not diagnostic.`;
+  const controls = { correct: result.controls.correct, total: result.controls.total };
+  // A run that failed its easy checks shares that verdict, never its levels.
+  const summary =
+    result.controlStatus === 'failed'
+      ? t(
+          'Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.',
+          controls,
+        )
+      : t(
+          'Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.',
+          { levels, ...controls },
+        );
   try {
     const outcome = await shareOrCopyResult({
       title: t('Experimental colour-vision check — Daltonia | Sense6'),

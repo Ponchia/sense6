@@ -361,7 +361,6 @@ const rows = [
   ['Stop safely', 'Sicher stoppen'],
   ['Short ramped tones', 'Kurze ein- und ausgeblendete Töne'],
   ['Response recorded.', 'Antwort erfasst.'],
-  ['Not settled', 'Nicht stabilisiert'],
   ['Device-relative, never dB HL.', 'Gerätebezogen, niemals dB HL.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1055,10 +1054,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'Hörtest beendet. Es wurde kein unvollständiges Ergebnis gespeichert.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'Tonhöhenschritt um {anchor} Hz: {step}; {completion}; {reversals} Umkehrungen / {trials} Versuche',
-  ],
   ['Playback interruptions: {count}', 'Wiedergabeunterbrechungen: {count}'],
   ['Playing maximum-level reference…', 'Referenz mit maximalem Pegel wird abgespielt…'],
   ['Portata control accuracy: {accuracy}', 'Genauigkeit der Portata-Kontrollen: {accuracy}'],
@@ -1100,10 +1095,6 @@ const rows = [
   [
     'Timing: {timing}; interruptions: {interruptions}',
     'Zeitmessung: {timing}; Unterbrechungen: {interruptions}',
-  ],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'Obere Laufgrenze: {boundary}; {completion}; {reversals} Umkehrungen / {trials} Versuche',
   ],
   ['indeterminate (display-range bound)', 'unbestimmt (Grenze des Bildschirmbereichs)'],
   ['lower bound at the display ceiling', 'Untergrenze an der Bildschirmobergrenze'],
@@ -1154,9 +1145,6 @@ const rows = [
     'Reihenfolge aufgezeichnet. Durchlauf {current} von {total}.',
   ],
   ['{name} listening runner', 'Hörtest für {name}'],
-  ['Converged to the configured reversal target', 'Konvergenz am festgelegten Umkehrziel'],
-  ['Bounded at the technical frequency ceiling', 'An der technischen Frequenzobergrenze begrenzt'],
-  ['Maximum trials reached before convergence', 'Maximale Versuchszahl vor der Konvergenz erreicht'],
   ['Incomplete', 'Unvollständig'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

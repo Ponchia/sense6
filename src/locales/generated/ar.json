@@ -164,33 +164,14 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · نحو 3–4 دقائق"],
   ["All three instruments · about 5–7 minutes", "الأدوات الثلاث · نحو 5–7 دقائق"],
   ["Two focused listening measures.", "قياسان مركّزان للاستماع."],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "أبقِ المهام منفصلة. هذه التجربة الثابتة المكوّنة من 29 مجموعة أقصر من أن تحدد عتبة مستقرة أو خاصية لونية مستقرة أو درجة قدرة عامة."
-  ],
-  ["blocks", "مجموعات"],
   ["{correct} of {presentations} correct", "{correct} صحيحة من أصل {presentations}"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "انتهى المستوى التكيفي قرب زاوية تدرج OKLCH مقدارها {level}° ‏(ΔEOK {delta})."
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "النطاق المعروض {minimum}°–{maximum}° · {reversals} تغييرات في الاتجاه"
-  ],
   ["{percent}% of pairs ordered", "تم ترتيب {percent}% من الأزواج"],
   [
     "Mean pair ordering across {runs} fixed-anchor arcs.",
     "متوسط ترتيب الأزواج عبر {runs} أقواس ذات نقاط ارتكاز ثابتة."
   ],
   ["Run values: {values}%", "قيم الجولات: {values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "تلخص المستويات التكيفية النهائية الموضع الذي انتهت عنده هذه الجولة القصيرة؛ فهي ليست عتبات مستقرة ولا تقديرات لعدم اليقين. الترتيب مهمة منفصلة. لا تمثل أي من هذه الملاحظات درجة سكانية أو تشخيصًا أو فحصًا سريريًا أو دليلًا على رباعية الألوان. تُحفظ كل إعادة بصورة مستقلة؛ ولا يدمج Sense6 الجولات أو يحتفظ بأفضل نتيجة."
-  ],
   ["Repeat independently", "إعادة التجربة بصورة مستقلة"],
-  ["29 completed blocks", "اكتملت 29 مجموعة"],
-  ["Completed", "مكتمل"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "مختبر ألوان الشاشة / 29 مجموعة / نحو 4 دقائق"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -202,10 +183,6 @@
   ["Dot fields", "حقول نقطية"],
   ["3 runs", "3 جولات"],
   ["The displayed difference adapts during two tasks.", "يتكيّف الفرق المعروض خلال مهمتين."],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "تستخدم اختيارات المربعات والحقول النقطية قاعدةً تخفض الفرق بعد إجابتين صحيحتين وترفعه بعد خطأ واحد. ومع 14 و12 اختيارًا فقط، يصف المستوى النهائي هذه الجولة ولا يمثل عتبة مستقرة."
-  ],
   ["Adaptive path", "مسار متكيّف"],
   [
     "Correct and missed choices change the next displayed difference.",
@@ -335,5 +312,88 @@
   ["Focused Sharpness", "الحدة فقط"],
   ["24 interactions per eye", "24 تفاعلًا لكل عين"],
   ["Sharpness + nominal contrast", "الحدة + تباين اسمي"],
-  ["44 interactions per eye", "44 تفاعلًا لكل عين"]
+  ["44 interactions per eye", "44 تفاعلًا لكل عين"],
+  [
+    "You told colours apart down to about {level}° of hue.",
+    "ميّزت ألوانًا يفصل بينها نحو {level}° من تدرّج اللون."
+  ],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "وصلت إلى أصغر فرق تستطيع هذه الشاشة عرضه: {level}° من تدرّج اللون أو أقل."
+  ],
+  [
+    "On this run, colours had to differ by at least {level}° of hue.",
+    "في هذه الجولة كان يجب أن تختلف الألوان بمقدار {level}° على الأقل من تدرّج اللون."
+  ],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "يفصل بين لونَي كل زوج أدناه هذا القدر. هل ترى أين ينتهي لون ويبدأ الآخر؟"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "دائرة تدرّجات اللون الكاملة 360°. تغيّر الشاشةُ والإضاءةُ المحيطة وإجهادُ العين هذا الرقم."
+  ],
+  ["Does this make me a tetrachromat?", "هل يعني هذا أن لديّ رؤية رباعية الألوان؟"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "لا يستطيع هذا الاختبار أن يخبرك. تمزج الشاشة الضوء الأحمر والأخضر والأزرق فقط، فلا يمكنها عرض الفروق التي قد يكشفها نوع رابع من المخاريط. النتيجة الجيدة تعني أنك تميّز ألوان الشاشة جيدًا."
+  ],
+  [
+    "Estimated step: {level}° of hue (ΔEOK {delta}).",
+    "الفرق المقدَّر: {level}° من تدرّج اللون (ΔEOK {delta})."
+  ],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "نطاق النموذج 90% ‏{lower}°–{upper}° · المعروض {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "أربعة أزواج من الألوان المتجاورة"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "يأتي كل تقدير من جولة قصيرة على هذه الشاشة، لذا توقّع أن يتغيّر عند التكرار. ليس درجة سكانية ولا تشخيصًا ولا دليلًا على الرؤية رباعية الألوان. تُحفظ الجولات المكررة منفصلة ولا تُدمج أبدًا."
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "تختار اختيارات المربعات وحقول نقطية كل فرق تالٍ من جميع إجاباتك السابقة. وبعد 14 و12 اختيارًا تعطيان تقديرًا مع نطاق نموذج 90%."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "اختبار ألوان Sense6: ميّزت ألوان الشاشة حتى فرق نحو {tile}° من تدرّج اللون في المربعات و{field}° في حقول النقاط، ورتّبت {percent}% من أزواج الألوان. نتيجة لهذه الشاشة وليست تشخيصًا."
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "نطاق النموذج 90% ‏{lower}–{upper} Hz · {correct} صحيحة من {trials}"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "نطاق النموذج 90% ‏{lower}–{upper}% · {correct} صحيحة من {trials}"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "سمعت حتى أعلى النغمات التي أمكن لهذه الجولة تشغيلها. قد يكون حدّك الفعلي أعلى."
+  ],
+  [
+    "For scale: neighbouring piano keys are about 6% apart.",
+    "للمقارنة: الفرق بين مفتاحين متجاورين في البيانو نحو 6%."
+  ],
+  [
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)",
+    "الحد الأعلى للجولة: {boundary} ({correct}/{trials} صحيحة)"
+  ],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "فرق طبقة الصوت قرب {anchor} Hz: {step} ({correct}/{trials} صحيحة)"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "مستوى الصوت: ذُكر أنه لم يتغيّر أثناء الجولة. لم يتمكن المتصفح من التحقق."
+  ],
+  ["Volume: changed or uncertain during the run.", "مستوى الصوت: تغيّر أو غير مؤكد أثناء الجولة."],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "اختبار Sense6 لفتحة اللون على هذه الشاشة: {levels}. الفحوص السهلة: {correct}/{total}. الأرقام الأقل تعني فروقًا لونية أصغر. ليس تشخيصًا."
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "اختبار Sense6 لفتحة اللون: كانت هذه الجولة غير حاسمة ({correct}/{total} من الفحوص السهلة). ليس تشخيصًا."
+  ]
 ]

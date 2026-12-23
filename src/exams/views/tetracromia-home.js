@@ -92,8 +92,8 @@ export function tetracromiaHomeMarkup(phases, _translate, message, colorCss, loc
           <p class="ui-eyebrow">Method, not magic</p>
           <h2>The displayed difference adapts during two tasks.</h2>
           <p>
-            Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only
-            14 and 12 choices, the ending level describes this run; it is not a stable threshold.
+            Tile choices and Dot fields pick each next difference from all your earlier answers. After
+            14 and 12 choices they give an estimate with a 90% model range.
           </p>
         </div>
         <ol class="method-steps">

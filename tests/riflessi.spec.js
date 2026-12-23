@@ -689,7 +689,9 @@ test('the first Space press counts without moving focus by hand @pr-smoke', asyn
   test.skip(testInfo.project.name === 'mobile', 'Keyboard journey');
   await installQuickRiflessi(page);
   await page.goto('/en/riflessi/?scope=signal');
-  await prepareRiflessi(page, 'keyboard', 'signal');
+  await page.getByRole('button', { name: /^Keyboard/i }).click();
+  await page.getByLabel(/I understand this measures this browser/i).check();
+  await page.getByRole('button', { name: /Begin selected scope/i }).click();
   await expect(page.locator('.rx-brief__copy .ui-eyebrow')).toContainText('01 of 01');
   await page.getByRole('button', { name: /Start practice/i }).press('Enter');
   const chamber = page.locator('[data-rx-chamber]');

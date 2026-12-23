@@ -355,7 +355,6 @@ const rows = [
   ['Stop safely', 'Stop safely'],
   ['Short ramped tones', 'Short ramped tones'],
   ['Response recorded.', 'Response recorded.'],
-  ['Not settled', 'Not settled'],
   ['Device-relative, never dB HL.', 'Device-relative, never dB HL.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1028,10 +1027,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'Listening stopped. No unfinished result was saved.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-  ],
   ['Playback interruptions: {count}', 'Playback interruptions: {count}'],
   ['Playing maximum-level reference…', 'Playing maximum-level reference…'],
   ['Portata control accuracy: {accuracy}', 'Portata control accuracy: {accuracy}'],
@@ -1068,10 +1063,6 @@ const rows = [
     'This viewport is too narrow for a reliable sweep. Use landscape, a larger display, or a ruler-measured distance.',
   ],
   ['Timing: {timing}; interruptions: {interruptions}', 'Timing: {timing}; interruptions: {interruptions}'],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-  ],
   ['indeterminate (display-range bound)', 'indeterminate (display-range bound)'],
   ['lower bound at the display ceiling', 'lower bound at the display ceiling'],
   ['upper bound at the display floor', 'upper bound at the display floor'],
@@ -1112,9 +1103,6 @@ const rows = [
   ['Tile moved to position {position}.', 'Tile moved to position {position}.'],
   ['Order recorded. Run {current} of {total}.', 'Order recorded. Run {current} of {total}.'],
   ['{name} listening runner', '{name} listening runner'],
-  ['Converged to the configured reversal target', 'Converged to the configured reversal target'],
-  ['Bounded at the technical frequency ceiling', 'Bounded at the technical frequency ceiling'],
-  ['Maximum trials reached before convergence', 'Maximum trials reached before convergence'],
   ['Incomplete', 'Incomplete'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

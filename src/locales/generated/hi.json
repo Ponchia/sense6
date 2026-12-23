@@ -170,30 +170,11 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · लगभग 3–4 मिनट"],
   ["All three instruments · about 5–7 minutes", "तीनों उपकरण · लगभग 5–7 मिनट"],
   ["Two focused listening measures.", "दो केंद्रित श्रवण माप।"],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "कार्यों को अलग-अलग रखें। यह तय 29-ब्लॉक प्रयोग स्थिर सीमा, स्थिर रंग विशेषता या समग्र क्षमता स्कोर निर्धारित करने के लिए बहुत छोटा है।"
-  ],
-  ["blocks", "ब्लॉक"],
   ["{correct} of {presentations} correct", "{presentations} में से {correct} सही"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "अनुकूली स्तर OKLCH रंगत के लगभग {level}° (ΔEOK {delta}) पर समाप्त हुआ।"
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "प्रस्तुत सीमा {minimum}°–{maximum}° · दिशा में {reversals} बदलाव"
-  ],
   ["{percent}% of pairs ordered", "{percent}% जोड़ियाँ क्रम में"],
   ["Mean pair ordering across {runs} fixed-anchor arcs.", "{runs} स्थिर-एंकर चापों में औसत जोड़ी क्रम।"],
   ["Run values: {values}%", "रन मान: {values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "अंतिम अनुकूली स्तर केवल यह बताते हैं कि यह छोटा रन कहाँ समाप्त हुआ; ये स्थिर सीमाएँ या अनिश्चितता के अनुमान नहीं हैं। क्रम लगाना एक अलग कार्य है। इनमें से कोई भी अवलोकन जनसंख्या स्कोर, निदान, चिकित्सीय स्क्रीनिंग या चतुर्वर्णिता का प्रमाण नहीं है। हर दोहराव अलग सहेजा जाता है—Sense6 रन को मिलाता नहीं और सर्वोत्तम परिणाम नहीं रखता।"
-  ],
   ["Repeat independently", "स्वतंत्र रूप से दोहराएँ"],
-  ["29 completed blocks", "29 ब्लॉक पूरे"],
-  ["Completed", "पूर्ण"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "स्क्रीन रंग प्रयोगशाला / 29 ब्लॉक / लगभग 4 मिनट"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -207,10 +188,6 @@
   [
     "The displayed difference adapts during two tasks.",
     "दिखाया गया अंतर दो कार्यों के दौरान अनुकूली रूप से बदलता है।"
-  ],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "रंग-टाइल चयन और बिंदु-क्षेत्र में दो सही उत्तरों पर अंतर घटता है और एक गलती पर बढ़ता है। केवल 14 और 12 चयनों के कारण अंतिम स्तर इस रन का वर्णन करता है; यह स्थिर सीमा नहीं है।"
   ],
   ["Adaptive path", "अनुकूली क्रम"],
   [
@@ -338,5 +315,85 @@
   ["Focused Sharpness", "केवल स्पष्टता"],
   ["24 interactions per eye", "हर आँख के लिए 24 क्रियाएँ"],
   ["Sharpness + nominal contrast", "स्पष्टता + नाममात्र कंट्रास्ट"],
-  ["44 interactions per eye", "हर आँख के लिए 44 क्रियाएँ"]
+  ["44 interactions per eye", "हर आँख के लिए 44 क्रियाएँ"],
+  [
+    "You told colours apart down to about {level}° of hue.",
+    "आपने लगभग {level}° ह्यू अंतर वाले रंग अलग पहचाने।"
+  ],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "आप इस स्क्रीन पर दिख सकने वाले सबसे छोटे अंतर तक पहुँचे: {level}° ह्यू या उससे कम।"
+  ],
+  [
+    "On this run, colours had to differ by at least {level}° of hue.",
+    "इस बार रंगों में कम से कम {level}° ह्यू का अंतर होना ज़रूरी था।"
+  ],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "नीचे हर जोड़ी के रंगों में इतना ही अंतर है। क्या आपको दिखता है कि एक रंग कहाँ खत्म और दूसरा कहाँ शुरू होता है?"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "ह्यू का पूरा चक्र 360° का होता है। स्क्रीन, आसपास की रोशनी और थकी आँखें इस संख्या को बदल देती हैं।"
+  ],
+  ["Does this make me a tetrachromat?", "क्या इसका मतलब है कि मैं टेट्राक्रोमैट हूँ?"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "यह टेस्ट यह नहीं बता सकता। स्क्रीन केवल लाल, हरी और नीली रोशनी मिलाती है, इसलिए वह ऐसे अंतर नहीं दिखा सकती जिन्हें चौथे प्रकार का कोन पकड़ सकता है। अच्छे परिणाम का मतलब है कि आप स्क्रीन के रंग अच्छी तरह अलग पहचानते हैं।"
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "अनुमानित अंतर: {level}° ह्यू (ΔEOK {delta})।"],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90% मॉडल सीमा {lower}°–{upper}° · दिखाया गया {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "पास-पास के रंगों की चार जोड़ियाँ"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "हर अनुमान इस स्क्रीन पर एक छोटे टेस्ट से आता है, इसलिए दोहराने पर यह बदलेगा। यह जनसंख्या स्कोर, निदान या टेट्राक्रोमेसी का प्रमाण नहीं है। दोहराए गए टेस्ट अलग-अलग सहेजे जाते हैं और कभी मिलाए नहीं जाते।"
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "टाइल चयन और बिंदु-क्षेत्र हर अगला अंतर आपके सभी पिछले उत्तरों से चुनते हैं। 14 और 12 चुनावों के बाद वे 90% मॉडल सीमा के साथ अनुमान देते हैं।"
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6 रंग टेस्ट: मैंने स्क्रीन के रंग टाइलों में लगभग {tile}° और बिंदु क्षेत्रों में {field}° ह्यू अंतर तक पहचाने, और रंगों की {percent}% जोड़ियाँ क्रम में रखीं। यह इस स्क्रीन का परिणाम है, निदान नहीं।"
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90% मॉडल सीमा {lower}–{upper} Hz · {trials} में से {correct} सही"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90% मॉडल सीमा {lower}–{upper}% · {trials} में से {correct} सही"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "आपने इस टेस्ट के सबसे ऊँचे स्वर भी सुने। आपकी अपनी सीमा इससे ऊँची हो सकती है।"
+  ],
+  [
+    "For scale: neighbouring piano keys are about 6% apart.",
+    "तुलना के लिए: पियानो की पास-पास की कुंजियों में लगभग 6% का अंतर होता है।"
+  ],
+  [
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)",
+    "इस टेस्ट की ऊपरी सीमा: {boundary} ({correct}/{trials} सही)"
+  ],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "{anchor} Hz के पास पिच अंतर: {step} ({correct}/{trials} सही)"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "वॉल्यूम: टेस्ट के दौरान न बदलने की बात कही गई। ब्राउज़र इसकी जाँच नहीं कर सका।"
+  ],
+  ["Volume: changed or uncertain during the run.", "वॉल्यूम: टेस्ट के दौरान बदला या पक्का नहीं।"],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "इस स्क्रीन पर Sense6 रंग-अंतराल टेस्ट: {levels}। आसान जाँच: {correct}/{total}। छोटी संख्या का मतलब छोटा रंग अंतर है। यह निदान नहीं है।"
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6 रंग-अंतराल टेस्ट: यह टेस्ट बेनतीजा रहा ({correct}/{total} आसान जाँच)। यह निदान नहीं है।"
+  ]
 ]

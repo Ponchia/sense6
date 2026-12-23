@@ -182,33 +182,14 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · cerca de 3–4 minutos"],
   ["All three instruments · about 5–7 minutes", "Os três instrumentos · cerca de 5–7 minutos"],
   ["Two focused listening measures.", "Duas medições de escuta focadas."],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "Mantenha as tarefas separadas. Esta experiência fixa de 29 blocos é demasiado curta para estabelecer um limiar estável, uma característica cromática estável ou uma pontuação geral de capacidade."
-  ],
-  ["blocks", "blocos"],
   ["{correct} of {presentations} correct", "{correct} de {presentations} corretas"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "O nível adaptativo terminou perto de {level}° de matiz OKLCH (ΔEOK {delta})."
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "Intervalo apresentado {minimum}°–{maximum}° · {reversals} mudanças de direção"
-  ],
   ["{percent}% of pairs ordered", "{percent}% dos pares ordenados"],
   [
     "Mean pair ordering across {runs} fixed-anchor arcs.",
     "Ordenação média dos pares em {runs} arcos com âncoras fixas."
   ],
   ["Run values: {values}%", "Valores das execuções: {values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "Os níveis adaptativos finais resumem onde esta breve execução terminou; não são limiares estáveis nem estimativas de incerteza. A ordenação é uma tarefa separada. Nenhuma destas observações é uma pontuação populacional, um diagnóstico, um rastreio clínico ou prova de tetracromacia. Cada repetição é guardada de forma independente: o Sense6 nunca combina execuções nem conserva a melhor."
-  ],
   ["Repeat independently", "Repetir de forma independente"],
-  ["29 completed blocks", "29 blocos concluídos"],
-  ["Completed", "Concluídos"],
   [
     "Screen Colour Lab / 29 blocks / about 4 minutes",
     "Laboratório de cor no ecrã / 29 blocos / cerca de 4 minutos"
@@ -225,10 +206,6 @@
   [
     "The displayed difference adapts during two tasks.",
     "A diferença apresentada adapta-se durante duas tarefas."
-  ],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "As escolhas de peças e os campos de pontos seguem uma regra: duas respostas certas reduzem a diferença e um erro aumenta-a. Com apenas 14 e 12 escolhas, o nível final descreve esta sessão; não é um limiar estável."
   ],
   ["Adaptive path", "Percurso adaptativo"],
   [
@@ -362,5 +339,85 @@
   ["Focused Sharpness", "Apenas nitidez"],
   ["24 interactions per eye", "24 interações por olho"],
   ["Sharpness + nominal contrast", "Nitidez + contraste nominal"],
-  ["44 interactions per eye", "44 interações por olho"]
+  ["44 interactions per eye", "44 interações por olho"],
+  [
+    "You told colours apart down to about {level}° of hue.",
+    "Distinguiu cores separadas por cerca de {level}° de matiz."
+  ],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "Chegou à menor diferença que este ecrã consegue mostrar: {level}° de matiz ou menos."
+  ],
+  [
+    "On this run, colours had to differ by at least {level}° of hue.",
+    "Nesta sessão, as cores tinham de diferir pelo menos {level}° de matiz."
+  ],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "As cores de cada par abaixo têm essa distância. Consegue ver onde acaba uma e começa a outra?"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "O círculo completo de matizes tem 360°. O ecrã, a luz à sua volta e os olhos cansados alteram este número."
+  ],
+  ["Does this make me a tetrachromat?", "Isto significa que tenho visão tetracromática?"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "Este teste não o pode dizer. Um ecrã mistura apenas luz vermelha, verde e azul, por isso não consegue mostrar as diferenças que um quarto tipo de cone poderia revelar. Um bom resultado significa que distingue bem as cores no ecrã."
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "Diferença estimada: {level}° de matiz (ΔEOK {delta})."],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "Intervalo do modelo a 90% {lower}°–{upper}° · mostrados {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "Quatro pares de cores vizinhas"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "Cada estimativa vem de uma sessão curta neste ecrã, por isso é normal que mude ao repetir. Não é uma pontuação populacional, um diagnóstico nem prova de tetracromacia. As repetições são guardadas em separado e nunca combinadas."
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "Escolhas de mosaicos e Campos de pontos escolhem cada nova diferença a partir de todas as respostas anteriores. Após 14 e 12 escolhas, dão uma estimativa com um intervalo do modelo a 90%."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Teste de cor Sense6: distingui cores no ecrã separadas por cerca de {tile}° de matiz nos mosaicos e {field}° nos campos de pontos, e ordenei {percent}% dos pares. Vale para este ecrã, não é um diagnóstico."
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "Intervalo do modelo a 90% {lower}–{upper} Hz · {correct} de {trials} corretas"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "Intervalo do modelo a 90% {lower}–{upper}% · {correct} de {trials} corretas"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "Ouviu até os tons mais agudos desta sessão. O seu próprio limite pode ser mais alto."
+  ],
+  [
+    "For scale: neighbouring piano keys are about 6% apart.",
+    "Para comparar: duas teclas vizinhas do piano distam cerca de 6%."
+  ],
+  [
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)",
+    "Limite superior da sessão: {boundary} ({correct}/{trials} corretas)"
+  ],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "Diferença de altura perto de {anchor} Hz: {step} ({correct}/{trials} corretas)"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "Volume: declarado inalterado durante a sessão. O navegador não o pôde verificar."
+  ],
+  ["Volume: changed or uncertain during the run.", "Volume: alterado ou incerto durante a sessão."],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "Teste Sense6 da abertura colorida neste ecrã: {levels}. Controlos fáceis: {correct}/{total}. Números mais baixos indicam diferenças de cor menores. Não é um diagnóstico."
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Teste Sense6 da abertura colorida: esta sessão foi inconclusiva ({correct}/{total} controlos fáceis). Não é um diagnóstico."
+  ]
 ]

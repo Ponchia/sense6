@@ -1,21 +1,27 @@
+import {
+  createThresholdTrack,
+  nextThresholdLevel,
+  recordThresholdResponse,
+  summarizeThreshold,
+} from './threshold-track.js';
+
 /** @typedef {() => number} RandomSource */
 /** @typedef {{ toneMs: number, gapMs: number, rampMs: number, referenceMs: number, masterGain: number }} HearingAudioConfig */
 /** @typedef {{ practiceTrials: number, scoredTrials: number, passCorrect: number }} HeadphoneConfig */
-/** @typedef {{ startHz: number, minHz: number, maxHz: number, targetReversals: number, minTrials: number, maxTrials: number, controlAt: readonly number[], initialStepOctaves: number, fineStepOctaves: number }} RangeConfig */
-/** @typedef {{ anchorsHz: readonly number[], startPercent: number, minPercent: number, maxPercent: number, targetReversals: number, minTrials: number, maxTrials: number, initialFactor: number, fineFactor: number, pitchRoveMaxDb: number }} PitchConfig */
+/** @typedef {{ priorMedian: number, priorSigmaLog10: number, slope: number, guessRate: number, lapseRate: number }} ThresholdModel */
+/** @typedef {ThresholdModel & { startHz: number, minHz: number, maxHz: number, trials: number, controlAt: readonly number[] }} RangeConfig */
+/** @typedef {ThresholdModel & { anchorsHz: readonly number[], startPercent: number, minPercent: number, maxPercent: number, trials: number, pitchRoveMaxDb: number }} PitchConfig */
 /** @typedef {{ feedbackMs: number, audio: HearingAudioConfig, headphones: HeadphoneConfig, range: RangeConfig, pitch: PitchConfig }} HearingConfig */
 /** @typedef {Partial<Omit<HearingConfig, 'audio' | 'headphones' | 'range' | 'pitch'>> & { audio?: Partial<HearingAudioConfig>, headphones?: Partial<HeadphoneConfig>, range?: Partial<RangeConfig>, pitch?: Partial<PitchConfig> }} HearingConfigOverride */
-/** @typedef {'up' | 'down'} StaircaseDirection */
-/** @typedef {'converged' | 'max-trials' | 'technical-ceiling'} CompletionReason */
+/** @typedef {'complete' | 'technical-ceiling' | 'below-range' | 'incomplete'} CompletionReason */
 /** @typedef {{ kind: 'headphones', quietInterval: number, antiPhaseInterval: number | null, practice: boolean }} HeadphoneTrial */
 /** @typedef {HeadphoneTrial & { selectedInterval: number, correct: boolean }} HeadphoneRecord */
 /** @typedef {{ kind: 'range', control: boolean, frequencyHz: number, toneInterval: number }} RangeTrial */
 /** @typedef {RangeTrial & { selectedInterval: number, correct: boolean }} RangeControlRecord */
-/** @typedef {RangeControlRecord & { direction: StaircaseDirection | null, nextFrequencyHz: number }} RangeRecord */
-/** @typedef {{ config: RangeConfig, frequencyHz: number, correctStreak: number, lastDirection: StaircaseDirection | null, reversals: number[], records: RangeRecord[], controls: RangeControlRecord[], complete: boolean, completionReason: CompletionReason | null }} RangeTrack */
+/** @typedef {{ config: RangeConfig, estimate: import('./threshold-track.js').ThresholdTrack, records: RangeControlRecord[], controls: RangeControlRecord[], complete: boolean }} RangeTrack */
 /** @typedef {{ kind: 'pitch', anchorHz: number, deltaPercent: number, higherInterval: number, roveDb: [number, number] }} PitchTrial */
-/** @typedef {PitchTrial & { selectedInterval: number, correct: boolean, direction: StaircaseDirection | null, nextDeltaPercent: number }} PitchRecord */
-/** @typedef {{ anchorHz: number, config: PitchConfig, deltaPercent: number, correctStreak: number, lastDirection: StaircaseDirection | null, reversals: number[], records: PitchRecord[], complete: boolean, completionReason: CompletionReason | null }} PitchTrack */
+/** @typedef {PitchTrial & { selectedInterval: number, correct: boolean }} PitchRecord */
+/** @typedef {{ anchorHz: number, config: PitchConfig, estimate: import('./threshold-track.js').ThresholdTrack, records: PitchRecord[], complete: boolean }} PitchTrack */
 /** @typedef {{ correct: boolean }} CorrectnessRecord */
 
 export const HEARING_DIGITAL_LEVELS = Object.freeze({
@@ -44,23 +50,27 @@ export const DEFAULT_HEARING_CONFIG = Object.freeze({
     startHz: 6000,
     minHz: 2500,
     maxHz: 18000,
-    targetReversals: 8,
-    minTrials: 12,
-    maxTrials: 28,
-    controlAt: Object.freeze([8, 17]),
-    initialStepOctaves: 0.28,
-    fineStepOctaves: 0.12,
+    trials: 16,
+    controlAt: Object.freeze([5, 12]),
+    // One in three choices is right by chance. Audibility falls away steeply
+    // near its upper limit, so the curve is steep in log frequency.
+    priorMedian: 13000,
+    priorSigmaLog10: 0.3,
+    slope: 60,
+    guessRate: 1 / 3,
+    lapseRate: 0.02,
   }),
   pitch: Object.freeze({
     anchorsHz: Object.freeze([500, 2000]),
-    startPercent: 8,
-    minPercent: 0.2,
-    maxPercent: 20,
-    targetReversals: 6,
-    minTrials: 10,
-    maxTrials: 18,
-    initialFactor: 1.55,
-    fineFactor: 1.22,
+    startPercent: 12,
+    minPercent: 0.1,
+    maxPercent: 30,
+    trials: 18,
+    priorMedian: 1.5,
+    priorSigmaLog10: 0.6,
+    slope: 6,
+    guessRate: 0.5,
+    lapseRate: 0.02,
     pitchRoveMaxDb: HEARING_DIGITAL_LEVELS.pitchRoveMaxDb,
   }),
 });
@@ -101,15 +111,23 @@ export function createRangeTrack(maxHz, options = {}) {
   const ceilingHz = clamp(maxHz, config.minHz, config.maxHz);
   return {
     config: { ...config, maxHz: ceilingHz },
-    frequencyHz: clamp(config.startHz, config.minHz, ceilingHz),
-    correctStreak: 0,
-    lastDirection: null,
-    reversals: [],
+    estimate: createThresholdTrack({
+      ...thresholdModel(config),
+      minimum: config.minHz,
+      maximum: ceilingHz,
+      start: config.startHz,
+      trials: config.trials,
+      easier: 'lower',
+    }),
     records: [],
     controls: [],
     complete: false,
-    completionReason: null,
   };
+}
+
+/** @param {ThresholdModel} config @returns {ThresholdModel} */
+function thresholdModel({ priorMedian, priorSigmaLog10, slope, guessRate, lapseRate }) {
+  return { priorMedian, priorSigmaLog10, slope, guessRate, lapseRate };
 }
 
 /** @param {RangeTrack} track @param {RandomSource} random @returns {RangeTrial} */
@@ -119,7 +137,7 @@ export function nextRangeTrial(track, random = Math.random) {
   return {
     kind: 'range',
     control,
-    frequencyHz: control ? 1000 : track.frequencyHz,
+    frequencyHz: control ? 1000 : nextThresholdLevel(track.estimate),
     toneInterval: randomIndex(3, random),
   };
 }
@@ -129,99 +147,53 @@ export function recordRangeResponse(track, trial, selectedInterval) {
   const correct = selectedInterval === trial.toneInterval;
   if (trial.control) {
     track.controls.push({ ...trial, selectedInterval, correct });
-    updateRangeCompletion(track);
-    return track;
-  }
-
-  /** @type {StaircaseDirection | null} */
-  let direction = null;
-  if (correct) {
-    track.correctStreak += 1;
-    if (track.correctStreak >= 2) {
-      direction = 'up';
-      track.correctStreak = 0;
-    }
   } else {
-    direction = 'down';
-    track.correctStreak = 0;
+    track.estimate = recordThresholdResponse(track.estimate, trial.frequencyHz, correct);
+    track.records.push({ ...trial, selectedInterval, correct });
   }
-
-  if (direction) {
-    if (track.lastDirection && direction !== track.lastDirection) {
-      track.reversals.push(track.frequencyHz);
-    }
-    track.lastDirection = direction;
-    const step = track.reversals.length >= 2 ? track.config.fineStepOctaves : track.config.initialStepOctaves;
-    const factor = 2 ** (direction === 'up' ? step : -step);
-    track.frequencyHz = clamp(track.frequencyHz * factor, track.config.minHz, track.config.maxHz);
-  }
-
-  track.records.push({
-    ...trial,
-    selectedInterval,
-    correct,
-    direction,
-    nextFrequencyHz: track.frequencyHz,
-  });
-  updateRangeCompletion(track);
+  track.complete = track.estimate.complete && track.controls.length === track.config.controlAt.length;
   return track;
 }
 
-/** @param {RangeTrack} track */
-function updateRangeCompletion(track) {
-  const converged =
-    track.records.length >= track.config.minTrials &&
-    track.reversals.length >= track.config.targetReversals &&
-    track.controls.length === track.config.controlAt.length;
-  if (converged) {
-    track.complete = true;
-    track.completionReason = hasTechnicalCeilingEvidence(track) ? 'technical-ceiling' : 'converged';
-  } else if (track.records.length >= track.config.maxTrials) {
-    track.complete = true;
-    track.completionReason = hasTechnicalCeilingEvidence(track) ? 'technical-ceiling' : 'max-trials';
-  }
-}
-
-/** @param {RangeTrack} track */
+/**
+ * The highest frequency this run placed for the listener. An interval that
+ * reaches either end of the tested span is published as a limit, never as a
+ * point: the span is set by the device, not by the listener.
+ * @param {RangeTrack} track
+ */
 export function summarizeRange(track) {
-  const reversalWindow = track.reversals.slice(-6);
-  const reversalMedian = median(reversalWindow);
-  const atCeiling = hasTechnicalCeilingEvidence(track);
-  const completionReason = track.completionReason ?? 'incomplete';
-  // A completion reason is never evidence on its own, but there are two
-  // independent classes of evidence that a run bounded this listener:
-  //   * a reversal window — the staircase turned around, so the median of that
-  //     window is a two-sided estimate of the boundary;
-  //   * `atCeiling` — the last two scored trials were correct at the device's
-  //     rendering ceiling, so the boundary is at or above it.
-  // Requiring a reversal in both cases demands physically unobtainable
-  // evidence: a staircase pinned at `maxHz` has no higher frequency left to
-  // fail at, so it can never bank a reversal. Under that rule a flawless
-  // listener reported strictly less than one who missed a trial. A
-  // ceiling-bounded run is a usable result, published as a LOWER bound
-  // ("≥ 18000 Hz") rather than erased — its non-convergence stays explicit in
-  // `reversals: 0` and the `technical-ceiling` completion reason.
-  const settled =
-    (reversalWindow.length > 0 || atCeiling) &&
-    (completionReason === 'technical-ceiling' || completionReason === 'converged');
-  const thresholdHz =
-    settled && (atCeiling || reversalMedian !== null)
-      ? atCeiling
-        ? track.config.maxHz
-        : roundTo(/** @type {number} */ (reversalMedian), 100)
-      : null;
+  const estimate = summarizeThreshold(track.estimate);
+  const atCeiling = track.complete && estimate.atMaximum;
+  const atFloor = track.complete && estimate.atMinimum && !atCeiling;
+  const value = atCeiling ? estimate.lower : atFloor ? estimate.upper : estimate.threshold;
+  /** @type {CompletionReason} */
+  const completionReason = !track.complete
+    ? 'incomplete'
+    : atCeiling
+      ? 'technical-ceiling'
+      : atFloor
+        ? 'below-range'
+        : 'complete';
   return {
-    thresholdHz,
-    reversalRangeHz: reversalWindow.length >= 2 ? roundTo(range(reversalWindow), 100) : null,
+    thresholdHz: track.complete ? roundTo(value, 100) : null,
+    lowerHz: track.complete ? roundTo(estimate.lower, 100) : null,
+    upperHz: track.complete ? roundTo(estimate.upper, 100) : null,
+    bound: boundOf(atCeiling, atFloor),
     atCeiling,
-    settled,
+    settled: track.complete,
     completionReason,
-    reversals: track.reversals.length,
     trials: track.records.length,
+    correct: track.records.filter((record) => record.correct).length,
     controlTrials: track.controls.length,
     expectedControls: track.config.controlAt.length,
     controlAccuracyPercent: percentCorrect(track.controls),
   };
+}
+
+/** @param {boolean} lower @param {boolean} upper @returns {'lower' | 'upper' | null} */
+function boundOf(lower, upper) {
+  if (lower) return 'lower';
+  return upper ? 'upper' : null;
 }
 
 /** @param {Partial<PitchConfig>} options @returns {PitchTrack[]} */
@@ -230,13 +202,16 @@ export function createPitchTracks(options = {}) {
   return config.anchorsHz.map((anchorHz) => ({
     anchorHz,
     config,
-    deltaPercent: config.startPercent,
-    correctStreak: 0,
-    lastDirection: null,
-    reversals: [],
+    estimate: createThresholdTrack({
+      ...thresholdModel(config),
+      minimum: config.minPercent,
+      maximum: config.maxPercent,
+      start: config.startPercent,
+      trials: config.trials,
+      easier: 'higher',
+    }),
     records: [],
     complete: false,
-    completionReason: null,
   }));
 }
 
@@ -251,7 +226,7 @@ export function nextPitchTrial(tracks, random = Math.random) {
   return {
     kind: 'pitch',
     anchorHz: track.anchorHz,
-    deltaPercent: track.deltaPercent,
+    deltaPercent: nextThresholdLevel(track.estimate),
     higherInterval: randomIndex(2, random),
     roveDb: [randomBetween(-roveMaxDb, roveMaxDb, random), randomBetween(-roveMaxDb, roveMaxDb, random)],
   };
@@ -262,66 +237,31 @@ export function recordPitchResponse(tracks, trial, selectedInterval) {
   const track = tracks.find((entry) => entry.anchorHz === trial.anchorHz);
   if (!track) throw new Error(`Unknown pitch anchor: ${trial.anchorHz}`);
   const correct = selectedInterval === trial.higherInterval;
-  /** @type {StaircaseDirection | null} */
-  let direction = null;
-  if (correct) {
-    track.correctStreak += 1;
-    if (track.correctStreak >= 2) {
-      direction = 'down';
-      track.correctStreak = 0;
-    }
-  } else {
-    direction = 'up';
-    track.correctStreak = 0;
-  }
-
-  if (direction) {
-    if (track.lastDirection && direction !== track.lastDirection) {
-      track.reversals.push(track.deltaPercent);
-    }
-    track.lastDirection = direction;
-    const factor = track.reversals.length >= 2 ? track.config.fineFactor : track.config.initialFactor;
-    track.deltaPercent = clamp(
-      direction === 'down' ? track.deltaPercent / factor : track.deltaPercent * factor,
-      track.config.minPercent,
-      track.config.maxPercent,
-    );
-  }
-
-  track.records.push({
-    ...trial,
-    selectedInterval,
-    correct,
-    direction,
-    nextDeltaPercent: track.deltaPercent,
-  });
-  const converged =
-    track.records.length >= track.config.minTrials && track.reversals.length >= track.config.targetReversals;
-  if (converged) {
-    track.complete = true;
-    track.completionReason = 'converged';
-  } else if (track.records.length >= track.config.maxTrials) {
-    track.complete = true;
-    track.completionReason = 'max-trials';
-  }
+  track.estimate = recordThresholdResponse(track.estimate, trial.deltaPercent, correct);
+  track.records.push({ ...trial, selectedInterval, correct });
+  track.complete = track.estimate.complete;
   return tracks;
 }
 
 /** @param {PitchTrack[]} tracks */
 export function summarizePitch(tracks) {
   return tracks.map((track) => {
-    const reversalWindow = track.reversals.slice(-4);
-    const reversalMedian = median(reversalWindow);
-    const completionReason = track.completionReason ?? 'incomplete';
-    const settled = completionReason === 'converged' && reversalWindow.length > 0;
+    const estimate = summarizeThreshold(track.estimate);
+    const atFinest = track.complete && estimate.atMinimum;
+    const atCoarsest = track.complete && estimate.atMaximum && !atFinest;
+    const value = atFinest ? estimate.upper : atCoarsest ? estimate.lower : estimate.threshold;
+    /** @type {CompletionReason} */
+    const completionReason = track.complete ? 'complete' : 'incomplete';
     return {
       anchorHz: track.anchorHz,
-      thresholdPercent: settled && reversalMedian !== null ? roundTo(reversalMedian, 0.1) : null,
-      reversalRangePercent: reversalWindow.length >= 2 ? roundTo(range(reversalWindow), 0.1) : null,
-      settled,
+      thresholdPercent: track.complete ? roundTo(value, 0.1) : null,
+      lowerPercent: track.complete ? roundTo(estimate.lower, 0.1) : null,
+      upperPercent: track.complete ? roundTo(estimate.upper, 0.1) : null,
+      bound: boundOf(atCoarsest, atFinest),
+      settled: track.complete,
       completionReason,
-      reversals: track.reversals.length,
       trials: track.records.length,
+      correct: track.records.filter((record) => record.correct).length,
       accuracyPercent: percentCorrect(track.records),
     };
   });
@@ -371,18 +311,6 @@ function requiredElement(value, label) {
   return value;
 }
 
-/** @param {RangeTrack} track */
-function hasTechnicalCeilingEvidence(track) {
-  const recent = track.records.slice(-2);
-  return (
-    recent.length === 2 &&
-    recent.every(
-      (record) =>
-        record.correct && Math.abs(record.frequencyHz - track.config.maxHz) < track.config.maxHz * 0.001,
-    )
-  );
-}
-
 /** @param {CorrectnessRecord[]} records */
 function percentCorrect(records) {
   return records.length
@@ -390,14 +318,9 @@ function percentCorrect(records) {
     : null;
 }
 
-/** @param {readonly number[]} values */
-function range(values) {
-  return Math.max(...values) - Math.min(...values);
-}
-
 /** @param {number} value @param {number} increment */
 function roundTo(value, increment) {
-  return Math.round(value / increment) * increment;
+  return Number((Math.round(value / increment) * increment).toFixed(4));
 }
 
 /** @param {number} length @param {RandomSource} random */

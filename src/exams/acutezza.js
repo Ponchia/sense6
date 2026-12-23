@@ -187,9 +187,8 @@ function renderCardCalibration() {
   // A bank card is wider than an upright phone. Held upright it fits, and its
   // short edge sets the same physical scale.
   const upright = maximum < 520 && window.innerHeight > window.innerWidth;
-  const initial = upright
-    ? Math.min(maximum, Math.max(160, Math.round(window.innerHeight * 0.27)))
-    : Math.min(340, maximum);
+  // Start small enough that the whole upright card is on screen.
+  const initial = Math.min(upright ? 160 : 340, maximum);
   const [cardWidthMm, cardHeightMm] = upright
     ? [CARD_HEIGHT_MM, CARD_WIDTH_MM]
     : [CARD_WIDTH_MM, CARD_HEIGHT_MM];

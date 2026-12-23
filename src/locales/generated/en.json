@@ -173,33 +173,14 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · about 3–4 minutes"],
   ["All three instruments · about 5–7 minutes", "All three instruments · about 5–7 minutes"],
   ["Two focused listening measures.", "Two focused listening measures."],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score."
-  ],
-  ["blocks", "blocks"],
   ["{correct} of {presentations} correct", "{correct} of {presentations} correct"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta})."
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes"
-  ],
   ["{percent}% of pairs ordered", "{percent}% of pairs ordered"],
   [
     "Mean pair ordering across {runs} fixed-anchor arcs.",
     "Mean pair ordering across {runs} fixed-anchor arcs."
   ],
   ["Run values: {values}%", "Run values: {values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best."
-  ],
   ["Repeat independently", "Repeat independently"],
-  ["29 completed blocks", "29 completed blocks"],
-  ["Completed", "Completed"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "Screen Colour Lab / 29 blocks / about 4 minutes"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -211,10 +192,6 @@
   ["Dot fields", "Dot fields"],
   ["3 runs", "3 runs"],
   ["The displayed difference adapts during two tasks.", "The displayed difference adapts during two tasks."],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold."
-  ],
   ["Adaptive path", "Adaptive path"],
   [
     "Correct and missed choices change the next displayed difference.",
@@ -341,5 +318,85 @@
   ["Focused Sharpness", "Focused Sharpness"],
   ["24 interactions per eye", "24 interactions per eye"],
   ["Sharpness + nominal contrast", "Sharpness + nominal contrast"],
-  ["44 interactions per eye", "44 interactions per eye"]
+  ["44 interactions per eye", "44 interactions per eye"],
+  [
+    "You told colours apart down to about {level}° of hue.",
+    "You told colours apart down to about {level}° of hue."
+  ],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "You reached the smallest step this screen can show: {level}° of hue or less."
+  ],
+  [
+    "On this run, colours had to differ by at least {level}° of hue.",
+    "On this run, colours had to differ by at least {level}° of hue."
+  ],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number."
+  ],
+  ["Does this make me a tetrachromat?", "Does this make me a tetrachromat?"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well."
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "Estimated step: {level}° of hue (ΔEOK {delta})."],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "Four pairs of neighbouring colours"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined."
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis."
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "You still heard the highest tones this run could place. Your own limit may be higher."
+  ],
+  [
+    "For scale: neighbouring piano keys are about 6% apart.",
+    "For scale: neighbouring piano keys are about 6% apart."
+  ],
+  [
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)",
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)"
+  ],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "Volume: reported unchanged during the run. The browser could not verify it."
+  ],
+  ["Volume: changed or uncertain during the run.", "Volume: changed or uncertain during the run."],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis."
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis."
+  ]
 ]

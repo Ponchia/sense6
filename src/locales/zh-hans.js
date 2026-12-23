@@ -343,7 +343,6 @@ const rows = [
   ['Stop safely', '安全停止'],
   ['Short ramped tones', '短促的渐入渐出音'],
   ['Response recorded.', '回答已记录。'],
-  ['Not settled', '未收敛'],
   ['Device-relative, never dB HL.', '仅为设备相对值，绝不是 dB HL。'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -944,10 +943,6 @@ const rows = [
   ['Leave this run? Your progress will be lost.', '要离开本次测量吗？进度将丢失。'],
   ['End this run? Your progress will be lost.', '要结束本次测量吗？进度将丢失。'],
   ['Listening stopped. No unfinished result was saved.', '听觉测量已停止。未完成的结果未保存。'],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    '{anchor} Hz 附近的音高差：{step}；{completion}；{reversals} 次反转 / {trials} 次试验',
-  ],
   ['Playback interruptions: {count}', '播放中断：{count} 次'],
   ['Playing maximum-level reference…', '正在播放最高电平参考音…'],
   ['Portata control accuracy: {accuracy}', 'Portata 控制正确率：{accuracy}'],
@@ -978,10 +973,6 @@ const rows = [
     '当前视口太窄，无法可靠扫描。请横屏使用、更换更大的显示器，或使用直尺实测距离。',
   ],
   ['Timing: {timing}; interruptions: {interruptions}', '计时：{timing}；中断：{interruptions}'],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    '本次可听上限：{boundary}；{completion}；{reversals} 次反转 / {trials} 次试验',
-  ],
   ['indeterminate (display-range bound)', '无法确定（受显示范围限制）'],
   ['lower bound at the display ceiling', '在显示上限处得到下界'],
   ['upper bound at the display floor', '在显示下限处得到上界'],
@@ -1019,9 +1010,6 @@ const rows = [
   ['Tile moved to position {position}.', '色块已移至位置 {position}。'],
   ['Order recorded. Run {current} of {total}.', '顺序已记录。第 {current}/{total} 次测量。'],
   ['{name} listening runner', '{name} 听觉测试'],
-  ['Converged to the configured reversal target', '已收敛至配置的反转目标'],
-  ['Bounded at the technical frequency ceiling', '受技术频率上限限制'],
-  ['Maximum trials reached before convergence', '达到最大试验次数时仍未收敛'],
   ['Incomplete', '未完成'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

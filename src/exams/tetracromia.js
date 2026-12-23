@@ -2,8 +2,8 @@ import { toast } from '@ponchia/ui/behaviors';
 import '../styles/tetracromia-landing.css';
 import '../styles/tetracromia.css';
 import '../styles/tetracromia-compact-landing.css';
-import { formatNumber, m, t } from '../i18n.js';
-import { DELTA_EOK_DISPLAY_SCALE, toRgbCss } from '../lib/color.js';
+import { m, t } from '../i18n.js';
+import { toRgbCss } from '../lib/color.js';
 import { stableViewportHeight } from '../lib/display-geometry.js';
 import { captureDisplayPassport, saveJournalRun } from '../lib/journal.js';
 import {
@@ -19,6 +19,7 @@ import { METRIC_EVENTS, METRIC_TESTS, trackMetric } from '../metrics.js';
 import { protocolPassport } from './protocols.js';
 import { relatedGuideResultLink } from './related-guide.js';
 import { tetracromiaHomeMarkup } from './views/tetracromia-home.js';
+import { formatDegrees, tetracromiaResultsMarkup } from './views/tetracromia-results.js';
 
 const MOUNT_OWNER = Symbol('tetracromia');
 const RESPONSE_GATE_MS = 180;
@@ -616,47 +617,7 @@ function renderResults() {
     state.locale,
     'Why an RGB screen cannot confirm tetrachromacy',
   );
-  state.app.innerHTML = `
-    <section class="results-view ui-container ui-container--wide" tabindex="-1">
-      <div class="results-head">
-        <div>
-          <p class="ui-eyebrow">${t('Session complete')} / ${formatDuration(result.elapsedMs)}</p>
-          <h1>Three observations from one short screen-colour run.</h1>
-          <p>Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.</p>
-        </div>
-        <div class="score-lockup" aria-label="29 completed blocks">
-          <span>Completed</span>
-          <strong>29</strong>
-          <small>blocks</small>
-        </div>
-      </div>
-
-      <div data-tetracromia-persistence></div>
-
-      <div class="result-details">
-        ${observationMetric('01', 'Tile choices', t('{correct} of {presentations} correct', { correct: result.tile.correct, presentations: result.tile.presentations }), t('The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).', { level: formatNumber(result.tile.adaptiveLevelDegrees, { maximumFractionDigits: 1 }), delta: formatNumber(result.tile.deltaEok / DELTA_EOK_DISPLAY_SCALE, { maximumFractionDigits: 4 }) }), t('Presented range {minimum}°–{maximum}° · {reversals} direction changes', { minimum: result.tile.presentedMinimum, maximum: result.tile.presentedMaximum, reversals: result.tile.reversals }))}
-        ${observationMetric('02', 'Dot-field choices', t('{correct} of {presentations} correct', { correct: result.field.correct, presentations: result.field.presentations }), t('The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).', { level: formatNumber(result.field.adaptiveLevelDegrees, { maximumFractionDigits: 1 }), delta: formatNumber(result.field.deltaEok / DELTA_EOK_DISPLAY_SCALE, { maximumFractionDigits: 4 }) }), t('Presented range {minimum}°–{maximum}° · {reversals} direction changes', { minimum: result.field.presentedMinimum, maximum: result.field.presentedMaximum, reversals: result.field.reversals }))}
-        ${observationMetric('03', 'Hue ordering', t('{percent}% of pairs ordered', { percent: result.ordering.orderedPairsPercent }), t('Mean pair ordering across {runs} fixed-anchor arcs.', { runs: result.ordering.runs }), t('Run values: {values}%', { values: result.ordering.runPercentages.join('%, ') }))}
-      </div>
-
-      <div class="result-note ui-alert ui-alert--info">
-        <div class="ui-alert__body">
-          <strong class="ui-alert__title">How to read this</strong>
-          <p>
-            The ending adaptive levels summarize where this brief run happened to finish; they are
-            not stable thresholds or uncertainty estimates. Ordering is a separate task. None of
-            these observations is a population score, diagnosis, clinical screen, or evidence for
-            tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.
-          </p>
-          ${tetracromiaGuideLink ? `<p class="result-note__learn">${tetracromiaGuideLink}</p>` : ''}
-        </div>
-      </div>
-
-      <div class="results-actions" data-tetracromia-result-actions>
-        <button class="ui-button ui-button--subtle" type="button" data-action="home">Return to method</button>
-      </div>
-    </section>
-  `;
+  state.app.innerHTML = tetracromiaResultsMarkup(result, tetracromiaGuideLink);
 
   const journalOutcome = saveJournalResult(result);
   const journalSaved = journalOutcome === 'saved';
@@ -687,20 +648,14 @@ function renderResults() {
   announce('Session complete');
 }
 
-function observationMetric(number, title, value, detail, note) {
-  return `<article class="result-metric">
-    <div class="result-metric__head">
-      <span>${number}</span>
-      <div><h2>${t(title)}</h2><p>${detail}</p></div>
-      <strong>${value}</strong>
-    </div>
-    <p class="observation-explain">${note}</p>
-  </article>`;
-}
-
-function formatDuration(milliseconds) {
-  const seconds = Math.max(1, Math.round(milliseconds / 1000));
-  return `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, '0')}s`;
+/** A bounded estimate has no two-sided range to store. */
+function hueMeasurement(id, { hueStepDegrees, lowerDegrees, upperDegrees, bound }) {
+  return {
+    id,
+    value: hueStepDegrees,
+    unit: '° hue',
+    ...(bound ? { bound } : { lower: lowerDegrees, upper: upperDegrees }),
+  };
 }
 
 /** @returns {import('../lib/journal.js').JournalSaveOutcome} */
@@ -715,13 +670,13 @@ function saveJournalResult(result) {
       tilePresentations: result.tile.presentations,
       fieldPresentations: result.field.presentations,
       orderingRuns: result.ordering.runs,
-      tileReversals: result.tile.reversals,
-      fieldReversals: result.field.reversals,
+      tileCorrect: result.tile.correct,
+      fieldCorrect: result.field.correct,
       interrupted: false,
     },
     measurements: [
-      { id: 'tile-adaptive-level', value: result.tile.adaptiveLevelDegrees, unit: '° hue' },
-      { id: 'field-adaptive-level', value: result.field.adaptiveLevelDegrees, unit: '° hue' },
+      hueMeasurement('tile-adaptive-level', result.tile),
+      hueMeasurement('field-adaptive-level', result.field),
       { id: 'ordered-pairs', value: result.ordering.orderedPairsPercent, unit: '%' },
     ],
     notes: ['short-exploratory-protocol', 'not-a-stable-threshold'],
@@ -734,7 +689,14 @@ async function copyResults() {
   if (!session) return;
   const ownsResult = () => isCurrentMount(state, mountState) && mountState.session === session;
   const result = session.results();
-  const summary = `Screen Colour Lab (Tetracromia) — tile ${result.tile.correct}/${result.tile.presentations} at an ending adaptive level near ${result.tile.adaptiveLevelDegrees}°; field ${result.field.correct}/${result.field.presentations} near ${result.field.adaptiveLevelDegrees}°; ordering ${result.ordering.orderedPairsPercent}% of pairs. Short-run, display-relative observations—not thresholds, a clinical test, or a diagnosis.`;
+  const summary = t(
+    'Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.',
+    {
+      tile: formatDegrees(result.tile.hueStepDegrees),
+      field: formatDegrees(result.field.hueStepDegrees),
+      percent: result.ordering.orderedPairsPercent,
+    },
+  );
 
   try {
     const outcome = await shareOrCopyResult({

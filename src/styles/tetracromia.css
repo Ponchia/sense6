@@ -384,35 +384,32 @@
   margin-block: 1.2rem 0;
 }
 
-.score-lockup {
-  border-inline-start: 1px solid var(--line);
+/* The estimate, made visible: neighbouring colours at exactly that distance. */
+.hue-pairs {
   display: grid;
-  grid-template-columns: auto auto;
-  min-inline-size: 12rem;
-  padding-inline-start: 1.5rem;
+  gap: 1rem;
+  inline-size: min(100%, 26rem);
+  margin: 0;
 }
 
-.score-lockup > span {
+.hue-pairs__swatches {
+  background: var(--lab-gray);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0.75rem;
+}
+
+.hue-pairs__swatches > span {
+  block-size: clamp(4rem, 9vw, 6rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hue-pairs figcaption {
   color: var(--text-dim);
-  font-family: var(--mono);
-  font-size: var(--text-2xs);
-  grid-column: 1 / -1;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-}
-
-.score-lockup strong {
-  font-family: var(--display);
-  font-size: clamp(3.25rem, 5vw, 5.25rem);
-  letter-spacing: -0.08em;
-  line-height: 0.85;
-}
-
-.score-lockup small {
-  align-self: end;
-  color: var(--text-dim);
-  font-family: var(--mono);
-  padding-block-end: 0.7rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 .results-grid {
@@ -433,6 +430,7 @@
 
 .result-details {
   background: var(--panel);
+  margin-block: 2.5rem;
 }
 
 .tetracromia-journal-status {
@@ -528,14 +526,6 @@
 
   .phase-list {
     display: none;
-  }
-
-  .score-lockup {
-    border-block-start: 1px solid var(--line);
-    border-inline-start: 0;
-    inline-size: 100%;
-    padding-block-start: 1.5rem;
-    padding-inline-start: 0;
   }
 
   .results-grid {
@@ -641,16 +631,6 @@
 
   .trial-meta span:last-child {
     display: none;
-  }
-
-  .score-lockup {
-    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-    max-inline-size: 100%;
-    min-inline-size: 0;
-  }
-
-  .score-lockup strong {
-    font-size: clamp(2.75rem, 13vw, 4.25rem);
   }
 
   .results-head h1 {

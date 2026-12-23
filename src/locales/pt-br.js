@@ -361,7 +361,6 @@ const rows = [
   ['Stop safely', 'Parar em segurança'],
   ['Short ramped tones', 'Tons breves com transição'],
   ['Response recorded.', 'Resposta registrada.'],
-  ['Not settled', 'Não estabilizado'],
   ['Device-relative, never dB HL.', 'Relativo ao dispositivo, nunca dB HL.'],
   [
     'Take off hearing protection only if you normally would. If you use hearing aids or another listening device, leave your usual setup unchanged and record it below.',
@@ -1043,10 +1042,6 @@ const rows = [
     'Listening stopped. No unfinished result was saved.',
     'A escuta foi interrompida. Nenhum resultado incompleto foi salvo.',
   ],
-  [
-    'Pitch step near {anchor} Hz: {step}; {completion}; {reversals} reversals / {trials} trials',
-    'Diferença de altura tonal perto de {anchor} Hz: {step}; {completion}; {reversals} reversões / {trials} tentativas',
-  ],
   ['Playback interruptions: {count}', 'Interrupções na reprodução: {count}'],
   ['Playing maximum-level reference…', 'Reproduzindo a referência no nível máximo…'],
   ['Portata control accuracy: {accuracy}', 'Exatidão do controle Portata: {accuracy}'],
@@ -1088,10 +1083,6 @@ const rows = [
   [
     'Timing: {timing}; interruptions: {interruptions}',
     'Cronometragem: {timing}; interrupções: {interruptions}',
-  ],
-  [
-    'Upper run boundary: {boundary}; {completion}; {reversals} reversals / {trials} trials',
-    'Limite superior da sessão: {boundary}; {completion}; {reversals} reversões / {trials} tentativas',
   ],
   ['indeterminate (display-range bound)', 'indeterminado (limite do intervalo da tela)'],
   ['lower bound at the display ceiling', 'limite inferior no máximo exibível'],
@@ -1139,9 +1130,6 @@ const rows = [
   ['Tile moved to position {position}.', 'Peça movida para a posição {position}.'],
   ['Order recorded. Run {current} of {total}.', 'Ordem registrada. Sessão {current} de {total}.'],
   ['{name} listening runner', 'Etapa de escuta de {name}'],
-  ['Converged to the configured reversal target', 'Convergência alcançada no alvo de reversões configurado'],
-  ['Bounded at the technical frequency ceiling', 'Limitado pelo teto técnico de frequência'],
-  ['Maximum trials reached before convergence', 'Número máximo de tentativas atingido antes da convergência'],
   ['Incomplete', 'Incompleto'],
   [
     'Leave this calibrated vision session? Your unfinished result will not be saved.',

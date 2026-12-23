@@ -262,13 +262,13 @@ export const RESEARCH_ENTRIES = Object.freeze([
   }),
   reading({
     group: 'methods',
-    source: ledgerSource('tetracromia', 'levitt-staircase'),
-    ledger: { examId: 'tetracromia', sourceId: 'levitt-staircase' },
+    source: ledgerSource('color-blindness', 'levitt-staircase'),
+    ledger: { examId: 'color-blindness', sourceId: 'levitt-staircase' },
     contribution:
       'Describes transformed up-down procedures, which adjust stimulus difficulty according to recent responses to target a defined performance level.',
     limit:
       'A threshold estimate also depends on the response task, rule, step sizes and stopping schedule. Citing an adaptive rule does not validate an assembled experiment.',
-    context: 'Already cited as a method source by the colour and hearing labs.',
+    context: 'Already cited as a method source by the colour-gap lab, Daltonia.',
   }),
   reading({
     group: 'methods',

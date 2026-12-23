@@ -155,30 +155,11 @@
   ["Cuffie + Portata · about 3–4 minutes", "Cuffie + Portata · 약 3~4분"],
   ["All three instruments · about 5–7 minutes", "세 가지 측정 항목 모두 · 약 5~7분"],
   ["Two focused listening measures.", "두 가지 집중 청취 측정."],
-  [
-    "Keep the tasks separate. This fixed 29-block experiment is too short to establish a stable threshold, stable hue characteristic, or overall ability score.",
-    "각 과제는 따로 해석하세요. 고정된 29블록 실험은 안정적인 역치, 안정적인 색상 특성 또는 종합 능력 점수를 정하기에는 너무 짧습니다."
-  ],
-  ["blocks", "블록"],
   ["{correct} of {presentations} correct", "{presentations}개 중 {correct}개 정답"],
-  [
-    "The adaptive level ended near {level}° of OKLCH hue (ΔEOK {delta}).",
-    "적응 수준은 OKLCH 색상각 약 {level}°(ΔEOK {delta})에서 끝났습니다."
-  ],
-  [
-    "Presented range {minimum}°–{maximum}° · {reversals} direction changes",
-    "제시 범위 {minimum}°~{maximum}° · 방향 변경 {reversals}회"
-  ],
   ["{percent}% of pairs ordered", "쌍의 {percent}%를 순서대로 배열"],
   ["Mean pair ordering across {runs} fixed-anchor arcs.", "고정 앵커 호 {runs}개에서의 평균 쌍 순서."],
   ["Run values: {values}%", "각 실행의 값: {values}%"],
-  [
-    "The ending adaptive levels summarize where this brief run happened to finish; they are not stable thresholds or uncertainty estimates. Ordering is a separate task. None of these observations is a population score, diagnosis, clinical screen, or evidence for tetrachromacy. A repeat is stored independently—Sense6 never pools runs or keeps a best.",
-    "최종 적응 수준은 이 짧은 실행이 끝난 위치를 요약할 뿐이며 안정적인 역치나 불확실성 추정값이 아닙니다. 순서 배열은 별도 과제입니다. 어떤 관찰도 집단 점수, 진단, 임상 선별검사 또는 사색형 색각의 근거가 아닙니다. 반복 실행은 독립적으로 저장되며 Sense6는 실행을 합치거나 최고값을 보관하지 않습니다."
-  ],
   ["Repeat independently", "독립적으로 다시 실행"],
-  ["29 completed blocks", "29개 블록 완료"],
-  ["Completed", "완료"],
   ["Screen Colour Lab / 29 blocks / about 4 minutes", "화면 색상 실험실 / 29블록 / 약 4분"],
   [
     "Tetracromia is a short recreational experiment: 14 tile choices, 12 dot-field choices, and 3 ordering arcs. Each observation stays separate.",
@@ -190,10 +171,6 @@
   ["Dot fields", "점 필드"],
   ["3 runs", "3회 실행"],
   ["The displayed difference adapts during two tasks.", "표시되는 차이는 두 과제 중에 적응합니다."],
-  [
-    "Tile choices and Dot fields use a two-correct-down, one-error-up rule. With only 14 and 12 choices, the ending level describes this run; it is not a stable threshold.",
-    "색상 타일 선택과 점 필드는 두 번 정답이면 차이를 줄이고 한 번 오답이면 늘리는 규칙을 사용합니다. 선택 횟수가 14회와 12회뿐이므로 최종 수준은 이번 실행을 설명할 뿐 안정적인 역치가 아닙니다."
-  ],
   ["Adaptive path", "적응 경로"],
   ["Correct and missed choices change the next displayed difference.", "정답과 오답에 따라 다음에 표시되는 차이가 바뀝니다."],
   [
@@ -308,5 +285,76 @@
   ["Focused Sharpness", "선명도만"],
   ["24 interactions per eye", "한쪽 눈당 24회 조작"],
   ["Sharpness + nominal contrast", "선명도 + 공칭 대비"],
-  ["44 interactions per eye", "한쪽 눈당 44회 조작"]
+  ["44 interactions per eye", "한쪽 눈당 44회 조작"],
+  ["You told colours apart down to about {level}° of hue.", "색상 차이가 약 {level}°인 색까지 구별했습니다."],
+  [
+    "You reached the smallest step this screen can show: {level}° of hue or less.",
+    "이 화면이 보여 줄 수 있는 가장 작은 차이에 도달했습니다: 색상 {level}° 이하."
+  ],
+  ["On this run, colours had to differ by at least {level}° of hue.", "이번 실행에서는 색상이 최소 {level}° 달라야 했습니다."],
+  [
+    "Each pair below is that far apart. Can you see where one colour ends and the next begins?",
+    "아래 각 쌍은 그만큼 차이가 납니다. 한 색이 끝나고 다음 색이 시작되는 곳이 보이나요?"
+  ],
+  [
+    "A full circle of hues is 360°. Your screen, the light around you and tired eyes all change this number.",
+    "색상은 한 바퀴가 360°입니다. 화면, 주변 조명, 눈의 피로에 따라 이 숫자가 달라집니다."
+  ],
+  ["Does this make me a tetrachromat?", "그럼 저는 사색형 색각인가요?"],
+  [
+    "This test cannot tell you. A screen mixes only red, green and blue light, so it cannot show the differences a fourth type of cone might reveal. A good result means you separate on-screen colours well.",
+    "이 테스트로는 알 수 없습니다. 화면은 빨강, 초록, 파랑 빛만 섞기 때문에 네 번째 원뿔세포가 드러낼 수 있는 차이를 보여 줄 수 없습니다. 좋은 결과는 화면의 색을 잘 구별한다는 뜻입니다."
+  ],
+  ["Estimated step: {level}° of hue (ΔEOK {delta}).", "추정된 차이: 색상 {level}°(ΔEOK {delta})."],
+  [
+    "90% model range {lower}°–{upper}° · shown {minimum}°–{maximum}°",
+    "90% 모델 범위 {lower}°–{upper}° · 제시 범위 {minimum}°–{maximum}°"
+  ],
+  ["Four pairs of neighbouring colours", "이웃한 색 네 쌍"],
+  [
+    "Each estimate comes from a short run on this screen, so expect it to move when you repeat it. It is not a population score, a diagnosis or evidence for tetrachromacy. Repeats are stored separately and never combined.",
+    "각 추정값은 이 화면에서 한 짧은 실행에서 나온 것이므로 반복하면 달라집니다. 인구 점수도, 진단도, 사색형 색각의 증거도 아닙니다. 반복 결과는 따로 저장되며 합쳐지지 않습니다."
+  ],
+  [
+    "Tile choices and Dot fields pick each next difference from all your earlier answers. After 14 and 12 choices they give an estimate with a 90% model range.",
+    "타일 선택과 점 필드는 이전의 모든 응답을 바탕으로 다음 차이를 고릅니다. 14번과 12번 선택한 뒤 90% 모델 범위와 함께 추정값을 제시합니다."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.",
+    "Sense6 색상 테스트: 화면의 색을 타일에서는 약 {tile}°, 점 영역에서는 약 {field}°의 색상 차이까지 구별했고, 색 쌍의 {percent}%를 순서대로 놓았습니다. 이 화면에서의 결과이며 진단이 아닙니다."
+  ],
+  [
+    "90% model range {lower}–{upper} Hz · {correct} of {trials} correct",
+    "90% 모델 범위 {lower}–{upper} Hz · {trials}회 중 {correct}회 정답"
+  ],
+  [
+    "90% model range {lower}–{upper}% · {correct} of {trials} correct",
+    "90% 모델 범위 {lower}–{upper}% · {trials}회 중 {correct}회 정답"
+  ],
+  [
+    "You still heard the highest tones this run could place. Your own limit may be higher.",
+    "이번 실행에서 낼 수 있는 가장 높은 음까지 들었습니다. 실제 한계는 더 높을 수 있습니다."
+  ],
+  ["For scale: neighbouring piano keys are about 6% apart.", "참고로 피아노의 이웃한 건반은 약 6% 차이가 납니다."],
+  [
+    "Upper run boundary: {boundary} ({correct}/{trials} correct)",
+    "이번 실행의 상한: {boundary}({correct}/{trials} 정답)"
+  ],
+  [
+    "Pitch step near {anchor} Hz: {step} ({correct}/{trials} correct)",
+    "{anchor} Hz 부근의 음높이 차이: {step}({correct}/{trials} 정답)"
+  ],
+  [
+    "Volume: reported unchanged during the run. The browser could not verify it.",
+    "음량: 실행 중 바꾸지 않았다고 보고함. 브라우저는 확인할 수 없습니다."
+  ],
+  ["Volume: changed or uncertain during the run.", "음량: 실행 중 바뀌었거나 확실하지 않음."],
+  [
+    "Sense6 colour-gap test on this screen: {levels}. Easy checks: {correct}/{total}. Lower numbers mean smaller colour differences. Not a diagnosis.",
+    "이 화면에서의 Sense6 색 틈 테스트: {levels}. 쉬운 확인 문제: {correct}/{total}. 숫자가 작을수록 색 차이가 작습니다. 진단이 아닙니다."
+  ],
+  [
+    "Sense6 colour-gap test: this run was inconclusive ({correct}/{total} easy checks). Not a diagnosis.",
+    "Sense6 색 틈 테스트: 이번 실행은 결론을 내릴 수 없습니다(쉬운 확인 문제 {correct}/{total}). 진단이 아닙니다."
+  ]
 ]

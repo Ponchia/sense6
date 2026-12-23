@@ -34,10 +34,10 @@ export const EXAM_SOURCES = Object.freeze({
       'https://doi.org/10.1016/0042-6989(94)90203-8',
     ),
     source(
-      'levitt-staircase',
+      'king-smith-quest',
       'method',
-      'Levitt (1971): transformed up-down methods',
-      'https://doi.org/10.1121/1.1912375',
+      'King-Smith et al. (1994): efficient threshold estimation',
+      'https://doi.org/10.1016/0042-6989(94)90039-6',
     ),
     source(
       'jordan-mollon-rgb',
@@ -147,10 +147,10 @@ export const EXAM_SOURCES = Object.freeze({
       'https://doi.org/10.3758/s13428-020-01514-0',
     ),
     source(
-      'levitt-staircase',
+      'king-smith-quest',
       'method',
-      'Levitt (1971): transformed up-down methods',
-      'https://doi.org/10.1121/1.1912375',
+      'King-Smith et al. (1994): efficient threshold estimation',
+      'https://doi.org/10.1016/0042-6989(94)90039-6',
     ),
     source(
       'zhao-online-audio',

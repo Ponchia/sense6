@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LOCALE_CODES } from '../src/locale-metadata.js';
 import { landingRows } from '../src/locales/landing-copy.js';
+import { measurementRows } from '../src/locales/measurement-copy.js';
 import { mobileUxRows } from '../src/locales/mobile-ux-copy.js';
 import { registryRows } from '../src/locales/registry-copy.js';
 
@@ -12,7 +13,12 @@ const check = process.argv.includes('--check');
 let stale = false;
 
 for (const locale of LOCALE_CODES) {
-  const rows = [...registryRows(locale), ...mobileUxRows(locale), ...landingRows(locale)];
+  const rows = [
+    ...registryRows(locale),
+    ...mobileUxRows(locale),
+    ...landingRows(locale),
+    ...measurementRows(locale),
+  ];
   const content = `[\n${rows.map(formatRow).join(',\n')}\n]\n`;
   const output = join(OUTPUT, `${locale}.json`);
   if (check) {

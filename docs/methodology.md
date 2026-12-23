@@ -66,6 +66,7 @@ software fixtures, not measurements from participants.
 | What you can check | Implementation and evidence |
 | --- | --- |
 | Seeded colour trials, adaptive steps and ordering | [Session model](../src/lib/session.js), [session tests](../tests/session.test.js) |
+| Threshold estimates and their recovery in simulation | [Threshold track](../src/lib/threshold-track.js), [track tests](../tests/threshold-track.test.js) |
 | Colour conversion and computed differences | [Colour model](../src/lib/color.js), [colour tests](../tests/color.test.js) |
 | Signal/catch schedules, balanced choice sides and timing summaries | [Response model](../src/lib/reflexes.js), [response tests](../tests/reflexes.test.js) |
 | Method identities, production doses and source roles | [Contract tests](../tests/contracts.test.js) |
@@ -77,10 +78,20 @@ accept a random source from [seededRandom](../src/lib/random.js). Adaptive
 colour trials also depend on earlier choices. A seed alone cannot reconstruct
 a person's run, and the journal export is not a full stimulus/response log.
 
-The colour model summarizes recent reversals, or recent presented levels when
-there are too few reversals, through `staircaseThreshold`. Despite that internal
-function name, the short-run output is not an established perceptual threshold.
-Ordering reports the percentage of correctly ordered pairs separately.
+The tile, dot-field, frequency-range and pitch tasks share one
+[threshold track](../src/lib/threshold-track.js). It runs a fixed number of
+trials, places each one where the answer is most informative, and reports a
+posterior mean with a 90% model interval
+([King-Smith et al. 1994](https://doi.org/10.1016/0042-6989(94)90039-6)).
+When the interval reaches the end of the tested span, the result is published
+as a limit, never as a point. [Simulated observers](../tests/threshold-track.test.js)
+with known limits check that the estimate recovers them. The interval assumes
+the model's response curve. It is not test-retest reliability and does not cover
+the screen, the headphones or the room.
+
+Hue steps stop at 1.5° because an 8-bit sRGB screen rounds some closer hues to
+the same colour. Ordering reports the percentage of correctly ordered pairs
+separately.
 
 `summarizeRiflessi` uses finite times from correct responses for timing
 statistics. It reports medians and median absolute deviations, with timing
