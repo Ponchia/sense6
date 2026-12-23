@@ -1,26 +1,6 @@
 [
   ["Screen Colour Lab", "Laboratoire couleur sur écran"],
   ["Tetracromia — Screen Colour Lab", "Tetracromia — Laboratoire couleur sur écran"],
-  ["Three short colour observations", "Trois brèves observations des couleurs"],
-  [
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score.",
-    "Tetracromia est un laboratoire ludique de couleur sur écran avec trois observations brèves et séparées, sans score global."
-  ],
-  ["Fixed 29-block dose", "Dose fixe de 29 blocs"],
-  ["3 separate observations", "3 observations séparées"],
-  ["Screen Colour Lab — Tetracromia | Sense6", "Laboratoire couleur sur écran — Tetracromia | Sense6"],
-  ["Calibrated sharpness & nominal contrast", "Netteté calibrée et contraste nominal"],
-  [
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim.",
-    "Deux conditions par œil décrivent le détail angulaire et le coût nominal du faible contraste, sans revendication clinique."
-  ],
-  ["2 per-eye conditions", "2 conditions par œil"],
-  ["Adaptive levels", "Niveaux adaptatifs"],
-  ["Response speed, choice task & consistency", "Vitesse de réponse, tâche de choix et régularité"],
-  [
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations.",
-    "Trois instruments conservent la réponse simple, la tâche de choix et la stabilité pendant la session comme observations distinctes."
-  ],
   ["Notice colour in", "Observer la couleur de"],
   ["three different ways", "trois façons différentes"],
   [
@@ -548,5 +528,43 @@
   [
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
     "Deux cercles égaux m’ont paru différer de {rings} et deux barres égales de {corridor}. À quel point ces dessins vous trompent-ils ?"
-  ]
+  ],
+  [
+    "Your answers so far are kept. You will see a fresh picture when you continue.",
+    "Vos réponses sont conservées. Une nouvelle image s’affichera quand vous continuerez."
+  ],
+  [
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again.",
+    "L’écran n’est plus comme au début. Remettez-le dans son orientation et sa taille d’origine pour continuer, ou recommencez."
+  ],
+  ["See the results so far", "Voir les résultats obtenus"],
+  ["Start again", "Recommencer"],
+  ["Part {part} of {total} is done.", "Partie {part} sur {total} terminée."],
+  ["Next: {name}. {prompt}", "Ensuite : {name}. {prompt}"],
+  ["End here and see the results so far?", "Terminer ici et voir les résultats obtenus ?"],
+  [
+    "You finished {part} of {total} parts. The rest is not included.",
+    "Parties terminées : {part} sur {total}. Le reste n’est pas inclus."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.",
+    "Test de couleurs Sense6 : j’ai distingué des couleurs à l’écran jusqu’à environ {tile}° de teinte. Un résultat pour cet écran, pas un diagnostic."
+  ],
+  ["Can you see two colours in every square?", "Voyez-vous deux couleurs dans chaque carré ?"],
+  ["Which middle circle looks larger?", "Quel cercle central paraît le plus grand ?"],
+  ["Share as a picture", "Partager en image"],
+  ["Save as a picture", "Enregistrer en image"],
+  ["Picture saved", "Image enregistrée"],
+  [
+    "The picture could not be made. Copy the summary instead.",
+    "L’image n’a pas pu être créée. Copiez plutôt le résumé."
+  ],
+  [
+    "How small a colour difference can you see?",
+    "Quelle est la plus petite différence de couleur que vous voyez ?"
+  ],
+  ["Can you find the gap as the colours fade?", "Trouvez-vous l’ouverture quand les couleurs s’estompent ?"],
+  ["How fast and how steady are your reactions?", "Vos réactions sont-elles rapides et régulières ?"],
+  ["How high a pitch can you hear?", "Jusqu’à quelle hauteur de son entendez-vous ?"],
+  ["How small a detail can you see?", "Quel est le plus petit détail que vous voyez ?"]
 ]

@@ -10,9 +10,11 @@ import {
 import { captureDisplayPassport, saveJournalRun } from '../lib/journal.js';
 import { createExamLifecycle, isCurrentMount } from '../lib/lifecycle.js';
 import { seededRandom } from '../lib/random.js';
+import { pictureActionLabel } from '../lib/result-picture.js';
 import { resultActionLabel, shareOrCopyResult } from '../lib/result-sharing.js';
 import { METRIC_EVENTS, METRIC_TESTS, trackMetric } from '../metrics.js';
 import { protocolPassport } from './protocols.js';
+import { shareResultPicture } from './share-picture.js';
 import {
   illusioniIntroMarkup,
   illusioniPausedMarkup,
@@ -21,7 +23,7 @@ import {
   illusioniTrialMarkup,
   strengthLabel,
 } from './views/illusioni-pages.js';
-import { illusionPictureMarkup } from './views/illusioni-stimuli.js';
+import { drawEqualRings, illusionPictureMarkup } from './views/illusioni-stimuli.js';
 
 const MOUNT_OWNER = Symbol('illusioni');
 const DEFAULT_TIMING = Object.freeze({ fixationMs: 500, exposureMs: 1000, feedbackMs: 900 });
@@ -235,7 +237,7 @@ function renderResults() {
 function resultActions(result, saved) {
   const repeat = `<button class="ui-button ui-button--lg" type="button" data-action="il-setup">${t('Repeat independently')}</button>`;
   const share = result.usable
-    ? `<button class="ui-button ui-button--ghost" type="button" data-action="il-copy">${resultActionLabel(t, 'Copy summary')}</button>`
+    ? `<button class="ui-button ui-button--ghost" type="button" data-action="il-copy">${resultActionLabel(t, 'Copy summary')}</button><button class="ui-button ui-button--ghost" type="button" data-action="il-picture">${pictureActionLabel(t)}</button>`
     : '';
   const journal = saved
     ? `<button class="ui-button ui-button--ghost" type="button" data-action="il-journal">${t('Open private journal')}</button>`
@@ -291,6 +293,19 @@ async function copyResults() {
   }
 }
 
+function sharePicture() {
+  const mountState = state;
+  const run = mountState.run;
+  shareResultPicture({
+    draw: drawEqualRings,
+    question: t('Which middle circle looks larger?'),
+    route: 'illusioni',
+    locale: mountState.locale,
+    title: t('Optical illusion test — size illusions | Sense6'),
+    ownsResult: () => isCurrentMount(state, mountState) && mountState.run === run,
+  });
+}
+
 function toggleSurroundings(button) {
   const illusion = button.dataset.ilToggle;
   const removed = button.getAttribute('aria-pressed') !== 'true';
@@ -320,6 +335,7 @@ function handleAction(name) {
   if (name === 'il-start') startPractice();
   if (name === 'il-resume') resume();
   if (name === 'il-copy') copyResults();
+  if (name === 'il-picture') sharePicture();
   if (name === 'il-journal') state.goJournal();
   if (name === 'il-home') leaveRun(renderIntro);
   if (name === 'gallery') leaveRun(state.goHome);

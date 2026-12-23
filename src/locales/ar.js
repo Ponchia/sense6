@@ -51,10 +51,6 @@ const rows = [
   ['Colour-vision experiment', 'تجربة رؤية الألوان'],
   ['Response timing', 'توقيت الاستجابة'],
   ['No composite score', 'لا درجة إجمالية مركّبة'],
-  [
-    'Headphone confidence, audibility & pitch',
-    'موثوقية إعداد السماعات، والقدرة على السمع، وتمييز طبقة الصوت',
-  ],
   ['Listening experiment', 'تجربة الاستماع'],
   ['No hearing label', 'لا تصنيف للسمع'],
   ['Calibrated sharpness experiment', 'تجربة حدة مُعايرة'],
@@ -1057,14 +1053,6 @@ const rows = [
   ['Usable run', 'جولة صالحة للاستخدام'],
   ['{name} response runner', 'مشغّل استجابة {name}'],
   ['Open private journal', 'فتح السجل الخاص'],
-  [
-    'Color override detected. This run stopped and was not saved.',
-    'تم اكتشاف تجاوز لإعدادات الألوان. توقفت هذه الجولة ولم تُحفظ.',
-  ],
-  [
-    'Display conditions changed. This measured run stopped and was not saved.',
-    'تغيرت ظروف الشاشة. توقفت هذه الجولة المقاسة ولم تُحفظ.',
-  ],
   [
     'Practice one of two. Find the clear gap in the C.',
     'التدريب الأول من اثنين. اعثر على الفجوة الواضحة في حرف C.',

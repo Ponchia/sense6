@@ -1,7 +1,12 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { loadMessages } from '../src/locales.js';
 import { expectInVisualViewport, expectJournalEntry, expectNoHorizontalOverflow } from './helpers/browser.js';
+
+// A complete run waits out 29 double-tap guards and two part screens, which
+// leaves the default 30 seconds no room on a busy machine.
+test.describe.configure({ timeout: 60_000 });
 
 async function startLab(page, locale = 'en') {
   await page.goto(`/${locale}/tetracromia/`);
@@ -28,15 +33,21 @@ async function answerTrials(page, selector, count) {
   for (let trial = 0; trial < count; trial += 1) await choice.click();
 }
 
+async function continueToNextPart(page) {
+  await page.locator('[data-run-break="part"] [data-action="resume"]').click();
+}
+
 async function reachField(page, locale = 'en') {
   await startLab(page, locale);
   await answerTrials(page, '[data-choice="0"]', 14);
+  await continueToNextPart(page);
   await expect(page.locator('.field-choice').first()).toBeEnabled();
 }
 
 async function reachSequence(page, locale = 'en') {
   await reachField(page, locale);
   await answerTrials(page, '[data-choice="0"]', 12);
+  await continueToNextPart(page);
   await expect(page.locator('[data-action="submit-sequence"]')).toBeEnabled();
 }
 
@@ -238,6 +249,8 @@ test('screen setup gates the adaptive lab and advances into the field instrument
   for (let trial = 0; trial < 14; trial += 1) {
     await page.getByRole('button', { name: 'Color tile 1', exact: true }).click();
   }
+  await expect(page.getByRole('heading', { name: 'Part 1 of 3 is done.' })).toBeFocused();
+  await continueToNextPart(page);
 
   await expect(page.getByRole('heading', { name: /Which field shifts in color/i })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Dotted field 1' })).toBeVisible();
@@ -288,9 +301,12 @@ test('a complete session produces honest, separate observations @pr-smoke', asyn
   for (let trial = 0; trial < 14; trial += 1) {
     await page.getByRole('button', { name: 'Color tile 1', exact: true }).click();
   }
+  await expect(page.getByRole('heading', { name: 'Part 1 of 3 is done.' })).toBeFocused();
+  await continueToNextPart(page);
   for (let trial = 0; trial < 12; trial += 1) {
     await page.getByRole('button', { name: 'Dotted field 1', exact: true }).click();
   }
+  await continueToNextPart(page);
 
   // Sequence interactions must update the board in place — a full re-render
   // reads as the exercise resetting.
@@ -381,9 +397,10 @@ test('disposing Tetracromia cancels held Field and announcement frames', async (
   });
 
   await startLab(page);
-  await answerTrials(page, '[data-choice="0"]', 13);
+  await answerTrials(page, '[data-choice="0"]', 14);
+  await expect(page.locator('[data-run-break="part"] [data-action="resume"]')).toBeEnabled();
   await page.evaluate(() => window.__tetracromiaFrameProbe.begin());
-  await page.locator('[data-choice="0"]').first().click();
+  await continueToNextPart(page);
   await page.evaluate(() => window.__tetracromiaFrameProbe.end());
   await expect(page.locator('.field-choice')).toHaveCount(4);
   expect(await page.evaluate(() => window.__tetracromiaFrameProbe.count())).toBeGreaterThan(0);
@@ -403,9 +420,11 @@ test('pointer drag reorders tiles by insertion and tap-swap is one-shot', async 
   for (let trial = 0; trial < 14; trial += 1) {
     await page.getByRole('button', { name: 'Color tile 1', exact: true }).click();
   }
+  await continueToNextPart(page);
   for (let trial = 0; trial < 12; trial += 1) {
     await page.getByRole('button', { name: 'Dotted field 1', exact: true }).click();
   }
+  await continueToNextPart(page);
   await expect(page.getByRole('heading', { name: /Build the smoothest color path/i })).toBeVisible();
   // Let the staggered entrance animation settle before measuring geometry.
   await page.waitForTimeout(700);
@@ -473,6 +492,7 @@ test('short landscape keeps discrimination stimuli visible, meaningful, and hit-
     await page.mouse.click(tileBox.x + tileBox.width / 2, tileBox.y + tileBox.height / 2);
     await expect(page.locator('.trial-count b')).toHaveText('02');
     await answerTrials(page, '[data-choice="0"]', 13);
+    await continueToNextPart(page);
 
     await expect(page.locator('.field-choice').first()).toBeEnabled();
     await page.mouse.move(0, 0);
@@ -483,6 +503,7 @@ test('short landscape keeps discrimination stimuli visible, meaningful, and hit-
 
     if (viewport.width === 844) {
       await answerTrials(page, '[data-choice="0"]', 11);
+      await continueToNextPart(page);
       const submit = page.locator('[data-action="submit-sequence"]');
       await expect(submit).toBeEnabled();
       await submit.click();
@@ -561,6 +582,7 @@ test('semantic transitions reveal the stimulus and results while keyboard focus 
   await expect(thresholdChoice).toBeEnabled();
   await expect(thresholdChoice).toBeFocused();
   await answerTrials(page, '[data-choice="0"]', 13);
+  await continueToNextPart(page);
 
   await expect(page.locator('.field-choice').first()).toBeEnabled();
   const fieldTransition = await page.evaluate(() => {
@@ -589,6 +611,7 @@ test('semantic transitions reveal the stimulus and results while keyboard focus 
   await expect(fieldChoice).toBeEnabled();
   await expect(fieldChoice).toBeFocused();
   await answerTrials(page, '[data-choice="0"]', 11);
+  await continueToNextPart(page);
 
   const submit = page.locator('[data-action="submit-sequence"]');
   await submit.click();
@@ -607,9 +630,7 @@ test('semantic transitions reveal the stimulus and results while keyboard focus 
   expect(resultTransition).toEqual({ scrollY: 0, headingVisible: true });
 });
 
-test('Field invalidates the run instead of regenerating a measured stimulus after resize', async ({
-  page,
-}, testInfo) => {
+test('Field pauses instead of regenerating a measured stimulus after resize', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium', 'Single-browser canvas lifecycle regression');
   await page.setViewportSize({ width: 844, height: 500 });
   await reachField(page);
@@ -634,13 +655,22 @@ test('Field invalidates the run instead of regenerating a measured stimulus afte
       return current.width === current.expectedWidth && current.height === current.expectedHeight;
     })
     .toBe(true);
+  await answerTrials(page, '[data-choice="0"]', 2);
+  await expect(page.locator('.trial-count b')).toHaveText('03');
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('heading', { name: /Set the room before the observations/i })).toBeVisible();
+  const paused = page.locator('[data-run-break="paused"]');
+  await expect(paused).toContainText(/screen is not as it was/i);
+  await expect(paused.locator('h1')).toBeFocused();
   await expect(page.locator('canvas[data-field="0"]')).toHaveCount(0);
-  const invalidation = page.locator('[data-tetracromia-invalidation]');
-  await expect(invalidation).toContainText(/display size changed/i);
-  await expect(invalidation).toBeFocused();
-  await expect(page.locator('#announcer')).toContainText(/display size changed/i);
+  await expect(page.locator('#announcer')).toHaveText('Paused');
+
+  // Another display cannot continue the run; the original one can.
+  await paused.locator('[data-action="resume"]').click();
+  await expect(paused).toBeVisible();
+  await page.setViewportSize({ width: 844, height: 500 });
+  await paused.locator('[data-action="resume"]').click();
+  await expect(page.locator('.field-choice').first()).toBeEnabled();
+  await expect(page.locator('.trial-count b')).toHaveText('03');
 });
 
 test('rapid real touch activation records one response per rendered trial', async ({ page }, testInfo) => {
@@ -694,10 +724,12 @@ test('rapid real touch activation records one response per rendered trial', asyn
   await tapTwice(page.locator('[data-choice="0"]'));
   await expect(page.locator('.trial-count b')).toHaveText('02');
   await answerTrials(page, '[data-choice="0"]', 13);
+  await continueToNextPart(page);
 
   await tapTwice(page.locator('[data-choice="0"]'));
   await expect(page.locator('.trial-count b')).toHaveText('02');
   await answerTrials(page, '[data-choice="0"]', 11);
+  await continueToNextPart(page);
 
   await tapTwice(page.locator('[data-action="submit-sequence"]'));
   await expect(page.locator('.trial-count b')).toHaveText('02');
@@ -780,9 +812,11 @@ test('German landing and results reflow readably across narrow viewports', async
   await expect(page.getByRole('button', { name: 'Farbkachel 1', exact: true })).toBeEnabled();
   await expect(page.locator('.trial-heading')).toContainText('Kachelauswahl');
   await answerTrials(page, '[data-choice="0"]', 14);
+  await continueToNextPart(page);
   await expect(page.getByRole('button', { name: 'Gepunktetes Feld 1', exact: true })).toBeEnabled();
   await expect(page.locator('.trial-heading')).toContainText('Feld');
   await answerTrials(page, '[data-choice="0"]', 12);
+  await continueToNextPart(page);
   await expect(page.getByRole('group', { name: 'Spur zur Farbtonsortierung' })).toBeVisible();
   await expect(page.locator('.trial-heading')).toContainText('Farbtonreihenfolge');
   await page.locator('[data-action="submit-sequence"]').click();
@@ -827,8 +861,10 @@ test('Tetracromia remains operable at 320px with 200% text sizing', async ({ pag
   await expectInVisualViewport(firstChoice, '200% text Threshold choice', { hitTest: true });
 
   await answerTrials(page, '[data-choice="0"]', 14);
+  await continueToNextPart(page);
   await expectNoHorizontalOverflow(page, '200% text Tetracromia Field');
   await answerTrials(page, '[data-choice="0"]', 12);
+  await continueToNextPart(page);
   await expectNoHorizontalOverflow(page, '200% text Tetracromia Sequence');
   const sequenceGeometry = await page.locator('.sequence-chamber').evaluate((chamber) => {
     const run = chamber.querySelector('.sequence-run');
@@ -933,3 +969,73 @@ for (const boundary of ['their mount is disposed', 'same-mount restart']) {
     await expect(page.locator('.ui-toast-stack')).toHaveCount(0);
   });
 }
+
+async function leaveAndReturn(page) {
+  await page.evaluate(() => {
+    for (const visibilityState of ['hidden', 'visible']) {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibilityState });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+  });
+}
+
+test('leaving the page pauses the run and keeps every answer @pr-smoke', async ({ page }) => {
+  await startLab(page);
+  await answerTrials(page, '[data-choice="0"]', 3);
+  await expect(page.locator('.trial-count b')).toHaveText('04');
+  await leaveAndReturn(page);
+  const paused = page.locator('[data-run-break="paused"]');
+  await expect(paused).toContainText('Your answers so far are kept.');
+  await expect(page.locator('.color-tile')).toHaveCount(0);
+  await expect(paused.locator('[data-action="finish"]')).toHaveCount(0);
+  await paused.locator('[data-action="resume"]').click();
+  await expect(page.locator('.trial-count b')).toHaveText('04');
+
+  await answerTrials(page, '[data-choice="0"]', 11);
+  await leaveAndReturn(page);
+  await expect(page.locator('[data-run-break="part"]')).toBeVisible();
+  await continueToNextPart(page);
+  await expect(page.locator('.field-choice').first()).toBeEnabled();
+});
+
+test('finishing early reports and saves only the finished parts @pr-smoke', async ({ page }) => {
+  await reachField(page);
+  await answerTrials(page, '[data-choice="0"]', 3);
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.locator('[data-action="finish-early"]').click();
+  await expect(page.locator('.field-choice').first()).toBeEnabled();
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.locator('[data-action="finish-early"]').click();
+  await expect(page.locator('.result-metric')).toHaveCount(1);
+  await expect(page.locator('[data-partial-result]')).toHaveText(
+    'You finished 1 of 3 parts. The rest is not included.',
+  );
+  await expectJournalEntry(page, 'tetracromia');
+  const [entry] = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('sense6:journal') ?? '{"entries":[]}').entries,
+  );
+  expect(entry.protocol.profileId).toBe('tiles');
+  expect(entry.measurements.map(({ id }) => id)).toEqual(['tile-adaptive-level']);
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+  await page.locator('[data-action="journal"]').click();
+  await expect(page.locator('main')).toContainText('Tiles only');
+});
+
+test('the result can be saved as a picture', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'Reads the picture a desktop browser saves');
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined });
+  });
+  await startLab(page, 'ar');
+  await answerTrials(page, '[data-choice="0"]', 14);
+  await page.locator('[data-action="finish"]').click();
+  const saved = page.waitForEvent('download');
+  await page.locator('[data-action="picture"]').click();
+  const picture = await saved;
+  expect(picture.suggestedFilename()).toBe('sense6-tetracromia.png');
+  const bytes = await readFile(await picture.path());
+  expect(bytes.subarray(1, 4).toString()).toBe('PNG');
+  expect(bytes.readUInt32BE(16)).toBe(1080);
+  expect(bytes.readUInt32BE(20)).toBe(1080);
+});

@@ -20,7 +20,7 @@ export const EXAM_PROTOCOLS = Object.freeze({
     estimator: 'Bayesian hue-step estimate with 90% model interval; separate ordering summary',
     stoppingRule: 'fixed 14 + 12 + 3 blocks',
     responsePolicy: 'one locked response after first paint',
-    interruptionPolicy: 'invalidate active stimulus after visibility or material geometry change',
+    interruptionPolicy: 'pause, replace the interrupted stimulus, resume only on the original display',
     replayPolicy: 'fresh stimulus; never pool or keep a best run',
   }),
   'color-blindness': protocol({
@@ -31,7 +31,7 @@ export const EXAM_PROTOCOLS = Object.freeze({
     estimator: 'recent reversal or presentation level by display direction',
     stoppingRule: '2-down/1-up; fixed cap; declared floor and ceiling',
     responsePolicy: 'validated four-way/no-gap response after first paint',
-    interruptionPolicy: 'invalidate run after visibility or display-environment change',
+    interruptionPolicy: 'pause, replace the interrupted target, resume only on the original display',
     replayPolicy: 'fresh randomized target after a restart',
   }),
   riflessi: protocol({
@@ -82,6 +82,13 @@ export const EXAM_PROTOCOLS = Object.freeze({
 
 /** @type {Readonly<Partial<Record<ExamId, ProtocolProfileOverrides>>>} */
 const PROFILE_OVERRIDES = Object.freeze({
+  tetracromia: Object.freeze({
+    tiles: Object.freeze({ configDigest: 'threshold14', stoppingRule: 'fixed 14 blocks' }),
+    'tiles-fields': Object.freeze({
+      configDigest: 'threshold14-field12',
+      stoppingRule: 'fixed 14 + 12 blocks',
+    }),
+  }),
   riflessi: Object.freeze({
     signal: Object.freeze({
       configDigest: 'signal8p20m2c',

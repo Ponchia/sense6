@@ -51,7 +51,6 @@ const rows = [
   ['Colour-vision experiment', '색각 실험'],
   ['Response timing', '반응 시간'],
   ['No composite score', '종합 점수 없음'],
-  ['Headphone confidence, audibility & pitch', '헤드폰형 재생 신뢰도, 가청 범위 및 음높이 구별'],
   ['Listening experiment', '듣기 실험'],
   ['No hearing label', '청력 판정 없음'],
   ['Calibrated sharpness experiment', '보정된 시각 선명도 실험'],
@@ -1063,14 +1062,6 @@ const rows = [
   ['Usable run', '유효한 측정'],
   ['{name} response runner', '{name} 반응 테스트'],
   ['Open private journal', '비공개 기록 열기'],
-  [
-    'Color override detected. This run stopped and was not saved.',
-    '색상 재정의를 감지했습니다. 이 측정은 중단되었고 저장되지 않았습니다.',
-  ],
-  [
-    'Display conditions changed. This measured run stopped and was not saved.',
-    '화면 조건이 변경되었습니다. 이 측정은 중단되었고 저장되지 않았습니다.',
-  ],
   ['Practice one of two. Find the clear gap in the C.', '연습 1/2. C의 선명한 틈을 찾으세요.'],
   ['That tile is already at the edge.', '해당 타일은 이미 가장자리에 있습니다.'],
   [

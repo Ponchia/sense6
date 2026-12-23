@@ -23,21 +23,45 @@ export function illusionPictureMarkup({ illusion, ratio, targetSide, surrounding
 
 /** @param {number} ratio @param {boolean} surroundings */
 function ringsMarkup(ratio, surroundings) {
-  const context = surroundings ? `${ring(150, 54, 11, 8)}${ring(450, 112, 35, 6)}` : '';
-  return `${context}${circle(150, HEIGHT / 2, CIRCLE / 2, 'il-shape')}${circle(450, HEIGHT / 2, (CIRCLE * ratio) / 2, 'il-shape')}`;
+  return ringsCircles(ratio, surroundings)
+    .map(({ x, y, radius, surrounding }) => circle(x, y, radius, surrounding ? 'il-context' : 'il-shape'))
+    .join('');
+}
+
+/** @param {number} ratio @param {boolean} surroundings */
+function ringsCircles(ratio, surroundings) {
+  const middle = HEIGHT / 2;
+  return [
+    ...(surroundings ? [...ring(150, 54, 11, 8), ...ring(450, 112, 35, 6)] : []),
+    { x: 150, y: middle, radius: CIRCLE / 2, surrounding: false },
+    { x: 450, y: middle, radius: (CIRCLE * ratio) / 2, surrounding: false },
+  ];
 }
 
 /** @param {number} center @param {number} distance @param {number} radius @param {number} count */
 function ring(center, distance, radius, count) {
   return Array.from({ length: count }, (_, index) => {
     const angle = (index / count) * Math.PI * 2;
-    return circle(
-      center + Math.cos(angle) * distance,
-      HEIGHT / 2 + Math.sin(angle) * distance,
+    return {
+      x: center + Math.cos(angle) * distance,
+      y: HEIGHT / 2 + Math.sin(angle) * distance,
       radius,
-      'il-context',
-    );
-  }).join('');
+      surrounding: true,
+    };
+  });
+}
+
+/** The rings drawing with two equal circles, for a shared picture.
+ * @param {CanvasRenderingContext2D} context @param {{ width: number, height: number }} area */
+export function drawEqualRings(context, area) {
+  const scale = area.width / WIDTH;
+  const top = (area.height - HEIGHT * scale) / 2;
+  for (const { x, y, radius, surrounding } of ringsCircles(1, true)) {
+    context.fillStyle = surrounding ? '#8f8f8f' : '#a80c2a';
+    context.beginPath();
+    context.arc(x * scale, top + y * scale, radius * scale, 0, Math.PI * 2);
+    context.fill();
+  }
 }
 
 /** @param {number} x @param {number} y @param {number} radius @param {string} className */

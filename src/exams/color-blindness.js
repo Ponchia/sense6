@@ -1,5 +1,6 @@
 import { toast } from '@ponchia/ui/behaviors';
 import '../styles/color-blindness.css';
+import '../styles/run-break.css';
 import { formatNumber, m, t } from '../i18n.js';
 import {
   createAdaptiveRun,
@@ -9,10 +10,10 @@ import {
   jitterDotColor,
   makeTargetPair,
   recordAdaptiveAnswer,
+  replaceInterruptedTarget,
   rgbCss,
   summarizeAdaptiveRun,
 } from '../lib/daltonism.js';
-import { stableViewportHeight } from '../lib/display-geometry.js';
 import { captureDisplayPassport, saveJournalRun } from '../lib/journal.js';
 import {
   createExamLifecycle,
@@ -24,10 +25,16 @@ import { seededRandom } from '../lib/random.js';
 import { resultActionLabel, shareOrCopyResult } from '../lib/result-sharing.js';
 import { createResultStore } from '../lib/storage.js';
 import { METRIC_EVENTS, METRIC_TESTS, trackMetric } from '../metrics.js';
+import {
+  captureMeasurementEnvironment,
+  currentOrientation,
+  currentTheme,
+} from './measurement-environment.js';
 import { protocolPassport } from './protocols.js';
 import { relatedGuideResultLink } from './related-guide.js';
 import { isDaltoniaLatestResult } from './results/daltonia.js';
 import { colorBlindnessIntroMarkup } from './views/color-blindness-intro.js';
+import { pausedRunMarkup } from './views/run-break.js';
 
 const RESULT_STORE = createResultStore({
   key: 'sense6:daltonia:last',
@@ -384,7 +391,7 @@ function renderTrial() {
   scheduleStageFrame((mountState) => {
     if (mountState.renderToken !== renderToken || !mountState.active) return;
     const canvas = mountState.app.querySelector('[data-target]');
-    if (canvas) drawTarget(canvas, trial, `run-${trial.id}`);
+    if (canvas) drawTarget(canvas, trial, `run-${trial.id}-${mountState.run.interruptions}`);
     // Open responses one frame after the stimulus is painted so an early key
     // press cannot be recorded against a target the person has not seen.
     scheduleStageFrame(() => {
@@ -742,6 +749,7 @@ function saveJournalResult(result) {
       controlsScheduled: result.controls.total,
       controlStatus: result.controlStatus,
       responseCount: state.run?.responses.length ?? 0,
+      interruptions: state.run?.interruptions ?? 0,
       protanPresentations: result.axes.find(({ type }) => type === 'protan')?.presentations ?? 0,
       deutanPresentations: result.axes.find(({ type }) => type === 'deutan')?.presentations ?? 0,
       tritanPresentations: result.axes.find(({ type }) => type === 'tritan')?.presentations ?? 0,
@@ -777,34 +785,6 @@ function adaptiveRunEntropy() {
     : (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}:${performance.now()}`);
 }
 
-function currentTheme() {
-  return (
-    document.documentElement.dataset.theme ??
-    (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-  );
-}
-
-function currentOrientation() {
-  const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-  const viewportHeight = stableViewportHeight();
-  const aspect = viewportWidth > viewportHeight ? 'landscape' : 'portrait';
-  const angle = screen.orientation?.angle;
-  return Number.isFinite(angle) ? `${aspect}-${angle}` : aspect;
-}
-
-function captureMeasurementEnvironment(stimulusCssPixels) {
-  const viewport = window.visualViewport;
-  return {
-    theme: currentTheme(),
-    forcedColors: forcedColorsActive(),
-    dpr: window.devicePixelRatio || 1,
-    orientation: currentOrientation(),
-    viewportWidth: Math.round((viewport?.width ?? window.innerWidth) * 100) / 100,
-    viewportHeight: Math.round(stableViewportHeight() * 100) / 100,
-    stimulusCssPixels,
-  };
-}
-
 function armDprGuard() {
   state.dprGuardCleanup();
   const query = window.matchMedia?.(`(resolution: ${state.measurementEnvironment.dpr}dppx)`);
@@ -817,34 +797,46 @@ function armDprGuard() {
   };
 }
 
-function validateMeasurementEnvironment() {
-  if (!state.active || state.phase !== 'run' || !state.measurementEnvironment) return;
-  const current = captureMeasurementEnvironment(state.measurementEnvironment.stimulusCssPixels);
-  const change = displayEnvironmentChange(state.measurementEnvironment, current);
-  if (change) invalidateMeasurement(change);
+function displayChange() {
+  const { measurementEnvironment } = state;
+  return displayEnvironmentChange(
+    measurementEnvironment,
+    captureMeasurementEnvironment(measurementEnvironment.stimulusCssPixels),
+  );
 }
 
-function invalidateMeasurement(reason) {
-  if (!state.active || state.phase !== 'run') return;
-  state.active = false;
+function validateMeasurementEnvironment() {
+  if (!state.active || state.phase !== 'run' || !state.measurementEnvironment) return;
+  if (displayChange()) pauseRun('display');
+}
+
+/** Hide the target and keep every answer. @param {import('./views/run-break.js').PauseReason} reason */
+function pauseRun(reason) {
+  cancelPendingFrames(state);
   state.responseOpen = false;
   state.renderToken += 1;
-  state.lifecycle.setActive(false);
-  state.phase = 'invalidated';
-  state.run = null;
-  state.dprGuardCleanup();
-  document.title = t('Prepare your display — Daltonia | Sense6');
-  state.app.innerHTML = `<section class="setup-view ui-container ui-container--wide cb-invalidated" data-invalidated-by="${reason}">
-    <div class="ui-alert ui-alert--warning" role="alert" tabindex="-1">
-      <div class="ui-alert__body">
-        <strong class="ui-alert__title">Display conditions changed</strong>
-        <p>This measured run stopped before a result. Nothing was saved. Return to setup and keep the theme, window, orientation, and display scale unchanged.</p>
-      </div>
-    </div>
-    <button class="ui-button ui-button--lg" type="button" data-action="cb-setup">Return to display setup</button>
-  </section>`;
-  state.app.querySelector('[role="alert"]')?.focus?.({ preventScroll: true });
-  announce('Display conditions changed. This measured run stopped and was not saved.');
+  state.phase = 'paused';
+  state.app.innerHTML = pausedRunMarkup({
+    translate: t,
+    reason,
+    resumeAction: 'cb-resume',
+    restartAction: 'cb-setup',
+  });
+  state.lifecycle.present(state.app, { focus: '[data-run-break-title]' });
+  announce('Paused');
+}
+
+function resumeRun() {
+  if (state.phase !== 'paused' || !state.run) return;
+  if (displayChange()) {
+    pauseRun('display');
+    return;
+  }
+  // Someone may have studied the interrupted target, so it is never reused.
+  replaceInterruptedTarget(state.run);
+  state.phase = 'run';
+  renderTrial();
+  announce('Where is the gap?');
 }
 
 function leaveForGallery() {
@@ -897,6 +889,7 @@ function wireEvents(signal) {
       }
       if (name === 'cb-begin' && !action.disabled) startPractice();
       if (name === 'cb-practice-next') advancePractice();
+      if (name === 'cb-resume') resumeRun();
       if (name === 'cb-copy') copyResults();
       if (name === 'journal') state.goJournal();
       if (name === 'gallery') leaveForGallery();
@@ -936,9 +929,7 @@ function wireEvents(signal) {
   document.addEventListener(
     'visibilitychange',
     () => {
-      if (document.visibilityState === 'hidden' && state.active && state.phase === 'run') {
-        invalidateMeasurement('visibility');
-      }
+      if (document.visibilityState === 'hidden' && state.active && state.phase === 'run') pauseRun('left');
     },
     { signal },
   );

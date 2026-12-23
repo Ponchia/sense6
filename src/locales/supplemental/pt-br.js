@@ -84,6 +84,8 @@ export const journal = Object.freeze({
   scopeLegacy: 'Modalidade anterior não registrada',
   scopeUnknown: 'Modalidade não reconhecida',
   scopes: Object.freeze({
+    tiles: 'Só blocos',
+    'tiles-fields': 'Blocos e pontos',
     'quick-observation': 'Observação breve',
     'exploratory-adaptive': 'Exploração adaptativa',
     signal: 'Sinal',

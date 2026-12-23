@@ -104,7 +104,7 @@
 /** @typedef {{ id: string, type: TrialType, orientation: Orientation }} AdaptiveSlot */
 /** @typedef {AdaptiveSlot & { label: string, description: string, background: RgbVector, strength: number }} AdaptiveTrial */
 /** @typedef {{ trialId: string, type: TrialType, orientation: Orientation, answer: string, strength: number, correct: boolean }} AdaptiveResponse */
-/** @typedef {{ index: number, schedule: AdaptiveSlot[], axes: Record<AxisType, AxisState>, controls: { correct: number, total: number }, responses: AdaptiveResponse[] }} AdaptiveRun */
+/** @typedef {{ index: number, schedule: AdaptiveSlot[], axes: Record<AxisType, AxisState>, controls: { correct: number, total: number }, responses: AdaptiveResponse[], interruptions: number }} AdaptiveRun */
 
 /** @type {readonly [RgbVector, RgbVector, RgbVector]} */
 const RGB_TO_LMS = [
@@ -416,10 +416,7 @@ function buildSchedule(random) {
   return schedule.map((type, index) => ({
     id: `${type}-${index + 1}`,
     type,
-    orientation: requiredElement(
-      ORIENTATIONS[Math.floor(random() * ORIENTATIONS.length)],
-      'adaptive orientation',
-    ),
+    orientation: randomOrientation(random),
   }));
 }
 
@@ -440,7 +437,27 @@ export function createAdaptiveRun(random = Math.random) {
     axes,
     controls: { correct: 0, total: 0 },
     responses: [],
+    interruptions: 0,
   };
+}
+
+/**
+ * Replace a target that was interrupted before an answer. The colour step and
+ * the place in the schedule stay the same; the gap gets a new random direction.
+ *
+ * @param {AdaptiveRun} run
+ * @param {RandomSource} random
+ */
+export function replaceInterruptedTarget(run, random = Math.random) {
+  const slot = run.schedule[run.index];
+  if (!slot) return;
+  run.interruptions += 1;
+  run.schedule[run.index] = { ...slot, orientation: randomOrientation(random) };
+}
+
+/** @param {RandomSource} random */
+function randomOrientation(random) {
+  return requiredElement(ORIENTATIONS[Math.floor(random() * ORIENTATIONS.length)], 'adaptive orientation');
 }
 
 /** @param {AdaptiveRun} run @returns {AdaptiveTrial | null} */

@@ -1,26 +1,6 @@
 [
   ["Screen Colour Lab", "स्क्रीन रंग प्रयोगशाला"],
   ["Tetracromia — Screen Colour Lab", "Tetracromia — स्क्रीन रंग प्रयोगशाला"],
-  ["Three short colour observations", "रंग के तीन छोटे अवलोकन"],
-  [
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score.",
-    "Tetracromia मनोरंजन के लिए स्क्रीन रंग प्रयोगशाला है, जिसमें तीन अलग छोटे अवलोकन हैं और कोई समग्र स्कोर नहीं है।"
-  ],
-  ["Fixed 29-block dose", "29 ब्लॉक की निश्चित मात्रा"],
-  ["3 separate observations", "3 अलग अवलोकन"],
-  ["Screen Colour Lab — Tetracromia | Sense6", "स्क्रीन रंग प्रयोगशाला — Tetracromia | Sense6"],
-  ["Calibrated sharpness & nominal contrast", "कैलिब्रेट की गई स्पष्टता और नाममात्र कंट्रास्ट"],
-  [
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim.",
-    "हर आँख की दो स्थितियाँ कोणीय विवरण और नाममात्र कम-कंट्रास्ट के प्रभाव का वर्णन करती हैं, कोई चिकित्सीय दावा नहीं करतीं।"
-  ],
-  ["2 per-eye conditions", "प्रति आँख 2 स्थितियाँ"],
-  ["Adaptive levels", "अनुकूली स्तर"],
-  ["Response speed, choice task & consistency", "प्रतिक्रिया की गति, चयन कार्य और स्थिरता"],
-  [
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations.",
-    "तीन उपकरण सरल प्रतिक्रिया, चयन कार्य और सत्र के भीतर स्थिरता को अलग-अलग अवलोकन रखते हैं।"
-  ],
   ["Notice colour in", "रंग को"],
   ["three different ways", "तीन अलग तरीकों से देखें"],
   ["Three observations from one short screen-colour run.", "स्क्रीन-रंग के एक छोटे सत्र से तीन अवलोकन।"],
@@ -512,5 +492,40 @@
   [
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
     "दो बराबर गोले मुझे {rings} अलग लगे और दो बराबर पट्टियाँ {corridor}। ये चित्र आपको कितना धोखा देते हैं?"
-  ]
+  ],
+  [
+    "Your answers so far are kept. You will see a fresh picture when you continue.",
+    "अब तक के आपके जवाब सुरक्षित हैं। जारी रखने पर नया चित्र दिखेगा।"
+  ],
+  [
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again.",
+    "स्क्रीन अब शुरुआत जैसी नहीं है। जारी रखने के लिए उसे पहले वाली दिशा और आकार में लौटाएँ, या फिर से शुरू करें।"
+  ],
+  ["See the results so far", "अब तक के नतीजे देखें"],
+  ["Start again", "फिर से शुरू करें"],
+  ["Part {part} of {total} is done.", "{total} में से भाग {part} पूरा हुआ।"],
+  ["Next: {name}. {prompt}", "आगे: {name}। {prompt}"],
+  ["End here and see the results so far?", "यहीं खत्म करके अब तक के नतीजे देखें?"],
+  [
+    "You finished {part} of {total} parts. The rest is not included.",
+    "आपने {total} में से {part} भाग पूरे किए। बाकी शामिल नहीं है।"
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.",
+    "Sense6 रंग परीक्षण: मैंने स्क्रीन के रंगों में लगभग {tile}° ह्यू तक का अंतर पहचाना। यह इस स्क्रीन का नतीजा है, निदान नहीं।"
+  ],
+  ["Can you see two colours in every square?", "क्या आपको हर वर्ग में दो रंग दिखते हैं?"],
+  ["Which middle circle looks larger?", "बीच का कौन सा गोला बड़ा दिखता है?"],
+  ["Share as a picture", "चित्र के रूप में साझा करें"],
+  ["Save as a picture", "चित्र के रूप में सहेजें"],
+  ["Picture saved", "चित्र सहेजा गया"],
+  [
+    "The picture could not be made. Copy the summary instead.",
+    "चित्र नहीं बन सका। इसके बजाय सारांश कॉपी करें।"
+  ],
+  ["How small a colour difference can you see?", "आप रंग का कितना छोटा अंतर देख सकते हैं?"],
+  ["Can you find the gap as the colours fade?", "रंग फीके पड़ने पर क्या आप खाली जगह ढूँढ सकते हैं?"],
+  ["How fast and how steady are your reactions?", "आपकी प्रतिक्रिया कितनी तेज़ और कितनी स्थिर है?"],
+  ["How high a pitch can you hear?", "आप कितनी ऊँची आवाज़ सुन सकते हैं?"],
+  ["How small a detail can you see?", "आप कितनी बारीक चीज़ देख सकते हैं?"]
 ]

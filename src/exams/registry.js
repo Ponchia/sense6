@@ -19,7 +19,7 @@ export const EXAMS = Object.freeze([
     id: 'tetracromia',
     name: 'Screen Colour Lab',
     discoveryName: 'Tetracromia — Screen Colour Lab',
-    tagline: 'Three short colour observations',
+    tagline: 'How small a colour difference can you see?',
     blurb:
       'Match colour tiles, spot differences in noisy dots and arrange hues. Explore three observations on your screen, with no overall score.',
     accent: 'var(--accent)',
@@ -42,7 +42,7 @@ export const EXAMS = Object.freeze([
     id: 'color-blindness',
     name: 'Daltonia',
     discoveryName: 'Daltonia — Colour Discrimination Lab',
-    tagline: 'Adaptive browser colour-vision experiment',
+    tagline: 'Can you find the gap as the colours fade?',
     blurb:
       'Find the gap as colour differences get smaller. Explore three colour directions on your screen, without a colour-vision diagnosis.',
     accent: '#3bd6a2',
@@ -67,7 +67,7 @@ export const EXAMS = Object.freeze([
     id: 'riflessi',
     name: 'Riflessi',
     discoveryName: 'Riflessi — Reaction Time Lab',
-    tagline: 'Response speed, choice task & consistency',
+    tagline: 'How fast and how steady are your reactions?',
     blurb:
       'React to a signal, make a choice and follow your responses over time. See separate results for each task on this setup.',
     accent: '#f4b942',
@@ -91,7 +91,7 @@ export const EXAMS = Object.freeze([
     id: 'udito',
     name: 'Udito',
     discoveryName: 'Udito — Hearing Range & Pitch Lab',
-    tagline: 'Headphone confidence, audibility & pitch',
+    tagline: 'How high a pitch can you hear?',
     blurb:
       'Explore which tones you hear and how small a pitch change you notice. Keep a comfortable volume and read each result separately.',
     accent: '#4cc9f0',
@@ -115,7 +115,7 @@ export const EXAMS = Object.freeze([
     id: 'acutezza',
     name: 'Acutezza',
     discoveryName: 'Acutezza — Visual Sharpness Lab',
-    tagline: 'Calibrated sharpness & nominal contrast',
+    tagline: 'How small a detail can you see?',
     blurb:
       'Set the screen scale, find a small gap and try lower contrast. Explore visual detail for each eye on this setup.',
     accent: '#8357ff',

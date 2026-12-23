@@ -1,0 +1,23 @@
+/* Screens between stimuli: a paused run, and the end of one part. */
+/* The shared page grid would otherwise spread these few lines over the screen. */
+.run-break {
+  align-content: start;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  padding-block: clamp(2.5rem, 12vh, 7rem);
+}
+
+.run-break h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.run-break p {
+  color: var(--text-dim);
+  font-size: 1.125rem;
+  margin: 0;
+  max-inline-size: 34rem;
+}

@@ -193,7 +193,7 @@ Add browser coverage for each selectable scope, the complete happy path,
 pre-paint and duplicate-response protection, interruption, retry behavior,
 keyboard use, pointer use, result recording, accessibility, and responsive
 layouts. Keep the full behavioral matrix in Chromium and mobile Chromium. Add
-one complete critical journey and one invalidation path to the focused Firefox
+one complete critical journey and one interruption path to the focused Firefox
 and WebKit suite when a new experiment depends on a browser API or route style
 sheet. The ratchet discovers modules in the strict roots
 automatically. Add a named runtime boundary to `jsconfig.json` and the

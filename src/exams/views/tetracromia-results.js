@@ -4,6 +4,24 @@ import { DELTA_EOK_DISPLAY_SCALE, toRgbCss } from '../../lib/color.js';
 /** @typedef {ReturnType<import('../../lib/session.js').ColorLabSession['results']>} TetracromiaResult */
 /** @typedef {TetracromiaResult['tile']} HueObservation */
 
+const PAIR_HUES = [18, 118, 222, 326];
+
+/** The same four pairs for a shared picture.
+ * @param {CanvasRenderingContext2D} context @param {{ width: number, height: number }} area @param {number} degrees */
+export function drawHuePairs(context, area, degrees) {
+  const gap = 40;
+  const side = (area.height - gap) / 2;
+  const inset = (area.width - 2 * side - gap) / 2;
+  PAIR_HUES.forEach((hue, index) => {
+    const x = inset + (index % 2) * (side + gap);
+    const y = Math.floor(index / 2) * (side + gap);
+    context.fillStyle = toRgbCss(0.67, 0.105, hue);
+    context.fillRect(x, y, side / 2, side);
+    context.fillStyle = toRgbCss(0.67, 0.105, (hue + degrees) % 360);
+    context.fillRect(x + side / 2, y, side / 2, side);
+  });
+}
+
 /** @param {TetracromiaResult} result @param {string} guideLink */
 export function tetracromiaResultsMarkup(result, guideLink) {
   return `
@@ -21,6 +39,7 @@ export function tetracromiaResultsMarkup(result, guideLink) {
       </div>
 
       <div data-tetracromia-persistence></div>
+      ${result.completedParts < 3 ? `<p class="result-details__partial" data-partial-result>${t('You finished {part} of {total} parts. The rest is not included.', { part: result.completedParts, total: 3 })}</p>` : ''}
 
       <div class="result-note ui-alert ui-alert--info">
         <div class="ui-alert__body">
@@ -36,8 +55,8 @@ export function tetracromiaResultsMarkup(result, guideLink) {
 
       <div class="result-details">
         ${hueObservationMetric('01', 'Tile choices', result.tile)}
-        ${hueObservationMetric('02', 'Dot-field choices', result.field)}
-        ${observationMetric('03', 'Hue ordering', t('{percent}% of pairs ordered', { percent: result.ordering.orderedPairsPercent }), t('Mean pair ordering across {runs} fixed-anchor arcs.', { runs: result.ordering.runs }), t('Run values: {values}%', { values: result.ordering.runPercentages.join('%, ') }))}
+        ${result.field ? hueObservationMetric('02', 'Dot-field choices', result.field) : ''}
+        ${result.ordering ? observationMetric('03', 'Hue ordering', t('{percent}% of pairs ordered', { percent: result.ordering.orderedPairsPercent }), t('Mean pair ordering across {runs} fixed-anchor arcs.', { runs: result.ordering.runs }), t('Run values: {values}%', { values: result.ordering.runPercentages.join('%, ') })) : ''}
       </div>
 
       <div class="result-note ui-alert">
@@ -50,8 +69,25 @@ export function tetracromiaResultsMarkup(result, guideLink) {
   `;
 }
 
+/** The sentence that is shared or copied. @param {TetracromiaResult} result */
+export function tetracromiaSummary(result) {
+  return result.field && result.ordering
+    ? t(
+        'Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue on tiles and {field}° in dot fields, and put {percent}% of colour pairs in order. A result for this screen, not a diagnosis.',
+        {
+          tile: formatDegrees(result.tile.hueStepDegrees),
+          field: formatDegrees(result.field.hueStepDegrees),
+          percent: result.ordering.orderedPairsPercent,
+        },
+      )
+    : t(
+        'Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.',
+        { tile: formatDegrees(result.tile.hueStepDegrees) },
+      );
+}
+
 /** @param {number} degrees */
-export function formatDegrees(degrees) {
+function formatDegrees(degrees) {
   return formatNumber(degrees, { maximumFractionDigits: 1 });
 }
 
@@ -69,12 +105,10 @@ function hueStepHeadline({ hueStepDegrees, bound }) {
 /** Neighbouring colours at the estimated step, so the number can be seen.
  * @param {number} degrees */
 function huePairSwatches(degrees) {
-  return [18, 118, 222, 326]
-    .map(
-      (hue) =>
-        `<span><i style="background:${toRgbCss(0.67, 0.105, hue)}"></i><i style="background:${toRgbCss(0.67, 0.105, (hue + degrees) % 360)}"></i></span>`,
-    )
-    .join('');
+  return PAIR_HUES.map(
+    (hue) =>
+      `<span><i style="background:${toRgbCss(0.67, 0.105, hue)}"></i><i style="background:${toRgbCss(0.67, 0.105, (hue + degrees) % 360)}"></i></span>`,
+  ).join('');
 }
 
 /** @param {string} number @param {string} title @param {HueObservation} observation */

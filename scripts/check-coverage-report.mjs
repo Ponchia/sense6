@@ -43,6 +43,7 @@ const MODULE_FLOORS = Object.freeze({
   'optotypes.js': { lines: 100, branches: 100, functions: 100 },
   'random.js': { lines: 100, branches: 100, functions: 100 },
   'reflexes.js': { lines: 100, branches: 95, functions: 100 },
+  'result-picture.js': { lines: 100, branches: 100, functions: 100 },
   'result-sharing.js': { lines: 100, branches: 90, functions: 100 },
   'session.js': { lines: 99, branches: 92, functions: 100 },
   'threshold-track.js': { lines: 100, branches: 84, functions: 100 },

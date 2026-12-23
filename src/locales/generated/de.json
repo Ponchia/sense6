@@ -1,26 +1,6 @@
 [
   ["Screen Colour Lab", "Bildschirm-Farblabor"],
   ["Tetracromia — Screen Colour Lab", "Tetracromia — Bildschirm-Farblabor"],
-  ["Three short colour observations", "Drei kurze Farbbeobachtungen"],
-  [
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score.",
-    "Tetracromia ist ein spielerisches Bildschirm-Farblabor mit drei getrennten Kurzbeobachtungen und ohne Gesamtwert."
-  ],
-  ["Fixed 29-block dose", "Feste Dosis von 29 Blöcken"],
-  ["3 separate observations", "3 getrennte Beobachtungen"],
-  ["Screen Colour Lab — Tetracromia | Sense6", "Bildschirm-Farblabor — Tetracromia | Sense6"],
-  ["Calibrated sharpness & nominal contrast", "Kalibrierte Schärfe und Nennkontrast"],
-  [
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim.",
-    "Zwei Bedingungen pro Auge beschreiben Winkeldetails und den nominellen Niedrigkontrast-Effekt, ohne klinische Aussage."
-  ],
-  ["2 per-eye conditions", "2 Bedingungen pro Auge"],
-  ["Adaptive levels", "Adaptive Stufen"],
-  ["Response speed, choice task & consistency", "Reaktionsgeschwindigkeit, Wahlaufgabe und Konstanz"],
-  [
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations.",
-    "Drei Instrumente halten einfache Reaktion, Wahlaufgabe und Stabilität innerhalb des Durchlaufs als getrennte Beobachtungen."
-  ],
   ["Notice colour in", "Farbe auf"],
   ["three different ways", "drei verschiedene Arten wahrnehmen"],
   [
@@ -533,5 +513,40 @@
   [
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
     "Zwei gleiche Kreise wirkten auf mich um {rings} verschieden groß, zwei gleiche Balken um {corridor}. Wie stark täuschen dich diese Zeichnungen?"
-  ]
+  ],
+  [
+    "Your answers so far are kept. You will see a fresh picture when you continue.",
+    "Ihre bisherigen Antworten bleiben erhalten. Wenn Sie weitermachen, sehen Sie ein neues Bild."
+  ],
+  [
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again.",
+    "Der Bildschirm ist nicht mehr wie zu Beginn. Drehen Sie ihn zurück oder stellen Sie die Größe wieder her, um weiterzumachen, oder beginnen Sie neu."
+  ],
+  ["See the results so far", "Bisherige Ergebnisse ansehen"],
+  ["Start again", "Neu beginnen"],
+  ["Part {part} of {total} is done.", "Teil {part} von {total} ist geschafft."],
+  ["Next: {name}. {prompt}", "Als Nächstes: {name}. {prompt}"],
+  ["End here and see the results so far?", "Hier beenden und die bisherigen Ergebnisse ansehen?"],
+  [
+    "You finished {part} of {total} parts. The rest is not included.",
+    "Sie haben {part} von {total} Teilen abgeschlossen. Der Rest ist nicht enthalten."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.",
+    "Sense6-Farbtest: Ich konnte Bildschirmfarben bis zu etwa {tile}° Farbton unterscheiden. Ein Ergebnis für diesen Bildschirm, keine Diagnose."
+  ],
+  ["Can you see two colours in every square?", "Sehen Sie in jedem Quadrat zwei Farben?"],
+  ["Which middle circle looks larger?", "Welcher mittlere Kreis wirkt größer?"],
+  ["Share as a picture", "Als Bild teilen"],
+  ["Save as a picture", "Als Bild speichern"],
+  ["Picture saved", "Bild gespeichert"],
+  [
+    "The picture could not be made. Copy the summary instead.",
+    "Das Bild konnte nicht erstellt werden. Kopieren Sie stattdessen die Zusammenfassung."
+  ],
+  ["How small a colour difference can you see?", "Wie kleine Farbunterschiede können Sie sehen?"],
+  ["Can you find the gap as the colours fade?", "Finden Sie die Lücke, wenn die Farben verblassen?"],
+  ["How fast and how steady are your reactions?", "Wie schnell und wie gleichmäßig reagieren Sie?"],
+  ["How high a pitch can you hear?", "Wie hohe Töne können Sie hören?"],
+  ["How small a detail can you see?", "Wie kleine Details können Sie erkennen?"]
 ]

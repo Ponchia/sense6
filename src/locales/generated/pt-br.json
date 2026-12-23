@@ -1,26 +1,6 @@
 [
   ["Screen Colour Lab", "Laboratório de cor na tela"],
   ["Tetracromia — Screen Colour Lab", "Tetracromia — Laboratório de cor na tela"],
-  ["Three short colour observations", "Três observações breves de cor"],
-  [
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score.",
-    "Tetracromia é um laboratório recreativo de cor na tela com três observações breves e separadas, sem pontuação geral."
-  ],
-  ["Fixed 29-block dose", "Dose fixa de 29 blocos"],
-  ["3 separate observations", "3 observações separadas"],
-  ["Screen Colour Lab — Tetracromia | Sense6", "Laboratório de cor na tela — Tetracromia | Sense6"],
-  ["Calibrated sharpness & nominal contrast", "Nitidez calibrada e contraste nominal"],
-  [
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim.",
-    "Duas condições por olho descrevem o detalhe angular e o custo nominal do baixo contraste, sem afirmações clínicas."
-  ],
-  ["2 per-eye conditions", "2 condições por olho"],
-  ["Adaptive levels", "Níveis adaptativos"],
-  ["Response speed, choice task & consistency", "Velocidade de resposta, tarefa de escolha e consistência"],
-  [
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations.",
-    "Três instrumentos mantêm a resposta simples, a tarefa de escolha e a estabilidade durante a sessão como observações separadas."
-  ],
   ["Notice colour in", "Observe a cor de"],
   ["three different ways", "três formas diferentes"],
   [
@@ -539,5 +519,40 @@
   [
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
     "Dois círculos iguais me pareceram diferentes em {rings} e duas barras iguais em {corridor}. Quanto estes desenhos enganam você?"
-  ]
+  ],
+  [
+    "Your answers so far are kept. You will see a fresh picture when you continue.",
+    "Suas respostas até agora foram mantidas. Você verá uma imagem nova quando continuar."
+  ],
+  [
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again.",
+    "A tela não está como no início. Volte à orientação e ao tamanho iniciais para continuar, ou comece de novo."
+  ],
+  ["See the results so far", "Ver os resultados até agora"],
+  ["Start again", "Começar de novo"],
+  ["Part {part} of {total} is done.", "Parte {part} de {total} concluída."],
+  ["Next: {name}. {prompt}", "A seguir: {name}. {prompt}"],
+  ["End here and see the results so far?", "Terminar aqui e ver os resultados até agora?"],
+  [
+    "You finished {part} of {total} parts. The rest is not included.",
+    "Partes concluídas: {part} de {total}. O restante não está incluído."
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.",
+    "Teste de cores Sense6: distingui cores na tela até cerca de {tile}° de matiz. Um resultado para esta tela, não um diagnóstico."
+  ],
+  ["Can you see two colours in every square?", "Você consegue ver duas cores em cada quadrado?"],
+  ["Which middle circle looks larger?", "Qual círculo central parece maior?"],
+  ["Share as a picture", "Compartilhar como imagem"],
+  ["Save as a picture", "Salvar como imagem"],
+  ["Picture saved", "Imagem salva"],
+  [
+    "The picture could not be made. Copy the summary instead.",
+    "Não foi possível criar a imagem. Copie o resumo."
+  ],
+  ["How small a colour difference can you see?", "Qual é a menor diferença de cor que você consegue ver?"],
+  ["Can you find the gap as the colours fade?", "Você consegue achar a abertura quando as cores desbotam?"],
+  ["How fast and how steady are your reactions?", "Quão rápidas e constantes são as suas reações?"],
+  ["How high a pitch can you hear?", "Até que ponto você consegue ouvir sons agudos?"],
+  ["How small a detail can you see?", "Qual é o menor detalhe que você consegue ver?"]
 ]

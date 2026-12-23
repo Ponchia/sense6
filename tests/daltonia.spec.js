@@ -477,7 +477,7 @@ test('shortcuts ignore the locale select and focus returns after a keyboard answ
     .toEqual(initialSize);
 });
 
-for (const [change, mutate] of [
+for (const [change, mutate, restore] of [
   [
     'theme',
     (page) =>
@@ -486,23 +486,67 @@ for (const [change, mutate] of [
           document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dispatchEvent(new Event('bronto:themechange'));
       }),
+    // The same toggle again.
+    (page) =>
+      page.evaluate(() => {
+        document.documentElement.dataset.theme =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dispatchEvent(new Event('bronto:themechange'));
+      }),
   ],
-  ['geometry', (page) => page.setViewportSize({ width: 844, height: 390 })],
+  [
+    'geometry',
+    (page) => page.setViewportSize({ width: 844, height: 390 }),
+    (page) => page.setViewportSize({ width: 390, height: 844 }),
+  ],
 ]) {
-  test(`a ${change} change invalidates the measured run without saving it`, async ({ page }) => {
+  test(`a ${change} change pauses the measured run, and only the original display continues it`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await startMeasuredRun(page);
     await expect(page.locator('[data-bronto-theme-toggle]')).toBeDisabled();
     await expect(page.locator('[data-locale-select]')).toBeDisabled();
+    await page.locator('[data-orientation="unseen"]').click();
+    await expect(page.locator('.trial-count b')).toHaveText('02');
     await mutate(page);
-    await expect(page.locator('[data-invalidated-by]')).toBeVisible();
-    await expect(page.getByText(/stopped before a result/i)).toBeVisible();
+    const paused = page.locator('[data-run-break="paused"]');
+    await expect(paused).toContainText(/screen is not as it was/i);
+    await expect(page.locator('[data-target]')).toHaveCount(0);
+    await paused.locator('[data-action="cb-resume"]').click();
+    await expect(paused).toBeVisible();
     await expect(page.locator('.results-view')).toHaveCount(0);
     await expect(
       page.evaluate(() => JSON.parse(localStorage.getItem('sense6:journal') ?? '{"entries":[]}').entries),
     ).resolves.toEqual([]);
+
+    await restore(page);
+    await paused.locator('[data-action="cb-resume"]').click();
+    await expect(page.locator('[data-measurement-active]')).toBeVisible();
+    await expect(page.locator('.trial-count b')).toHaveText('02');
   });
 }
+
+test('leaving the page pauses a Daltonia run and keeps every answer', async ({ page }) => {
+  await startMeasuredRun(page);
+  await page.locator('[data-orientation="unseen"]').click();
+  await expect(page.locator('.trial-count b')).toHaveText('02');
+  await page.evaluate(() => {
+    for (const visibilityState of ['hidden', 'visible']) {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibilityState });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+  });
+  await expect(page.locator('[data-run-break="paused"]')).toContainText('Your answers so far are kept.');
+  await page.locator('[data-action="cb-resume"]').click();
+  await expect(page.locator('.trial-count b')).toHaveText('02');
+  await finishWithNoGap(page);
+  await expect(page.locator('.results-view')).toBeVisible();
+  const [entry] = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('sense6:journal') ?? '{"entries":[]}').entries,
+  );
+  expect(entry.qualityEvidence.interruptions).toBe(1);
+});
 
 test('forced colours are visible and block trial entry', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });

@@ -79,6 +79,8 @@ export const journal = Object.freeze({
   scopeLegacy: '旧版（未记录测量范围）',
   scopeUnknown: '未知测量范围',
   scopes: Object.freeze({
+    tiles: '仅色块',
+    'tiles-fields': '色块和圆点',
     'quick-observation': '简短观察',
     'exploratory-adaptive': '自适应探索',
     signal: '信号反应',

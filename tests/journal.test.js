@@ -992,3 +992,40 @@ test('existing schema-two journals at the storage limit round-trip with bounded 
   assert.deepEqual(loadJournal(target), loadJournal(storage));
   assert.ok(Buffer.byteLength(target.getItem('sense6:journal')) <= JOURNAL_LIMITS.maxStorageBytes);
 });
+
+test('pausing keeps colour runs comparable with earlier runs, but a shorter run is not', () => {
+  const run = (examId, profileId, interruptionPolicy) => {
+    const protocol = protocolPassport(examId, profileId);
+    const value = createJournalEntry(
+      entry({
+        examId,
+        protocol: interruptionPolicy ? { ...protocol, interruptionPolicy } : protocol,
+        setup: {
+          ...entry().setup,
+          theme: 'light',
+          stimulusCssPixels: 320,
+          measurementDpr: 1,
+          measurementViewport: '1280x800',
+          orientation: 'landscape-0',
+        },
+      }),
+    );
+    assert.ok(value, examId);
+    return value;
+  };
+  const earlier = {
+    tetracromia: 'invalidate active stimulus after visibility or material geometry change',
+    'color-blindness': 'invalidate run after visibility or display-environment change',
+  };
+  for (const [examId, rule] of Object.entries(earlier)) {
+    const comparison = compareJournalEntries(run(examId), run(examId, undefined, rule));
+    assert.notEqual(comparison.status, 'not-comparable', `${examId}: ${comparison.reasons}`);
+  }
+  assert.deepEqual(
+    compareJournalEntries(run('tetracromia'), run('tetracromia', undefined, 'some other rule')).reasons,
+    ['changed:interruptionPolicy'],
+  );
+  const shorter = compareJournalEntries(run('tetracromia'), run('tetracromia', 'tiles'));
+  assert.equal(shorter.status, 'not-comparable');
+  assert.ok(shorter.reasons.includes('changed:profileId'));
+});

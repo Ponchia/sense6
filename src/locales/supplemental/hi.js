@@ -83,6 +83,8 @@ export const journal = Object.freeze({
   scopeLegacy: 'पुराना दायरा (दर्ज नहीं)',
   scopeUnknown: 'अपरिचित दायरा',
   scopes: Object.freeze({
+    tiles: 'केवल टाइलें',
+    'tiles-fields': 'टाइलें और बिंदु',
     'quick-observation': 'संक्षिप्त अवलोकन',
     'exploratory-adaptive': 'अनुकूली अन्वेषण',
     signal: 'संकेत',

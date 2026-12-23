@@ -158,6 +158,9 @@ export class ColorLabSession {
     this.responses = { threshold: [], field: [], sequence: [] };
     /** @type {Record<DiscriminationKind, number[]>} */
     this.hueDecks = { threshold: [], field: [] };
+    this.interruptions = 0;
+    /** @type {number | null} */
+    this.currentFamilyHue = null;
     /** @type {ColorLabTrial} */
     this.currentTrial = this.createTrial();
   }
@@ -180,6 +183,7 @@ export class ColorLabSession {
     }
     const hue = deck.pop();
     if (hue === undefined) throw new Error(`Hue deck for ${kind} could not be refilled`);
+    this.currentFamilyHue = hue;
     return hue;
   }
 
@@ -211,6 +215,33 @@ export class ColorLabSession {
       phase.id,
       this.nextBaseHue(phase.id),
     );
+  }
+
+  /**
+   * Replace a stimulus that was interrupted before an answer. The level stays
+   * the same, and the interrupted hue family returns to the deck, so a pause
+   * changes neither the track nor the balance of hues.
+   */
+  replaceInterruptedTrial() {
+    this.interruptions += 1;
+    const phase = this.phase;
+    if (phase.id !== 'sequence' && this.currentFamilyHue !== null)
+      this.hueDecks[phase.id].unshift(this.currentFamilyHue);
+    this.currentTrial = this.createTrial();
+  }
+
+  /** Parts with every scheduled answer. Only these are reported. */
+  get completedParts() {
+    return PHASES.filter(({ id, trials }) => this.responses[id].length >= trials).length;
+  }
+
+  /** The journal profile for the parts that were finished. */
+  get profileId() {
+    return this.completedParts >= 3
+      ? 'quick-observation'
+      : this.completedParts === 2
+        ? 'tiles-fields'
+        : 'tiles';
   }
 
   /** @param {number} choice @param {number} elapsedMs */
@@ -297,24 +328,31 @@ export class ColorLabSession {
     return false;
   }
 
+  /** Report the finished parts; a part that was stopped early is left out. */
   results() {
+    const parts = this.completedParts;
+    if (parts < 1) throw new Error('No part of this run is finished.');
     const orderedPairsPercent = Math.round(
       this.responses.sequence.reduce((sum, response) => sum + response.score, 0) /
         Math.max(1, this.responses.sequence.length),
     );
 
     return {
+      completedParts: parts,
+      interruptions: this.interruptions,
       tile: this.discriminationObservation('threshold'),
-      field: this.discriminationObservation('field'),
-      ordering: {
-        orderedPairsPercent,
-        runs: this.responses.sequence.length,
-        runPercentages: this.responses.sequence.map(({ score }) => score),
-      },
-      elapsedMs: [...this.responses.threshold, ...this.responses.field, ...this.responses.sequence].reduce(
-        (sum, response) => sum + response.elapsedMs,
-        0,
-      ),
+      field: parts >= 2 ? this.discriminationObservation('field') : null,
+      ordering:
+        parts >= 3
+          ? {
+              orderedPairsPercent,
+              runs: this.responses.sequence.length,
+              runPercentages: this.responses.sequence.map(({ score }) => score),
+            }
+          : null,
+      elapsedMs: PHASES.slice(0, parts)
+        .flatMap(({ id }) => /** @type {{ elapsedMs: number }[]} */ (this.responses[id]))
+        .reduce((sum, response) => sum + response.elapsedMs, 0),
       seed: this.seed,
     };
   }

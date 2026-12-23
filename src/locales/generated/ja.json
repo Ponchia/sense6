@@ -1,26 +1,6 @@
 [
   ["Screen Colour Lab", "画面カラーラボ"],
   ["Tetracromia — Screen Colour Lab", "Tetracromia — 画面カラーラボ"],
-  ["Three short colour observations", "3つの短い色の観察"],
-  [
-    "Tetracromia is a recreational screen-colour lab with three separate, short-run observations and no overall score.",
-    "Tetracromia は、3つの独立した短時間の観察を行う娯楽目的の画面カラーラボです。総合スコアはありません。"
-  ],
-  ["Fixed 29-block dose", "29ブロック固定"],
-  ["3 separate observations", "3つの独立した観察"],
-  ["Screen Colour Lab — Tetracromia | Sense6", "画面カラーラボ — Tetracromia | Sense6"],
-  ["Calibrated sharpness & nominal contrast", "較正した視認精度と公称コントラスト"],
-  [
-    "Two per-eye conditions describe angular detail and nominal low-contrast cost without making a clinical claim.",
-    "各眼2条件で角度視認精度と公称低コントラストの影響を記述します。臨床的な主張は行いません。"
-  ],
-  ["2 per-eye conditions", "各眼2条件"],
-  ["Adaptive levels", "適応レベル"],
-  ["Response speed, choice task & consistency", "反応速度、選択課題、一貫性"],
-  [
-    "Three instruments keep simple response, a choice task, and within-run stability as separate observations.",
-    "3つの機器は、単純反応、選択課題、実行中の安定性を別々の観察として扱います。"
-  ],
   ["Notice colour in", "色を"],
   ["three different ways", "3つの異なる方法で観察"],
   ["Three observations from one short screen-colour run.", "1回の短い画面カラー実行から得た3つの観察。"],
@@ -452,5 +432,37 @@
   [
     "Two equal circles looked {rings} apart in size to me, and two equal bars {corridor}. How much do these drawings fool you?",
     "同じ大きさの円が{rings}、同じ高さの棒が{corridor}違って見えました。あなたはどれくらいだまされますか？"
-  ]
+  ],
+  [
+    "Your answers so far are kept. You will see a fresh picture when you continue.",
+    "これまでの回答は残っています。続けると新しい絵が表示されます。"
+  ],
+  [
+    "The screen is not as it was when you started. Turn or resize it back to continue, or start again.",
+    "画面が開始時と変わっています。向きや大きさを元に戻して続けるか、最初からやり直してください。"
+  ],
+  ["See the results so far", "ここまでの結果を見る"],
+  ["Start again", "最初からやり直す"],
+  ["Part {part} of {total} is done.", "パート {part}/{total} が終わりました。"],
+  ["Next: {name}. {prompt}", "次は「{name}」です。{prompt}"],
+  ["End here and see the results so far?", "ここで終了して、ここまでの結果を見ますか？"],
+  [
+    "You finished {part} of {total} parts. The rest is not included.",
+    "{total} パート中 {part} パートを終えました。残りは含まれていません。"
+  ],
+  [
+    "Sense6 colour test: I told on-screen colours apart down to about {tile}° of hue. A result for this screen, not a diagnosis.",
+    "Sense6 の色テスト：画面上の色を色相差 約{tile}° まで見分けました。この画面での結果で、診断ではありません。"
+  ],
+  ["Can you see two colours in every square?", "どの四角にも2つの色が見えますか？"],
+  ["Which middle circle looks larger?", "真ん中の円は、どちらが大きく見えますか？"],
+  ["Share as a picture", "画像で共有"],
+  ["Save as a picture", "画像で保存"],
+  ["Picture saved", "画像を保存しました"],
+  ["The picture could not be made. Copy the summary instead.", "画像を作成できませんでした。代わりに概要をコピーしてください。"],
+  ["How small a colour difference can you see?", "どれくらい小さな色の違いが見えますか？"],
+  ["Can you find the gap as the colours fade?", "色が薄れても、すき間を見つけられますか？"],
+  ["How fast and how steady are your reactions?", "反応の速さと安定感はどれくらい？"],
+  ["How high a pitch can you hear?", "どれくらい高い音まで聞こえますか？"],
+  ["How small a detail can you see?", "どれくらい細かいものが見えますか？"]
 ]

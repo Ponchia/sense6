@@ -51,7 +51,6 @@ const rows = [
   ['Colour-vision experiment', '色覚実験'],
   ['Response timing', '反応時間'],
   ['No composite score', '複合スコアなし'],
-  ['Headphone confidence, audibility & pitch', 'ヘッドホン提示の確度、可聴性、音高'],
   ['Listening experiment', '聴取実験'],
   ['No hearing label', '聴力の判定なし'],
   ['Calibrated sharpness experiment', '較正した視認精度の実験'],
@@ -1063,14 +1062,6 @@ const rows = [
   ['Usable run', '有効な測定'],
   ['{name} response runner', '{name} 反応テスト'],
   ['Open private journal', '非公開ジャーナルを開く'],
-  [
-    'Color override detected. This run stopped and was not saved.',
-    '色の上書きを検出しました。この測定は停止し、保存されませんでした。',
-  ],
-  [
-    'Display conditions changed. This measured run stopped and was not saved.',
-    '表示条件が変わりました。この測定は停止し、保存されませんでした。',
-  ],
   [
     'Practice one of two. Find the clear gap in the C.',
     '練習 1/2。Cのはっきりした切れ目を見つけてください。',

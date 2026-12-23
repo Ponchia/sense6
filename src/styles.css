@@ -1192,3 +1192,11 @@ html[dir="rtl"] :is(input[type="number"], output, code, kbd, samp) {
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
+
+/* Arrows after or before a label follow the reading direction. */
+html[dir="rtl"]
+  :is(.ui-button, .ui-link, .back-link, .exam-card__cta)
+  > span[aria-hidden="true"]:not(.key-hint) {
+  display: inline-block;
+  transform: scaleX(-1);
+}

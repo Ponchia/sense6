@@ -8,8 +8,8 @@
  * build when a hash moves while its entry here stands still.
  */
 export const CONTENT_DATES = Object.freeze({
-  site: '2026-12-23',
-  galleryEn: '2026-12-23',
+  site: '2026-12-24',
+  galleryEn: '2026-12-24',
   about: '2026-12-23',
   learn: '2026-10-11',
   // The link to all experiments changed on the translated guide indexes; no guide was reviewed again.

@@ -11,6 +11,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Tetracromia ends each part with a short screen that offers the results so far.
+  A run that stops early reports and saves only its finished parts, under its own
+  journal scope, so it is never compared with a complete run.
+- Tetracromia and Illusioni results can be shared or saved as a picture. The
+  picture is drawn in the browser, carries a question and the address, and is
+  never uploaded.
 - Illusioni, a three-minute lab that measures how strongly two size illusions
   change what you see, then removes the trick. It reports a percentage and model
   range for each drawing, keeps results in the private journal, and is available
@@ -67,6 +73,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
+- Tetracromia and Daltonia pause instead of discarding the run when the page is
+  hidden or the display changes. The interrupted stimulus is replaced at the same
+  level, and the run continues only on the display it started on. Earlier Daltonia
+  runs stay comparable, because interrupted runs were never saved.
+- Each test card asks the question the test answers. Page titles are unchanged.
+- Arrows on buttons and links point the right way in Arabic.
 - On phones, the gallery lists each test in one short row, so all of them can be
   compared without scrolling past full-height cards. The English gallery links to
   the "Do these greys match?" demonstration.

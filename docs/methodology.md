@@ -113,6 +113,19 @@ timing accuracy. Counts of misses, anticipations, false starts, wrong choices
 and catches remain necessary context. The choice-block difference is a
 descriptive subtraction, not an isolated causal effect of decision-making.
 
+## Keep an interruption out of the estimate
+
+Tetracromia and Daltonia hide the stimulus when the page is hidden or the
+display changes. The person may have studied it, so it is replaced: same
+adaptive level, same place in the schedule, new random position or direction.
+The run continues only on the display it started on. The journal records whether
+Tetracromia was interrupted and how often Daltonia was. A break can still change
+fatigue and adaptation to the light, which no software check can see.
+
+Tetracromia may also stop after its first or second part. Only finished parts
+are reported, under the `tiles` or `tiles-fields` profile, and a shorter run is
+never compared with a complete one.
+
 ## Keep the device uncertainty visible
 
 In the [Riflessi controller](../src/exams/riflessi.js), `revealSignal` stores a

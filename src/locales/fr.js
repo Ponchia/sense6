@@ -54,7 +54,6 @@ const rows = [
   ['Colour-vision experiment', 'Expérience de vision des couleurs'],
   ['Response timing', 'Temps de réponse'],
   ['No composite score', 'Aucun score composite'],
-  ['Headphone confidence, audibility & pitch', 'Confiance casque, audibilité et hauteur'],
   ['Listening experiment', 'Expérience d’écoute'],
   ['No hearing label', 'Aucune étiquette auditive'],
   ['Calibrated sharpness experiment', 'Expérience de netteté calibrée'],
@@ -1111,14 +1110,6 @@ const rows = [
   ['Usable run', 'Session exploitable'],
   ['{name} response runner', 'Épreuve de réponse — {name}'],
   ['Open private journal', 'Ouvrir le journal privé'],
-  [
-    'Color override detected. This run stopped and was not saved.',
-    'Remplacement des couleurs détecté. Cette session a été arrêtée et non enregistrée.',
-  ],
-  [
-    'Display conditions changed. This measured run stopped and was not saved.',
-    'Les conditions d’affichage ont changé. Cette session mesurée a été arrêtée et non enregistrée.',
-  ],
   [
     'Practice one of two. Find the clear gap in the C.',
     'Exercice un sur deux. Trouvez l’ouverture nette du C.',

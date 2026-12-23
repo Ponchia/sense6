@@ -615,9 +615,31 @@ function validScalarRecord(value, maximumFields) {
   );
 }
 
+/**
+ * The colour labs used to discard an interrupted run, so every saved run was
+ * uninterrupted. They now pause and replace the unseen stimulus at the same
+ * level. Both rules lead to the same estimate, so the runs stay comparable.
+ */
+const EQUIVALENT_COLOUR_RULES = new Set([
+  'invalidate active stimulus after visibility or material geometry change',
+  'invalidate run after visibility or display-environment change',
+  'pause, replace the interrupted stimulus, resume only on the original display',
+  'pause, replace the interrupted target, resume only on the original display',
+]);
+
 /** @param {ProtocolPassport} newer @param {ProtocolPassport} older */
 function protocolDifferences(newer, older) {
-  return PROTOCOL_FIELDS.flatMap((field) => (newer[field] === older[field] ? [] : [`changed:${field}`]));
+  return PROTOCOL_FIELDS.flatMap((field) =>
+    newer[field] === older[field] ||
+    (field === 'interruptionPolicy' && sameInterruptionEffect(newer[field], older[field]))
+      ? []
+      : [`changed:${field}`],
+  );
+}
+
+/** @param {string} newer @param {string} older */
+function sameInterruptionEffect(newer, older) {
+  return [newer, older].every((rule) => EQUIVALENT_COLOUR_RULES.has(rule));
 }
 
 /** @param {ProtocolPassport} protocol */

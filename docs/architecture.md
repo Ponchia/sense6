@@ -282,7 +282,7 @@ the Vite dev server. Accelerated fixtures require development mode and
 localhost; production schedules have separate unit-test invariants. The
 `chromium-smoke`, `firefox`, and `webkit` projects run selected journeys against
 generated `dist/` with production response headers. Those artifact checks cover
-hydration, a full Screen Colour Lab run, and display invalidation. This is
+hydration, a full Screen Colour Lab run, and pausing on a display change. This is
 selected compatibility coverage, not every experiment journey in every engine.
 
 The type gate automatically includes every module under `src/lib/`,

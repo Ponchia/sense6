@@ -51,7 +51,6 @@ const rows = [
   ['Colour-vision experiment', 'Colour-vision experiment'],
   ['Response timing', 'Response timing'],
   ['No composite score', 'No composite score'],
-  ['Headphone confidence, audibility & pitch', 'Headphone confidence, audibility & pitch'],
   ['Listening experiment', 'Listening experiment'],
   ['No hearing label', 'No hearing label'],
   ['Calibrated sharpness experiment', 'Calibrated sharpness experiment'],
@@ -1069,14 +1068,6 @@ const rows = [
   ['Usable run', 'Usable run'],
   ['{name} response runner', '{name} response runner'],
   ['Open private journal', 'Open private journal'],
-  [
-    'Color override detected. This run stopped and was not saved.',
-    'Color override detected. This run stopped and was not saved.',
-  ],
-  [
-    'Display conditions changed. This measured run stopped and was not saved.',
-    'Display conditions changed. This measured run stopped and was not saved.',
-  ],
   ['Practice one of two. Find the clear gap in the C.', 'Practice one of two. Find the clear gap in the C.'],
   ['That tile is already at the edge.', 'That tile is already at the edge.'],
   [

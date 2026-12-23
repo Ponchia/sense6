@@ -51,7 +51,6 @@ const rows = [
   ['Colour-vision experiment', '色觉实验'],
   ['Response timing', '反应计时'],
   ['No composite score', '没有综合评分'],
-  ['Headphone confidence, audibility & pitch', '耳机呈现可信度、可听性与音高'],
   ['Listening experiment', '听觉实验'],
   ['No hearing label', '不作听力判定'],
   ['Calibrated sharpness experiment', '校准后的清晰度实验'],
@@ -979,14 +978,6 @@ const rows = [
   ['Usable run', '测量可用'],
   ['{name} response runner', '{name} 反应测试'],
   ['Open private journal', '打开私密日志'],
-  [
-    'Color override detected. This run stopped and was not saved.',
-    '检测到颜色覆盖。本次测量已停止且未保存。',
-  ],
-  [
-    'Display conditions changed. This measured run stopped and was not saved.',
-    '显示条件发生变化。本次测量已停止且未保存。',
-  ],
   ['Practice one of two. Find the clear gap in the C.', '两次练习中的第一次。找出 C 形环上的清晰缺口。'],
   ['That tile is already at the edge.', '该色块已经位于边缘。'],
   [
