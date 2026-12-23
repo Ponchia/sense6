@@ -21,8 +21,12 @@ let localeRequestGeneration = 0;
 /** @type {{ href: string, locale: LocaleCode } | null} */
 let initialCatalogFailure = null;
 
-/** @param {{ initialLocale?: unknown, onLocaleChange?: (locale: LocaleCode) => void | Promise<void> }} options */
-export async function initializeI18n({ initialLocale, onLocaleChange } = {}) {
+/**
+ * @param {{ initialLocale?: unknown, keepServedPage?: boolean, onLocaleChange?: (locale: LocaleCode) => void | Promise<void> }} options
+ * `keepServedPage` marks a complete static page in the requested language. If its
+ * catalog cannot load, that page stays as served instead of becoming English.
+ */
+export async function initializeI18n({ initialLocale, keepServedPage = false, onLocaleChange } = {}) {
   localeChangeHandler = onLocaleChange ?? null;
   const requestedLocale =
     normalizeLocale(initialLocale) ?? storedLocale() ?? browserLocale() ?? DEFAULT_LOCALE;
@@ -41,10 +45,15 @@ export async function initializeI18n({ initialLocale, onLocaleChange } = {}) {
         href: initialLocaleHref(requestedLocale),
         locale: requestedLocale,
       };
-      locale = DEFAULT_LOCALE;
+      locale = keepServedPage ? requestedLocale : DEFAULT_LOCALE;
       messages = new Map();
       dynamicMessageBuckets = new Map();
     }
+  }
+  if (keepServedPage && initialCatalogFailure) {
+    renderLocaleSelector();
+    renderInitialLocaleRetry();
+    return locale;
   }
   applyDocumentLocale();
   renderLocaleSelector();
@@ -52,6 +61,10 @@ export async function initializeI18n({ initialLocale, onLocaleChange } = {}) {
   translatePersistentShell();
   localizeInternalLinks(document);
   return locale;
+}
+
+export function initialCatalogFailed() {
+  return initialCatalogFailure !== null;
 }
 
 export function getLocale() {

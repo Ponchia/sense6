@@ -4,10 +4,19 @@ import './styles.css';
 
 import { recordPublicPage } from './audience.js';
 import { EXAM_BY_ID, EXAMS, loadExam } from './exams/registry.js';
-import { getLocale, initializeI18n, localeHref, localizedRoot, m, setLocale, t } from './i18n.js';
+import {
+  getLocale,
+  initialCatalogFailed,
+  initializeI18n,
+  localeHref,
+  localizedRoot,
+  m,
+  setLocale,
+  t,
+} from './i18n.js';
 import { isLearnPublished } from './learn-publication.js';
 import { disposeActiveMounts } from './lib/mount-registry.js';
-import { LOCALES } from './locales.js';
+import { LOCALES, localeMetadata } from './locales.js';
 import { METRIC_EVENTS, METRIC_TESTS, trackMetric } from './metrics.js';
 import { currentLocation, currentRoute, navigate, startRouter } from './router.js';
 import { applyRouteMetadata, createRouteMetadata, ENGLISH_ONLY_ROUTES, LEARN_ROUTES } from './routes.js';
@@ -22,8 +31,18 @@ const gamutChip = document.querySelector('#gamut-chip');
 const initialLocation = currentLocation();
 const isRootGateway = !initialLocation.legacy && !initialLocation.locale && !initialLocation.route;
 
+// A static guide is complete without JavaScript. When a file it needs cannot
+// load, keep it: replacing it with English or an error page also replaces its
+// address, and search engines then drop the translation as a redirect.
+const servedGuide =
+  LEARN_ROUTES.includes(initialLocation.route) &&
+  isLearnPublished(initialLocation.locale) &&
+  Boolean(appElement.firstElementChild) &&
+  document.documentElement.lang === localeMetadata(initialLocation.locale).languageTag;
+
 await initializeI18n({
   initialLocale: isRootGateway ? 'en' : initialLocation.locale,
+  keepServedPage: servedGuide,
   onLocaleChange: async (nextLocale) => {
     if (isRootGateway) {
       window.location.assign(localeHref('', nextLocale));
@@ -31,12 +50,18 @@ await initializeI18n({
     }
     // Keep the guide only when its complete locale has been published.
     const route = currentRoute();
+    if (keepsServedGuide) {
+      window.location.assign(localeHref(isLearnPublished(nextLocale) ? route : '', nextLocale));
+      return;
+    }
     const unavailable =
       (LEARN_ROUTES.includes(route) && !isLearnPublished(nextLocale)) ||
       (ENGLISH_ONLY_ROUTES.includes(route) && nextLocale !== 'en');
     navigate(unavailable ? '' : route, nextLocale);
   },
 });
+
+const keepsServedGuide = servedGuide && initialCatalogFailed();
 
 if (
   !isRootGateway &&
@@ -86,6 +111,8 @@ if (isRootGateway) {
   }
   appElement.dataset.sense6Hydrated = 'language';
   recordPublicPage('/');
+} else if (keepsServedGuide) {
+  appElement.dataset.sense6Hydrated = 'static';
 } else {
   startRouter(renderRoute);
   void renderRoute(currentLocation());
@@ -171,8 +198,19 @@ async function renderRoute({ route, locale }) {
     committedRoute = true;
     committedRouteName = route;
   } catch (error) {
-    if (token === renderToken) await renderRouteLoadFailure(error, route, token);
+    if (token === renderToken) await handleRouteFailure(error, { route, locale }, token);
   }
+}
+
+/** A complete static guide that cannot hydrate stays as served; other routes show the error view. */
+async function handleRouteFailure(error, { route, locale }, token) {
+  const first = route === initialLocation.route && locale === initialLocation.locale;
+  if (servedGuide && first && !committedRoute) {
+    console.error('Sense6 guide could not hydrate; keeping the served page.', error);
+    appElement.dataset.sense6Hydrated = 'static';
+    return;
+  }
+  await renderRouteLoadFailure(error, route, token);
 }
 
 /**

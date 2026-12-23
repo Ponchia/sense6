@@ -121,6 +121,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Fixed
 
+- Localized guides keep their address, language and content when a translation
+  file cannot load. They used to switch to the English address, which Google
+  recorded as a redirect for the Spanish tetrachromacy guide.
 - Udito's introduction, setup and discovery copy now guide a quiet, comfortable
   reference and an unchanged device setting across all 12 UI languages. The
   percentage meter and device-volume ceiling wording are removed; the browser
