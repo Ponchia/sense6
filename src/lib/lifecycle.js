@@ -116,7 +116,10 @@ export function createExamLifecycle(owner, { bodyClasses = [] } = {}) {
       if (!focus) return;
       const target = /** @type {HTMLElement | null} */ (root.querySelector(focus));
       if (!target) return;
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      // Headings need this to take focus. A button already can, and the
+      // attribute would remove it from the Tab order.
+      const focusable = target.tabIndex >= 0 || target.hasAttribute('tabindex');
+      if (!focusable) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
     });
   }
