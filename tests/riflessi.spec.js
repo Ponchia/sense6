@@ -961,6 +961,10 @@ test('browser Back cancellation preserves the exact active Riflessi trial', asyn
   await page.getByRole('button', { name: /Start practice/i }).click();
   const chamber = page.locator('[data-rx-chamber]');
   await expect(chamber).toHaveAttribute('data-rx-state', 'waiting');
+  // Space needs this focus, and Tab must still lead back to it.
+  const response = page.locator('[data-rx-response="signal"]');
+  await expect(response).toBeFocused();
+  expect(await response.evaluate((button) => button.tabIndex)).toBe(0);
   const trialMarkup = await chamber.innerHTML();
   await expect(page.locator('[data-locale-select]')).toBeDisabled();
   await expect(page.locator('[data-bronto-theme-toggle]')).toBeDisabled();

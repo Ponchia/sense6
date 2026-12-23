@@ -222,6 +222,32 @@ test('a captured mount is current only while it is both the active mount and und
   }
 });
 
+test('present keeps a focused button in the Tab order', () => {
+  const calls = [];
+  const button = {
+    tabIndex: 0,
+    hasAttribute: () => false,
+    setAttribute: (name) => calls.push(name),
+    focus: () => calls.push('focus'),
+  };
+  globalThis.document = { body: { classList: { remove() {}, toggle() {} } } };
+  globalThis.window = { scrollTo() {} };
+  globalThis.requestAnimationFrame = (callback) => {
+    callback(0);
+    return 1;
+  };
+  try {
+    const lifecycle = createExamLifecycle(Symbol('exam'));
+    lifecycle.present({ querySelector: () => button }, { focus: 'button' });
+    assert.deepEqual(calls, ['focus']);
+    lifecycle.dispose();
+  } finally {
+    delete globalThis.requestAnimationFrame;
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+});
+
 test('present resets scroll and moves focus to the new screen heading', () => {
   const calls = [];
   const heading = {
