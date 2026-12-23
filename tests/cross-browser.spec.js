@@ -387,3 +387,37 @@ async function submitSequenceRuns(page, count) {
     else await expect(results).toBeVisible();
   }
 }
+
+test('a guide whose translation cannot load stays as served, at its own address @pr-smoke', async ({
+  page,
+}) => {
+  // Google recorded /es/tetrachromacy-guide/ as a redirect to English because a
+  // single failed file used to replace the page, its address and its canonical.
+  const path = '/es/tetrachromacy-guide/';
+  const canonical = `https://sense6.net${path}`;
+  const spanishFiles = new Set();
+  page.on('request', (request) => {
+    const file = new URL(request.url()).pathname;
+    if (/^\/assets\/es-[^/]+\.js$/.test(file)) spanishFiles.add(file);
+  });
+  await page.goto(path);
+  await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'tetrachromacy-guide', {
+    timeout: 20_000,
+  });
+  const heading = await page.locator('main h1').innerText();
+  // The interface catalog and the guide catalog are separate files.
+  expect(spanishFiles.size).toBe(2);
+
+  for (const file of spanishFiles) {
+    await page.route(`**${file}`, (route) => route.abort('failed'));
+    await page.goto(path);
+    await expect(page.locator('#app')).toHaveAttribute('data-sense6-hydrated', 'static', { timeout: 20_000 });
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    await expect(page.locator('main h1')).toHaveText(heading);
+    await page.locator('[data-locale-select]').selectOption('de');
+    await expect(page).toHaveURL(/\/de\/tetrachromacy-guide\/$/);
+    await page.unroute(`**${file}`);
+  }
+});
