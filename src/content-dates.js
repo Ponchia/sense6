@@ -24,7 +24,7 @@ export const CONTENT_DATES = Object.freeze({
   resultsRepeatability: '2026-12-23',
   colourContextExplorer: '2026-12-19',
   displayColourGuide: '2026-12-19',
-  education: '2026-11-21',
+  education: '2026-12-25',
   exams: Object.freeze({
     tetracromia: '2026-12-23',
     'color-blindness': '2026-12-23',

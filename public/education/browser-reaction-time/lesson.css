@@ -57,6 +57,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .section-title h2, .worksheet-header h2, .resource-links h2 { font-size: clamp(1.75rem,3.2vw,2.8rem); line-height: 1.2; letter-spacing: -.055em; margin: .3rem 0; }
 .section-title > p { max-width: 40ch; color: var(--muted); font-size: .92rem; }
 .lesson-plan { padding: clamp(3.5rem,6vw,6rem) 0; }
+.goals { margin-bottom: 2rem; }
+.goals h3 { font-size: 1.35rem; margin: 0; letter-spacing: -.035em; }
+.goals ul { margin: .6rem 0 0; padding-left: 1.2rem; max-width: 73ch; }
+.goals li + li { margin-top: .35rem; }
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .steps li { display: grid; grid-template-columns: 10rem 1fr; border-bottom: 1px solid var(--line); gap: clamp(1.5rem,3vw,3rem); padding: 1.7rem 0; }
 .step-time { display: flex; gap: 1.3rem; align-items: baseline; font: .83rem var(--mono); color: var(--muted); }

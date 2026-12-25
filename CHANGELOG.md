@@ -67,6 +67,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 
+- The classroom reaction-time lesson states what students can do after it, on the
+  page and in its structured data.
 - On phones, the gallery lists each test in one short row, so all of them can be
   compared without scrolling past full-height cards. The English gallery links to
   the "Do these greys match?" demonstration.
